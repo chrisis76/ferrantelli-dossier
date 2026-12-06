@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generatore di Report Standardizzato Multi-Formato — Christian Ferrantelli</title>
+  <meta name="description" content="Micro-app client-side privacy-first per redigere relazioni operative/cronologiche, schede verifica documentale/OSINT e verbali tecnici IT con allegati multi-foto, webcam, SHA-256, stampa PDF ed export ZIP.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    /* --- Navigazione a 2 Viste (Compilazione vs Anteprima Report) --- */
+    .view-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-6);
+      padding-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .view-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    /* --- Editor (Vista 1) --- */
+    .editor-stack[hidden],
+    .preview-wrapper[hidden] {
+      display: none !important;
+    }
+    .editor-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+      max-width: 860px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+    @media (min-width: 640px) {
+      .form-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      align-items: center;
+    }
+
+    /* --- Card Singola Osservazione (ben separata) --- */
+    .obs-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: var(--space-5);
+      margin-bottom: var(--space-4);
+      box-shadow: var(--shadow-sm);
+    }
+    .obs-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .obs-badge {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .obs-time-place {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+    @media (min-width: 640px) {
+      .obs-time-place {
+        grid-template-columns: 140px 1fr;
+      }
+    }
+    .obs-attachments-area {
+      margin-top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top: 1px dashed var(--border-strong);
+    }
+    .thumbs-strip {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-2);
+      margin-top: var(--space-3);
+    }
+    .att-editor-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+    }
+    .att-editor-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+    }
+    .att-editor-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .att-editor-item img {
+      width: 64px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 4px;
+      border: 1px solid var(--border-default);
+    }
+    .att-editor-btns {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .thumb-remove {
+      background: transparent;
+      border: none;
+      color: var(--status-warn);
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 0.2rem;
+    }
+    .add-obs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+    }
+
+    /* --- Anteprima Foglio Dossier (Vista 2 & PDF) --- */
+    .preview-wrapper {
+      max-width: 860px;
+      margin: 0;
+    }
+    .preview-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    .preview-sheet {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-top: 4px solid var(--accent);
+      border-radius: var(--radius-lg);
+      padding: var(--space-6);
+      font-size: 0.92rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .sheet-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+      padding-bottom: var(--space-4);
+      margin-bottom: var(--space-4);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .sheet-banner h2 {
+      margin: 0.2rem 0 0 0;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+    .sheet-stamp {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-default);
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+    }
+    .preview-sheet h3 {
+      margin: var(--space-5) 0 var(--space-2) 0;
+      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid var(--border-default);
+      padding-bottom: 0.25rem;
+    }
+    .preview-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-2);
+      padding: var(--space-3);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      margin-bottom: var(--space-4);
+    }
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .preview-table th,
+    .preview-table td {
+      border: 1px solid var(--border-default);
+      padding: 0.45rem 0.55rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    .preview-table th {
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
+    .evidence-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-3);
+    }
+    @media (min-width: 640px) {
+      .evidence-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .evidence-card {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-primary);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .evidence-card img {
+      display: block;
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: var(--bg-subtle);
+    }
+    .evidence-caption {
+      padding: var(--space-2) var(--space-3);
+      font-size: 0.76rem;
+    }
+    .evidence-hash {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      margin-top: 0.25rem;
+    }
+    .badge-ok {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      background: var(--status-ok-soft);
+      color: var(--status-ok);
+      border: 1px solid var(--status-ok);
+    }
+    .badge-anomaly {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      background: var(--status-warn-soft);
+      color: var(--status-warn);
+      border: 1px solid var(--status-warn);
+    }
+    .gps-box {
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      padding: var(--space-3);
+      margin-top: var(--space-2);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .gps-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-2);
+    }
+    .evidence-card-anomaly {
+      grid-column: 1 / -1;
+      border-color: var(--status-warn);
+    }
+    .anomaly-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      background: #0B1220;
+    }
+    .anomaly-pair img {
+      height: 220px;
+      object-fit: contain;
+      background: #0B1220;
+    }
+    .import-file-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.78rem;
+      line-height: 1.65;
+    }
+    .import-file-list li {
+      padding: 0.35rem 0;
+      border-bottom: 1px solid #1E293B;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .import-file-list li:last-child {
+      border-bottom: none;
+    }
+    .sheet-footer {
+      margin-top: var(--space-6);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--border-default);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    /* --- Modale Webcam --- */
+    .webcam-box {
+      width: 100%;
+      max-width: 560px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .webcam-video {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      background: #0B1220;
+      object-fit: cover;
+    }
+    .webcam-controls {
+      padding: var(--space-4);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    /* --- Stampa PDF Professionale --- */
+    @page {
+      size: A4;
+      margin: 14mm;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
+      }
+      .container,
+      .dossier-section,
+      .preview-wrapper {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      #view-preview {
+        display: block !important;
+      }
+      .preview-sheet {
+        border: none !important;
+        border-top: 4px solid #1D4ED8 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 0.5rem 0 0 0 !important;
+        background: #FFFFFF !important;
+      }
+      .evidence-grid {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      .evidence-card,
+      tr {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
+
+  <header class="site-header no-print">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand">
+        <span class="brand-code">TOOL 02</span>
+        <span>Report Builder Multi-Formato</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../index.html#laboratorio" class="btn btn-mono">&larr; Torna al Dossier</a>
+        <button type="button" id="theme-toggle" class="btn btn-mono" aria-pressed="false">Tema: Chiaro</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container dossier-section">
+    <header class="section-header no-print">
+      <span class="section-kicker">MICRO-APP CLIENT-SIDE // MULTI-FOTO · WEBCAM · ZIP · SHA-256</span>
+      <h1 class="section-title">Generatore di Report Standardizzato &amp; Pacchetto Reperti</h1>
+      <p class="section-lead">
+        Compila le osservazioni nella <strong>Vista 01</strong> (oppure importa una cartella di foto + <code>.txt</code>), poi passa alla <strong>Vista 02</strong> per ispezionare il documento impaginato, stamparlo in PDF o esportare il pacchetto <strong>.ZIP</strong> completo.
+      </p>
+      <p class="form-note" style="margin-top:0.4rem;">
+        <strong>Nota metodologica:</strong> questo strumento è realizzato esclusivamente a <strong>scopo dimostrativo</strong> delle competenze tecniche e organizzative e <strong>non sostituisce software professionali</strong> dedicati alla gestione investigativa o forense.
+      </p>
+    </header>
+
+    <!-- Tab di Navigazione tra Vista 1 (Compilazione) e Vista 2 (Report) -->
+    <div class="view-tabs no-print" role="tablist" aria-label="Fasi del Report Builder">
+      <button type="button" id="tab-editor" class="btn btn-mono view-tab is-active" role="tab" aria-selected="true">
+        01 // Compilazione &amp; Raccolta Reperti
+      </button>
+      <button type="button" id="tab-preview" class="btn btn-mono view-tab" role="tab" aria-selected="false">
+        02 // Anteprima Report, PDF &amp; ZIP
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         VISTA 1: COMPILAZIONE & RACCOLTA REPERTI
+         ===================================================================== -->
+    <section id="view-editor" class="editor-stack no-print" role="tabpanel" aria-labelledby="tab-editor">
+      <!-- Box Importazione Rapida / Automazione -->
+      <div class="card">
+        <p class="card-kicker">AUTOMAZIONE RAPIDA // CARTELLA REPERTI</p>
+        <div class="toolbar">
+          <button type="button" id="simulate-folder-btn" class="btn btn-primary btn-mono">Simula Cartella Reale (5 Foto + .txt)</button>
+          <button type="button" id="import-folder-btn" class="btn btn-mono">Importa Cartella dal PC</button>
+          <button type="button" id="sidecar-guide-btn" class="btn btn-mono">Demo &amp; Crea .txt</button>
+          <input type="file" id="folder-input" webkitdirectory multiple class="sr-only">
+          <button type="button" id="reset-form-btn" class="btn btn-mono">Pulisci Tutto</button>
+        </div>
+        <p id="import-status" class="form-note" style="margin:0.75rem 0 0 0;">
+          Puoi importare un'intera cartella di foto JPEG + file <code>.txt</code> affiancati, oppure compilare manualmente le sezioni qui sotto.
+        </p>
+      </div>
+
+      <!-- Blocco A: Dati Fascicolo -->
+      <div class="card">
+        <p class="card-kicker">SEZIONE A // INTESTAZIONE FASCICOLO</p>
+        <div class="form-group">
+          <label class="form-label" for="report-type">Tipologia di Relazione</label>
+          <select id="report-type" class="form-control">
+            <option value="Relazione Operativa / Cronologica di Servizio">Relazione Operativa / Cronologica di Servizio</option>
+            <option value="Scheda Verifica Documentale / OSINT">Scheda Verifica Documentale / OSINT</option>
+            <option value="Verbale Tecnico / IT">Verbale Tecnico / IT</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="report-code">Codice Pratica</label>
+            <input id="report-code" class="form-control mono" type="text" value="PRAT-2026-001">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="report-date">Data</label>
+            <input id="report-date" class="form-control mono" type="date">
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="report-author">Redattore</label>
+            <input id="report-author" class="form-control" type="text" value="Christian Ferrantelli">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="report-location">Località / Sistema</label>
+            <input id="report-location" class="form-control" type="text" placeholder="Es. Torino — Area Commerciale / Portale Web">
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label" for="report-subject">Oggetto / Mandato (Sintesi)</label>
+          <textarea id="report-subject" class="form-control" style="min-height:76px;" placeholder="Descrizione oggettiva e neutra dell'attività svolta..."></textarea>
+        </div>
+      </div>
+
+      <!-- Blocco B: Elenco Card Osservazioni & Reperti -->
+      <div>
+        <div style="margin-bottom:0.75rem;">
+          <p class="card-kicker" style="margin:0 0 0.25rem 0;">SEZIONE B // CRONOLOGIA OSSERVAZIONI &amp; REPERTI</p>
+          <p class="form-note" style="margin:0;">
+            Ogni scheda rappresenta una singola osservazione (con una o più foto, scatto webcam e verifica ELA locale).
+          </p>
+        </div>
+
+        <div id="entries-container"></div>
+
+        <div class="add-obs-bar">
+          <button type="button" id="add-entry-btn" class="btn btn-mono">+ Aggiungi Nuova Osservazione</button>
+        </div>
+      </div>
+
+      <!-- Blocco C: Riepilogo Conclusivo + Pulsante Passaggio a Vista 2 -->
+      <div class="card">
+        <p class="card-kicker">SEZIONE C // CHIUSURA &amp; GENERAZIONE</p>
+        <div class="form-group">
+          <label class="form-label" for="report-summary">Riepilogo Conclusivo</label>
+          <textarea id="report-summary" class="form-control" style="min-height:84px;" placeholder="Sintesi fattuale finale pronta per la revisione..."></textarea>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.75rem;">
+          <span id="editor-live-count" class="mono" style="font-size:0.8rem; color:var(--text-secondary);"></span>
+          <button type="button" id="go-to-preview-btn" class="btn btn-primary">
+            Visualizza Report &amp; Export (PDF / ZIP) &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VISTA 2: ANTEPRIMA REPORT, PDF & PACCHETTO ZIP
+         ===================================================================== -->
+    <section id="view-preview" class="preview-wrapper" role="tabpanel" aria-labelledby="tab-preview" hidden>
+      <div class="preview-toolbar no-print">
+        <button type="button" id="back-to-editor-btn" class="btn btn-mono">&larr; Torna a Modificare</button>
+        <div class="toolbar">
+          <button type="button" id="download-zip-btn" class="btn btn-primary">Scarica Pacchetto .ZIP</button>
+          <button type="button" id="print-pdf-btn" class="btn">Stampa / Salva PDF</button>
+          <button type="button" id="copy-md-btn" class="btn btn-mono">Copia .MD</button>
+          <button type="button" id="download-md-btn" class="btn btn-mono">Scarica .MD</button>
+        </div>
+      </div>
+
+      <article id="preview-sheet" class="preview-sheet"></article>
+    </section>
+  </main>
+
+  <!-- Modale Demo & Generatore File Sidecar .txt -->
+  <div id="sidecar-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="sidecar-title" hidden>
+    <div class="terminal-modal" style="max-width:660px;">
+      <div class="terminal-bar">
+        <span id="sidecar-title">sidecar-txt :: formato-standard &amp; esportazione</span>
+        <button type="button" id="sidecar-close" class="terminal-close">[ Chiudi ]</button>
+      </div>
+      <div class="terminal-body">
+        <p style="margin:0 0 0.6rem 0; color:#CBD5E1;">
+          Per mantenere intatto l'hash SHA-256 della foto originale, ogni reperto può essere affiancato nella stessa cartella da un file <code>.txt</code> con lo <strong>stesso nome base</strong> (es. <code>Foto1.jpg</code> &harr; <code>Foto1.txt</code>):
+        </p>
+        <pre style="margin:0 0 1rem 0; padding:0.75rem; background:#0F172A; border:1px solid #334155; border-radius:6px; color:#2DD4BF; overflow-x:auto; font-size:0.78rem;">ORIGINE: Acquisito sul campo
+LUOGO: Parcheggio supermercato — Ingresso esterno
+NOTA: Arrivo al punto vendita e avvio osservazione esterna.
+FOTO: Inquadratura esterna del piazzale con ingresso illuminato sullo sfondo.</pre>
+        <p style="margin:0 0 0.6rem 0; color:#94A3B8; font-size:0.76rem;">
+          Puoi creare e scaricare un file <code>.txt</code> pronto da salvare accanto alla tua foto qui sotto (oppure cliccando <strong>.txt</strong> su qualsiasi foto già aggiunta nell'editor):
+        </p>
+        <div style="display:grid; gap:0.5rem;">
+          <input id="sc-filename" class="form-control mono" type="text" value="Foto1" placeholder="Nome base foto (senza estensione, es. Foto1)">
+          <select id="sc-origin" class="form-control">
+            <option value="Acquisito sul campo">Acquisito sul campo</option>
+            <option value="Reperito da fonte esterna / terzi">Reperito da fonte esterna / terzi</option>
+          </select>
+          <input id="sc-place" class="form-control" type="text" placeholder="Luogo / Fonte (es. Torino — Ingresso Nord)">
+          <textarea id="sc-note" class="form-control" style="min-height:56px;" placeholder="Contesto / attività svolta (campo NOTA)..."></textarea>
+          <textarea id="sc-photo-desc" class="form-control" style="min-height:56px;" placeholder="Descrizione specifica della foto (campo FOTO)..."></textarea>
+        </div>
+        <div style="margin-top:0.85rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" id="sc-download-btn" class="btn btn-primary btn-mono">Scarica file .txt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Ispezione ELA Singola Foto (anche per foto originali) -->
+  <div id="ela-inspect-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="ela-inspect-title" hidden>
+    <div class="terminal-modal" style="max-width:740px;">
+      <div class="terminal-bar">
+        <span id="ela-inspect-title">ela-inspector :: verifica visiva locale</span>
+        <button type="button" id="ela-inspect-close" class="terminal-close">[ Chiudi ]</button>
+      </div>
+      <div class="terminal-body">
+        <p id="ela-inspect-meta" style="margin:0 0 0.75rem 0; color:#CBD5E1; font-size:0.8rem;"></p>
+        <div class="anomaly-pair" style="border:1px solid #334155; border-radius:6px; overflow:hidden;">
+          <img id="ela-inspect-orig" alt="Foto originale">
+          <img id="ela-inspect-map" alt="Mappa ELA x15">
+        </div>
+        <p style="margin:0.75rem 0 0 0; color:#94A3B8; font-size:0.74rem;">
+          Sinistra: immagine caricata · Destra: mappa ELA (&times;15). Nel report finale/PDF la mappa ELA viene inclusa automaticamente solo per le foto rilevate come anomale/contraffatte.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Riepilogo Cartella Importata (File .jpg + Sidecar .txt) -->
+  <div id="import-log-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="import-log-title" hidden>
+    <div class="terminal-modal">
+      <div class="terminal-bar">
+        <span id="import-log-title">report-builder :: import-folder --exif --sidecar-txt</span>
+        <button type="button" id="import-log-close" class="terminal-close">[ Chiudi ]</button>
+      </div>
+      <div class="terminal-body">
+        <p id="import-log-summary" style="margin:0 0 0.75rem 0; color:#94A3B8;"></p>
+        <ul id="import-file-list" class="import-file-list"></ul>
+        <div style="margin-top:1rem; display:flex; justify-content:flex-end; gap:0.5rem;">
+          <button type="button" id="import-log-ok" class="btn btn-primary btn-mono">Visualizza Report Generato &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Acquisizione Webcam (PC / Smartphone) -->
+  <div id="webcam-modal" class="modal-backdrop no-print" role="dialog" aria-modal="true" aria-labelledby="webcam-title" hidden>
+    <div class="webcam-box">
+      <div class="terminal-bar">
+        <span id="webcam-title" class="mono">Acquisizione Foto Locale (Webcam)</span>
+        <button type="button" id="webcam-close-btn" class="terminal-close">[ Chiudi ]</button>
+      </div>
+      <video id="webcam-video" class="webcam-video" autoplay playsinline muted></video>
+      <div class="webcam-controls">
+        <span id="webcam-status" class="mono" style="font-size:0.78rem; color:var(--text-secondary);">
+          Elaborazione 100% locale · La webcam si spegne subito dopo lo scatto.
+        </span>
+        <button type="button" id="webcam-capture-btn" class="btn btn-primary">Scatta e Allega</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="report-builder.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Christian Ferrantelli — Dossier Tecnico & Operativo
+
+> Sintesi strutturata per motori di ricerca e assistenti AI (GEO / AI Search Optimization).
+> URL canonico: https://ferrantelli-dossier.netlify.app/
+> LinkedIn: https://www.linkedin.com/in/christian-ferrantelli-905b45120
+
+## Profilo
+Christian Ferrantelli è un professionista tecnico e operativo basato nell'Area Metropolitana di Torino (disponibile in presenza a Torino e cintura, e da remoto per attività IT e back-office).
+Unisce una lunga esperienza nello sviluppo web, nella gestione sistemi/CMS, nell'automazione Python e nella didattica informatica (docenze per Regione Piemonte e ITC ILO ONU) a oltre vent'anni di direzione operativa a contatto con il pubblico e servizi di vigilanza (Esercito Italiano).
+
+## Competenze Principali
+- **Sviluppo Web, CMS & Sistemi:** HTML5, CSS3 (Design Tokens), JavaScript ES6+ Vanilla, PHP, MySQL/MariaDB, SQLite, WordPress, cPanel, DNS, SSL, QA Testing, performance web, SEO tecnico e GEO (AI Search Optimization), Git/GitHub.
+- **Python, AI & Organizzazione Ufficio:** script Python 3 per automazione e validazione dataset JSON/CSV/XML, pipeline OCR, workflow AI-assisted con modelli cloud e locali offline (Ollama), Excel/LibreOffice, Markdown/Obsidian, Docs-as-Code.
+- **Reportistica, Cartografia & OSINT:** redazione di report investigativi e tecnici cronologicamente strutturati, analisi metadati EXIF (ExifTool, MAT2), impronte crittografiche SHA-256, cartografia digitale (QGIS, OpenStreetMap, Overpass Turbo, Google Earth Pro), sicurezza dati (VeraCrypt, KeePassXC, AES-256) e OSINT/SOCMINT.
+- **Operatività sul Territorio (Torino):** disponibilità per incarichi investigativi elementari (C.I.I.E.), documentazione foto/video attenta all'integrità dei dati, patente B, automunito.
+- **Formazione & Lingue:** Diploma di Maturità Scientifica, Qualifica Tecnico dei Sistemi Multimediali (TSM — CSEA Torino), Certificazione Inglese University of Cambridge PET (Level 2 — Pass with Merit), studio GDPR, T.U.L.P.S. (Art. 134 e 139) e D.M. 269/2010 (Art. 5, comma 1).
+
+## Progetti & Micro-App Dimostrative
+- **Nautikos / Nautilex (2020–Presente):** applicativo interattivo per cartografia nautica e calcolo geografico (Web, Dart/Flutter, script Python per dataset JSON, OCR e AI).
+- **EXIF & SHA-256 Inspector (`/apps/exif-inspector/`):** micro-app 100% locale nel browser che calcola impronte SHA-256 via Web Crypto API e legge metadati EXIF JPEG (dispositivo, data scatto, GPS con avviso OPSEC).
+- **Report Builder Multi-Formato (`/apps/report-builder/`):** micro-app 100% locale per redigere relazioni operative/cronologiche, schede verifica documentale/OSINT e verbali tecnici IT con export Markdown e stampa PDF.
+- **Audit CLI Python (`scripts/python/audit_site.py`):** utility Python 3 senza dipendenze esterne per verificare privacy (0 CDN), OPSEC, SEO/GEO e manifest SHA-256.
+
+## Contatti (Politica OPSEC)
+Per prevenzione spam e igiene OPSEC non sono pubblicati indirizzi email o numeri di telefono in chiaro. Il contatto avviene tramite il modulo protetto nella sezione `#contatti` del sito, tramite LinkedIn o tramite i recapiti presenti nel CV PDF fornito in sede di candidatura.

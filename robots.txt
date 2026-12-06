@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ferrantelli-dossier.netlify.app/sitemap.xml

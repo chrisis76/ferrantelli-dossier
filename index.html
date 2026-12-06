@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SEO Primario -->
+  <title>Christian Ferrantelli — Sviluppo Web, Automazione &amp; Tecnologie Investigative</title>
+  <meta name="description" content="Profilo tecnico e operativo di Christian Ferrantelli (Area Metropolitana di Torino / Remoto): sviluppo web HTML5/CSS3/JS/PHP, Python, cartografia digitale (Nautikos), SEO/GEO, reportistica, OSINT e operatività C.I.I.E.">
+  <meta name="author" content="Christian Ferrantelli">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ferrantelli-dossier.netlify.app/">
+
+  <!-- Open Graph & Social Card -->
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Christian Ferrantelli — Dossier Tecnico &amp; Operativo">
+  <meta property="og:description" content="Sviluppo Web, Automazione Python, Cartografia Digitale (Nautikos), SEO/GEO, Reportistica Investigativa e Supporto Operativo (Torino / Remoto).">
+  <meta property="og:url" content="https://ferrantelli-dossier.netlify.app/">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Christian Ferrantelli — Dossier Tecnico &amp; Operativo">
+  <meta name="twitter:description" content="Sviluppo Web, Automazione Python, Cartografia Digitale, SEO/GEO e Tecnologie Investigative (Torino / Remoto).">
+
+  <!-- Favicon & Preload Font Locale (0 CDN esterne) -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Design System & Stili -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Dati Strutturati JSON-LD (Schema.org — SEO & AI Search / GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "Christian Ferrantelli — Dossier Tecnico & Operativo",
+    "url": "https://ferrantelli-dossier.netlify.app/",
+    "inLanguage": "it-IT",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Christian Ferrantelli",
+      "jobTitle": "Sviluppatore Web, Automazione & Supporto Tecnico-Investigativo",
+      "description": "Professionista con doppia anima tecnologica e operativa: oltre vent'anni tra sviluppo web, gestione sistemi/CMS, automazione Python, cartografia digitale (progetto Nautikos) e direzione operativa a contatto con il pubblico, affiancati da competenze in reportistica strutturata, analisi metadati, OSINT e supporto operativo C.I.I.E.",
+      "image": "https://ferrantelli-dossier.netlify.app/assets/img/CF_Informale.png",
+      "sameAs": [
+        "https://www.linkedin.com/in/christian-ferrantelli-905b45120"
+      ],
+      "workLocation": {
+        "@type": "Place",
+        "name": "Area Metropolitana di Torino, Italia"
+      },
+      "knowsAbout": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "PHP",
+        "Python",
+        "Dart / Flutter",
+        "MySQL / SQLite",
+        "WordPress / CMS",
+        "cPanel & Web Hosting",
+        "Web Performance",
+        "Technical SEO",
+        "Generative Engine Optimization (GEO)",
+        "QGIS & Digital Cartography",
+        "OSINT & SOCMINT",
+        "EXIF Metadata Analysis",
+        "SHA-256 File Integrity",
+        "Local LLM (Ollama)",
+        "Investigative Reporting",
+        "Privacy by Design",
+        "GDPR",
+        "T.U.L.P.S. Art. 134 e 139"
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
+
+  <!-- Header Sticky -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#profilo" class="brand" aria-label="Christian Ferrantelli — Torna in cima">
+        <span class="brand-code">CF // DOSSIER</span>
+        <span>Christian Ferrantelli</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Navigazione principale">
+        <ul class="nav-links">
+          <li><a href="#competenze">02 Competenze</a></li>
+          <li><a href="#laboratorio">03 Laboratorio</a></li>
+          <li><a href="#normativa">04 Normativa</a></li>
+          <li><a href="#background">05 Percorso</a></li>
+          <li><a href="#contatti">06 Contatti</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <button type="button" id="inspect-trigger" class="btn btn-mono" aria-haspopup="dialog" aria-controls="inspect-modal">
+            [ Ispeziona &amp; Privacy ]
+          </button>
+          <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Cambia tema chiaro o scuro" aria-pressed="false">
+            Tema: Chiaro
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- 01 — HERO SECTION -->
+    <section id="profilo" class="dossier-section hero" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-top">
+          <div>
+            <div class="status-badge">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>DISPONIBILE — AREA METROPOLITANA DI TORINO / REMOTO</span>
+            </div>
+
+            <h1 id="hero-heading" class="hero-title">Christian Ferrantelli</h1>
+            <p class="hero-payoff">
+              Sviluppo Web, Automazione &amp; Cartografia Digitale &nbsp;|&nbsp; Reportistica, OSINT &amp; Supporto Operativo
+            </p>
+            <p class="hero-bio">
+              Unisco una lunga esperienza nello sviluppo web, nella gestione sistemi/CMS, nell'automazione Python e nella
+              didattica informatica a oltre vent'anni di direzione operativa a contatto con il pubblico e servizi di vigilanza.
+              Applico questo metodo ibrido tanto a progetti IT e tool interni quanto al supporto d'ufficio investigativo,
+              alla verifica metadati/OSINT e agli incarichi operativi sul territorio (C.I.I.E.).
+            </p>
+
+            <div class="hero-cta">
+              <a href="#laboratorio" class="btn btn-primary">Esplora Laboratorio &amp; Progetti</a>
+              <a href="#contatti" class="btn">Contattami (Form OPSEC)</a>
+            </div>
+          </div>
+
+          <figure class="profile-frame" style="margin:0;">
+            <img
+              src="assets/img/CF_Informale.png"
+              alt="Ritratto di Christian Ferrantelli"
+              class="profile-photo"
+              width="341"
+              height="420"
+            >
+            <figcaption class="profile-caption">ID // CF-TO · PRIVACY-FIRST</figcaption>
+          </figure>
+        </div>
+
+        <div class="pillars-grid" aria-label="Tre pilastri operativi">
+          <article class="card card-compact">
+            <p class="card-kicker">01 // SVILUPPO &amp; TOOL INTERNI</p>
+            <h3>Web, Python, CMS &amp; AI</h3>
+            <p>HTML5/CSS3/JS, PHP, MySQL, WordPress, script Python, SEO/GEO tecnico, hosting cPanel e workflow AI-assisted (anche LLM locali).</p>
+          </article>
+
+          <article class="card card-compact">
+            <p class="card-kicker">02 // REPORT, DATI &amp; CARTOGRAFIA</p>
+            <h3>Ordine Documentale &amp; OSINT</h3>
+            <p>Relazioni cronologiche oggettive, integrità digitale (SHA-256, EXIF/ExifTool), cartografia GIS/QGIS e verifiche su fonti aperte.</p>
+          </article>
+
+          <article class="card card-compact">
+            <p class="card-kicker">03 // OPERATIVITÀ &amp; SICUREZZA</p>
+            <h3>Ufficio &amp; Territorio (C.I.I.E.)</h3>
+            <p>Organizzazione flussi d'ufficio, osservazione sul campo, background di vigilanza (Esercito Italiano), automunito nell'area di Torino.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — COMPETENZE TECNICHE, DIGITALI & OPERATIVE -->
+    <section id="competenze" class="dossier-section" aria-labelledby="competenze-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">02 // MATRICE COMPETENZE</span>
+          <h2 id="competenze-heading" class="section-title">Competenze Tecniche, Digitali &amp; Operative</h2>
+          <p class="section-lead">
+            Stack tecnologico completo unito a strumenti open source per l'analisi dati, la sicurezza operativa e la gestione documentale.
+          </p>
+        </header>
+
+        <div class="cards-grid-2">
+          <article class="card">
+            <p class="card-kicker">AREA A // WEB, CMS &amp; SISTEMI</p>
+            <h3>Sviluppo Web, Tool Interni &amp; Performance</h3>
+            <ul class="card-list">
+              <li>Sviluppo e manutenzione siti in <strong>HTML5, CSS3, JavaScript (ES6+), PHP</strong> e piattaforme <strong>WordPress / CMS</strong>.</li>
+              <li>Database <strong>MySQL / MariaDB, SQLite</strong>; gestione hosting (<strong>cPanel</strong>, DNS, SSL, backup, Linux/Ubuntu base) e <strong>QA Testing</strong>.</li>
+              <li>Ottimizzazione performance, <strong>SEO/GEO tecnico</strong>, comprensione metriche/eventi web, Git/GitHub e VS Code.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">HTML5/CSS3/JS</span>
+              <span class="tag">PHP / MySQL</span>
+              <span class="tag">WordPress</span>
+              <span class="tag">cPanel / SSL</span>
+              <span class="tag">SEO/GEO</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">AREA B // PYTHON, AI &amp; UFFICIO DIGITALE</p>
+            <h3>Automazione Python, AI &amp; Organizzazione Ufficio</h3>
+            <ul class="card-list">
+              <li>Script <strong>Python 3</strong> per automazione, estrazione/normalizzazione dataset (<strong>JSON, CSV, XML</strong>), OCR e controlli di integrità.</li>
+              <li>Workflow <strong>AI-assisted</strong> con modelli cloud e locali offline (<strong>Ollama</strong>) per elaborazione riservata di documenti e prototipazione.</li>
+              <li>Gestione attività d'ufficio, <strong>Excel / LibreOffice</strong>, <strong>Markdown / Obsidian</strong>, manuali operativi (SOP) e <em>Docs-as-Code</em>.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Python 3</span>
+              <span class="tag">JSON / CSV / OCR</span>
+              <span class="tag">Ollama (LLM)</span>
+              <span class="tag">Docs-as-Code</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">AREA C // REPORTISTICA, CARTOGRAFIA &amp; OSINT</p>
+            <h3>Reportistica, Metadati, GIS &amp; Sicurezza Dati</h3>
+            <ul class="card-list">
+              <li>Redazione di <strong>report investigativi e tecnici</strong> chiari, imparziali e cronologicamente strutturati per ufficio, aziende o studi legali.</li>
+              <li>Analisi e pulizia metadati (<strong>EXIF / ExifTool / MAT2</strong>), impronte <strong>SHA-256</strong> e fonti aperte (<strong>OSINT / SOCMINT</strong>, Google Dorks, Maltego CE).</li>
+              <li>Cartografia digitale e geolocalizzazione (<strong>QGIS, OpenStreetMap, Overpass Turbo, Google Earth Pro</strong>) e sicurezza archivi (<strong>VeraCrypt, KeePassXC, AES-256</strong>).</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">Reportistica</span>
+              <span class="tag">EXIF / SHA-256</span>
+              <span class="tag">QGIS / OSM</span>
+              <span class="tag">OSINT</span>
+              <span class="tag">VeraCrypt</span>
+            </div>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">AREA D // TERRITORIO (FIELD) &amp; AFFIDABILITÀ</p>
+            <h3>Operatività sul Campo (C.I.I.E.) &amp; Riservatezza</h3>
+            <ul class="card-list">
+              <li>Disponibilità per <strong>incarichi investigativi elementari (C.I.I.E.)</strong> e attività di osservazione nell'area di Torino e provincia.</li>
+              <li>Documentazione foto/video attenta all'integrità dei dati (orari, coordinate, metadati) e rigoroso rispetto del segreto professionale.</li>
+              <li>Ottime capacità di guida, conoscenza capillare del territorio torinese; patente B, automunito.</li>
+            </ul>
+            <div class="tag-list">
+              <span class="tag">C.I.I.E.</span>
+              <span class="tag">Torino e Cintura</span>
+              <span class="tag">Automunito</span>
+              <span class="tag">Riservatezza</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 — LABORATORIO, MICRO-APP & PROGETTI -->
+    <section id="laboratorio" class="dossier-section" aria-labelledby="laboratorio-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">03 // LABORATORIO &amp; FASCICOLI PROGETTO</span>
+          <h2 id="laboratorio-heading" class="section-title">Micro-App Client-Side &amp; Progetti Reali</h2>
+          <p class="section-lead">
+            Strumenti funzionanti al 100% nel browser (zero upload su server esterni) affiancati ai miei progetti software e di automazione.
+          </p>
+        </header>
+
+        <div class="cards-grid-2">
+          <article class="card lab-card">
+            <div>
+              <div class="lab-meta">
+                <span class="card-kicker">TOOL 01 // INTEGRITÀ &amp; METADATI</span>
+                <span class="badge-phase badge-live">LIVE · CLIENT-SIDE</span>
+              </div>
+              <h3>Ispettore Metadati EXIF, SHA-256 &amp; Confronto ELA</h3>
+              <p>
+                Mini-app locale in Vanilla JS per ispezionare immagini e file: calcola l'impronta <strong>SHA-256</strong>, estrae i metadati <strong>EXIF/GPS</strong>, genera la mappa visiva <strong>ELA (Error Level Analysis)</strong> e confronta due foto (originale vs ritoccata AI) senza inviare nulla in rete.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a href="apps/exif-inspector/index.html" class="btn btn-primary btn-mono">Apri EXIF &amp; ELA &rarr;</a>
+              <a href="apps/exif-inspector/index.html#confronto" class="btn btn-mono">Confronto 2 Foto &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card lab-card">
+            <div>
+              <div class="lab-meta">
+                <span class="card-kicker">TOOL 02 // REPORTISTICA MULTI-FORMATO</span>
+                <span class="badge-phase badge-live">LIVE · CLIENT-SIDE</span>
+              </div>
+              <h3>Generatore di Report Standardizzato</h3>
+              <p>
+                Interfaccia dimostrativa per redigere <strong>Relazioni Operative</strong>, <strong>Verifiche Documentali/OSINT</strong> o <strong>Verbali IT</strong> con <strong>più foto per singola osservazione</strong> (da file, smartphone o <strong>webcam PC</strong>), impronte <strong>SHA-256</strong>, stampa PDF impaginata ed export <strong>pacchetto .ZIP</strong>. <em>(Strumento a scopo dimostrativo: non sostituisce software professionali dedicati.)</em>
+              </p>
+            </div>
+            <div>
+              <a href="apps/report-builder/index.html" class="btn btn-primary btn-mono">Apri Report Builder &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card lab-card">
+            <div>
+              <div class="lab-meta">
+                <span class="card-kicker">FASCICOLO PRJ-001 // PROGETTO REALE (2020–OGGI)</span>
+                <span class="badge-phase badge-live">ATTIVO</span>
+              </div>
+              <h3>Nautikos / Nautilex — Cartografia &amp; Automazione</h3>
+              <p>
+                Applicativo interattivo dedicato alla <strong>cartografia nautica</strong> e al calcolo/risoluzione di esercizi geografici, sviluppato con <strong>HTML5/CSS3/JS, Dart/Flutter</strong> e script <strong>Python</strong> per validazione dataset <strong>JSON</strong>, pipeline <strong>OCR</strong> e supporto AI.
+              </p>
+            </div>
+            <div class="tag-list">
+              <span class="tag">Cartografia / GPS</span>
+              <span class="tag">Dart / Flutter</span>
+              <span class="tag">Python / JSON</span>
+              <span class="tag">OCR + AI</span>
+            </div>
+          </article>
+
+          <article class="card lab-card">
+            <div>
+              <div class="lab-meta">
+                <span class="card-kicker">FASCICOLO PRJ-002 // ARCHITETTURA &amp; PYTHON CLI</span>
+                <span class="badge-phase badge-live">LIVE IN REPO</span>
+              </div>
+              <h3><code>ferrantelli-dossier</code> &amp; Audit Automatico Python</h3>
+              <p>
+                Questo stesso repository dimostra <em>Docs-as-Code</em> (<code>docs/INDEX.md</code>, <code>docs/adr/</code>), skill AI versionate (<code>.agents/skills/</code>), SEO/GEO (<code>llms.txt</code>) e lo script CLI <code>scripts/python/audit_site.py</code> che verifica automaticamente privacy, OPSEC, JSON-LD e impronte SHA-256.
+              </p>
+            </div>
+            <div>
+              <button type="button" class="btn btn-mono" data-open-inspect>Ispeziona Stack &amp; Privacy</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 — PRIVACY-BY-DESIGN, NORMATIVA & FORMAZIONE -->
+    <section id="normativa" class="dossier-section" aria-labelledby="normativa-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">04 // CONFORMITÀ, TITOLI &amp; FORMAZIONE</span>
+          <h2 id="normativa-heading" class="section-title">Privacy-by-Design, Quadro Normativo &amp; Formazione</h2>
+          <p class="section-lead">
+            Consapevolezza normativa unita a formazione tecnica strutturata e certificazione linguistica internazionale.
+          </p>
+        </header>
+
+        <div class="cards-grid-2">
+          <article class="card">
+            <p class="card-kicker">NORMATIVA &amp; ETICA DEI DATI</p>
+            <h3>Riferimenti Studiati e Applicati</h3>
+            <ul class="card-list">
+              <li><strong>GDPR (Reg. UE 2016/679):</strong> minimizzazione dei dati, <em>Privacy by Design</em>, elaborazione locale e protezione archivi.</li>
+              <li><strong>T.U.L.P.S. (Art. 134 e seguenti &amp; Art. 139):</strong> disciplina delle licenze prefettizie, segreto professionale e collaborazione con l'autorità di P.S.</li>
+              <li><strong>D.M. 269/2010 (Art. 5, comma 1):</strong> ambiti di indagine autorizzati, collaboratori C.I.I.E. e integrità probatoria dei report.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">TITOLI, LINGUE &amp; AGGIORNAMENTO</p>
+            <h3>Percorso Formativo</h3>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <span class="timeline-label">In corso // Aggiornamento</span>
+                <p>Workflow AI-assisted, automazione Python, SEO/GEO tecnico, disciplina T.U.L.P.S. / D.M. 269/2010 e metodologia OSINT.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-label">Lingua Inglese</span>
+                <p><strong>University of Cambridge PET (Level 2 — Pass with Merit)</strong>: livello B1+ consolidato, lettura fluida di documentazione tecnica IT e OSINT.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-label">2000–2001 &middot; 1996</span>
+                <p><strong>Qualifica Tecnico dei Sistemi Multimediali (TSM)</strong> — CSEA Torino · <strong>Diploma di Maturità Scientifica</strong> — Liceo Statale "Augusto Monti".</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — PERCORSO PROFESSIONALE & ATTITUDINI TRASFERIBILI -->
+    <section id="background" class="dossier-section" aria-labelledby="background-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">05 // PERCORSO &amp; ATTITUDINI TRASFERIBILI</span>
+          <h2 id="background-heading" class="section-title">Esperienze Tecniche, Operative &amp; Sicurezza</h2>
+        </header>
+
+        <blockquote class="callout-box">
+          &ldquo;Oltre vent'anni tra direzione operativa a contatto con il pubblico, sviluppo web, didattica informatica e servizi di vigilanza hanno affinato osservazione silenziosa, rigore documentale, lettura dei contesti umani e lucidità sotto pressione.&rdquo;
+        </blockquote>
+
+        <div class="cards-grid-2">
+          <article class="card">
+            <p class="card-kicker">PERCORSO TECNOLOGICO &amp; DIDATTICO</p>
+            <h3>Web, Sistemi, QA &amp; Formazione</h3>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <span class="timeline-label">2020 – Presente // Indipendente</span>
+                <p><strong>Sviluppatore Web, Cartografia &amp; Automazione (Nautikos / Nautilex):</strong> applicativi web/Flutter cartografici, script Python per JSON/OCR e integrazione AI.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-label">2005 – 2019 // Freelance (Torino &amp; Remoto)</span>
+                <p><strong>Web Developer, Sistemista Hosting &amp; Supporto Tecnico:</strong> siti/portali (HTML, CSS, JS, PHP, MySQL, WordPress), cPanel/SSL/backup, troubleshooting e manuali SOP.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-label">2002 – 2004 // Trust Torino</span>
+                <p><strong>Formatore ICT &amp; Coordinatore Corsi:</strong> docenza informatica e web per <strong>Regione Piemonte</strong> e <strong>ITC ILO ONU</strong>.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-label">2001 – 2002 // Emondo.com PLC (Torino)</span>
+                <p><strong>Web Master Senior &amp; QA Tester:</strong> sviluppo front-end, testing funzionale e segnalazione metodica delle anomalie.</p>
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">PERCORSO OPERATIVO, SICUREZZA &amp; AMMINISTRAZIONE</p>
+            <h3>Osservazione, Controllo &amp; Gestione</h3>
+            <ul class="timeline-list">
+              <li class="timeline-item">
+                <span class="timeline-label">1995 – 2026 // Area Metropolitana di Torino</span>
+                <p><strong>Direzione Operativa &amp; Gestione Attività Commerciali:</strong> direzione di strutture fino a 600 mq, coordinamento flussi/fornitori, tracciabilità documentale, compliance e lettura dei contesti relazionali.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-label">2006 – 2010 // Pro Loco Locale</span>
+                <p><strong>Segretario Amministrativo:</strong> gestione pratiche istituzionali, permessi comunali e coordinamento logistico eventi.</p>
+              </li>
+              <li class="timeline-item">
+                <span class="timeline-label">1997 – 1998 // Esercito Italiano</span>
+                <p><strong>Addetto Servizi di Vigilanza e Sicurezza Operativa (34° Gruppo Squadroni AVES "Toro", Venaria Reale):</strong> controllo accessi, presidio protocolli di sicurezza e gestione emergenze.</p>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 — CONTATTI OPSEC & SCHEDA RIEPILOGATIVA -->
+    <section id="contatti" class="dossier-section" aria-labelledby="contatti-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">06 // CONTATTI &amp; OPSEC</span>
+          <h2 id="contatti-heading" class="section-title">Contatti &amp; Scheda Riepilogativa</h2>
+          <p class="section-lead">
+            Per coerenza con le regole OPSEC e antispam, nessun indirizzo email o numero di telefono è esposto in chiaro nel codice pubblico.
+          </p>
+        </header>
+
+        <div class="contact-grid">
+          <article class="card">
+            <p class="card-kicker">PROFILO &amp; DOCUMENTO RIEPILOGATIVO</p>
+            <h3>CV (PDF) &amp; LinkedIn</h3>
+            <p>
+              I recapiti diretti completi sono riservati al CV in formato PDF (oppure forniti in risposta tramite il modulo a fianco).
+            </p>
+            <p>
+              <strong>Area operativa:</strong> Area Metropolitana di Torino (in presenza / field, patente B, automunito) &middot; Italia (remoto IT / back-office).
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;">
+              <a href="assets/docs/cv-profilo.pdf" class="btn btn-primary" download>
+                Scarica CV (PDF)
+              </a>
+              <a href="https://www.linkedin.com/in/christian-ferrantelli-905b45120" class="btn" target="_blank" rel="noopener noreferrer">
+                Profilo LinkedIn &nearr;
+              </a>
+            </div>
+            <p class="form-note">
+              Nota: carica il tuo CV finale in <code>assets/docs/cv-profilo.pdf</code> prima del deploy definitivo.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">CANALE PROTETTO // ZERO EMAIL IN CHIARO</p>
+            <h3>Invia un Messaggio</h3>
+            <form name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
+              <input type="hidden" name="form-name" value="contatti">
+              <p class="hp-field" aria-hidden="true">
+                <label>Non compilare questo campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
+              </p>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-name">Nome / Azienda</label>
+                <input class="form-control" id="contact-name" name="nome" type="text" required autocomplete="name" placeholder="Es. Studio / Azienda / Referente">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-reply">Recapito per la risposta (Email o Telefono)</label>
+                <input class="form-control" id="contact-reply" name="recapito" type="text" required placeholder="Come preferisci essere ricontattato">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="contact-message">Messaggio</label>
+                <textarea class="form-control" id="contact-message" name="messaggio" required placeholder="Indica brevemente il motivo del contatto o l'opportunità..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Invia Richiesta</button>
+              <p id="form-feedback" class="form-note" role="status" aria-live="polite">
+                Modulo predisposto per Netlify Forms con campo antispam honeypot e zero tracker di terze parti.
+              </p>
+            </form>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Tecnico -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Christian Ferrantelli</strong> — Dossier Tecnico &amp; Operativo
+        <div class="footer-meta">
+          HTML5 · CSS3 · Vanilla JS · Font Self-Hosted · 0 Cookie di Profilazione · 0 Tracker
+        </div>
+      </div>
+      <div>
+        <button type="button" class="btn btn-mono" data-open-inspect>[ Ispeziona Sorgente &amp; Privacy ]</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modale Terminale "[ Ispeziona Sorgente & Privacy ]" -->
+  <div id="inspect-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspect-title" hidden>
+    <div class="terminal-modal">
+      <div class="terminal-bar">
+        <span id="inspect-title">ferrantelli-dossier :: inspect --privacy --seo</span>
+        <button type="button" id="inspect-close" class="terminal-close" aria-label="Chiudi pannello ispezione">[ ESC / Chiudi ]</button>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-row">
+          <span class="terminal-key">STACK:</span> HTML5 + CSS3 (Design Tokens) + Vanilla JS ES6+ (Zero Framework)
+        </div>
+        <div class="terminal-row">
+          <span class="terminal-key">PRIVACY:</span> <span class="terminal-ok">0 Tracker · 0 Cookie di terze parti · 0 Chiamate CDN esterne</span>
+        </div>
+        <div class="terminal-row">
+          <span class="terminal-key">FONT:</span> Inter + JetBrains Mono ospitati localmente in <code>assets/fonts/</code>
+        </div>
+        <div class="terminal-row">
+          <span class="terminal-key">OPSEC:</span> Nessuna email/telefono in chiaro in HTML (Form Netlify + Honeypot)
+        </div>
+        <div class="terminal-row">
+          <span class="terminal-key">SEO / GEO:</span> HTML5 Semantico + JSON-LD Schema.org + <code>robots.txt</code> + <code>sitemap.xml</code> + <code>llms.txt</code>
+        </div>
+        <div class="terminal-row">
+          <span class="terminal-key">DOCS &amp; AI:</span> Docs-as-Code (<code>docs/INDEX.md</code>, <code>docs/adr/</code>) + Skill AI in <code>.agents/skills/</code>
+        </div>
+        <div class="terminal-row">
+          <span class="terminal-key">RUNTIME CHECK:</span> <span id="inspect-runtime" class="terminal-ok">Verifica in corso...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

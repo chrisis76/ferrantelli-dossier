@@ -1,0 +1,15 @@
+# Cartella privata locale (CV grezzi, bozze con dati personali — MAI su GitHub!)
+_private/
+private/
+
+# File di sistema e IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*.log
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/

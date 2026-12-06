@@ -1,0 +1,2 @@
+# Nessuna dipendenza esterna richiesta: gli script attuali utilizzano
+# esclusivamente la libreria standard di Python 3 (3.10+).
