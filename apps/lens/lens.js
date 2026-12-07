@@ -294,7 +294,7 @@ function renderDossierPanel() {
       <p class="card-kicker">DOSSIER // PANORAMICA</p>
       <h2 style="margin:0 0 0.6rem 0; font-size:1.3rem;">Tocca una fetta per esplorare</h2>
       <p style="color:var(--text-secondary);">
-        Ogni area della ruota si ricompone a 360° scendendo nei dettagli (fino al <strong>3° e 4° livello</strong>), con ampiezza proporzionata e badge <strong>Operativo / Upgrading</strong>.
+        Ogni area della ruota si apre progressivamente nei suoi dettagli, con ampiezza proporzionata e badge <strong>Operativo / Upgrading</strong>.
       </p>
       <div class="tag-list" style="margin-top:1rem;">
         ${persp.areas.map((a) => `<span class="tag">${escapeHtml(a.title)}</span>`).join("")}

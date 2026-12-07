@@ -11,7 +11,7 @@ export const LENS_PERSPECTIVES = {
     id: "competenze",
     label: "01 // Aree Profilo",
     intro:
-      "6 aree del profilo con ampiezza pesata e badge di stato (Operativo / Upgrading). Tocca uno spicchio per scendere fino al 3° livello.",
+      "Esplora le aree del profilo: tocca uno spicchio per approfondire competenze, strumenti ed esperienze.",
     areas: [
       {
         id: "sviluppo-software",
@@ -607,7 +607,7 @@ export const LENS_PERSPECTIVES = {
     id: "settori",
     label: "02 // Per Settore",
     intro:
-      "Stessi dati riorganizzati per obiettivo: scegli il settore che ti interessa per raccogliere subito competenze, certificati ed esperienze pertinenti.",
+      "Scegli il settore che ti interessa per raccogliere subito competenze, certificazioni ed esperienze pertinenti.",
     areas: [
       {
         id: "settore-investigazione",
@@ -830,7 +830,7 @@ export const LENS_PERSPECTIVES = {
         color: "#86198F",
         weight: 1.1,
         status: "operativo",
-        summary: "Inglese Cambridge PET, 5 autori, 8 film (per genere), 5 serie TV, 4 canali YouTube e hobby pratici — navigabili fino al 4° livello!",
+        summary: "Inglese Cambridge PET, autori, film, serie TV, canali YouTube e hobby pratici.",
         children: [
           {
             id: "pers-libri-schermo",
@@ -839,8 +839,8 @@ export const LENS_PERSPECTIVES = {
             color: "#9D174D",
             weight: 1.35,
             status: "operativo",
-            tags: ["6 Autori", "8 Film (per genere)", "5 Serie TV", "Livello 4 attivo"],
-            description: "Scegli tra Autori, Film o Serie TV per scendere fino al 4° livello con tutti i titoli specifici colorati per genere.",
+            tags: ["Autori", "Film (per genere)", "Serie TV"],
+            description: "Esplora autori preferiti, film colorati per genere e serie TV.",
             highlights: [
               "Autori: Dante Alighieri (Divina Commedia), Platone, Arthur Conan Doyle, Agatha Christie, Edgar Allan Poe, Jane Austen.",
               "Film: Matrix, Star Trek, Star Wars, 007, Sherlock Holmes (R. Downey Jr.), Frankenstein Jr., Dracula, Pulp Fiction.",
