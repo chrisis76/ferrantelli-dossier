@@ -24,6 +24,7 @@ Ogni documento ha una responsabilità precisa per mantenere il progetto leggibil
 | `04` | [`04-privacy-opsec-normativa.md`](04-privacy-opsec-normativa.md) | Privacy-by-design, OPSEC contatti, GDPR, T.U.L.P.S. (art. 134, 139) e D.M. 269/2010 | Attivo |
 | `05` | [`05-seo-geo-ottimizzazione.md`](05-seo-geo-ottimizzazione.md) | Ottimizzazione motori di ricerca (SEO) e ricerca AI (GEO): JSON-LD, `llms.txt`, Core Web Vitals | Attivo |
 | `06` | [`06-ai-workflow-guida.md`](06-ai-workflow-guida.md) | Metodologia di sviluppo AI-assisted, uso delle skill locali e convenzioni Git | Attivo |
+| `07` | [`07-mappa-contenuti-lens.md`](07-mappa-contenuti-lens.md) | Studio e Matrice Master interconnessa dei contenuti di `Dossier Lens` (6 spicchi) | Attivo |
 
 ---
 

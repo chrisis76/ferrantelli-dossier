@@ -180,13 +180,16 @@ function renderDonutAndPills(spinDir) {
     svg.classList.add(spinDir === "forward" ? "spin-forward" : "spin-back");
   }
 
-  const count = slices.length;
-  const stepAngle = 360 / count;
+  const totalWeight = slices.reduce((sum, s) => sum + (s.weight || 1), 0);
+  let currentAngle = -90;
 
   slices.forEach((slice, idx) => {
-    const startAngle = -90 + idx * stepAngle;
+    const sliceWeight = slice.weight || 1;
+    const stepAngle = (sliceWeight / totalWeight) * 360;
+    const startAngle = currentAngle;
     const endAngle = startAngle + stepAngle;
     const midAngle = startAngle + stepAngle / 2;
+    currentAngle = endAngle;
     const isSelected = level === 3 && state.activeLeafIdx === idx;
 
     const path = document.createElementNS(SVG_NS, "path");
@@ -234,6 +237,14 @@ function renderDonutAndPills(spinDir) {
   });
 }
 
+function renderStatusPill(status) {
+  if (!status) return "";
+  if (status === "upgrading") {
+    return `<span class="status-pill status-upgrading">&#8599; Upgrading</span>`;
+  }
+  return `<span class="status-pill status-operativo">&#9679; Operativo</span>`;
+}
+
 function renderQuickNote() {
   const box = document.getElementById("quick-note-box");
   if (!box) return;
@@ -244,10 +255,17 @@ function renderQuickNote() {
 
   if (item && item.leaves?.length) {
     const leaf = item.leaves[state.activeLeafIdx ?? 0];
+    const extLink = leaf.link
+      ? `<div><a href="${leaf.link.href}" class="leaf-ext-link" target="_blank" rel="noopener noreferrer">${escapeHtml(leaf.link.label)}</a></div>`
+      : "";
     box.style.borderLeftColor = leaf.color;
     box.innerHTML = `
-      <span class="quick-note-title">${escapeHtml(leaf.title)}</span>
+      <div class="quick-note-head">
+        <span class="quick-note-title">${escapeHtml(leaf.title)}</span>
+        ${renderStatusPill(leaf.status)}
+      </div>
       <p class="quick-note-text">${escapeHtml(leaf.note)}</p>
+      ${extLink}
       ${jumpLink}
     `;
     return;
@@ -256,7 +274,10 @@ function renderQuickNote() {
   if (area) {
     box.style.borderLeftColor = area.color;
     box.innerHTML = `
-      <span class="quick-note-title">${escapeHtml(area.title)}</span>
+      <div class="quick-note-head">
+        <span class="quick-note-title">${escapeHtml(area.title)}</span>
+        ${renderStatusPill(area.status)}
+      </div>
       <p class="quick-note-text">${escapeHtml(area.summary)}</p>
       ${jumpLink}
     `;
@@ -265,7 +286,9 @@ function renderQuickNote() {
 
   box.style.borderLeftColor = "var(--accent)";
   box.innerHTML = `
-    <span class="quick-note-title">Esplorazione a 3 livelli</span>
+    <div class="quick-note-head">
+      <span class="quick-note-title">Esplorazione a 3 livelli</span>
+    </div>
     <p class="quick-note-text">${escapeHtml(persp.intro)}</p>
   `;
 }
@@ -315,7 +338,10 @@ function renderDossierPanel() {
     : "";
 
   panel.innerHTML = `
-    <p class="card-kicker">DOSSIER // ${escapeHtml(area.shortLabel.toUpperCase())} &rsaquo; ${escapeHtml(item.shortLabel.toUpperCase())}</p>
+    <div class="quick-note-head" style="margin-bottom:0.35rem;">
+      <p class="card-kicker" style="margin:0;">DOSSIER // ${escapeHtml(area.shortLabel.toUpperCase())} &rsaquo; ${escapeHtml(item.shortLabel.toUpperCase())}</p>
+      ${renderStatusPill(item.status)}
+    </div>
     <h2 style="margin:0 0 0.5rem 0; font-size:1.3rem;">${escapeHtml(item.title)}</h2>
     <p style="color:var(--text-primary);">${escapeHtml(item.description)}</p>
     <ul class="detail-highlights">${listHtml}</ul>

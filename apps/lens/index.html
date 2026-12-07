@@ -186,11 +186,46 @@
       font-size: 0.86rem;
       line-height: 1.5;
     }
+    .quick-note-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      margin-bottom: 0.25rem;
+    }
     .quick-note-title {
       font-weight: 700;
       color: var(--text-primary);
-      display: block;
-      margin-bottom: 0.2rem;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 600;
+      padding: 0.12rem 0.45rem;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .status-operativo {
+      background: var(--status-ok-soft);
+      color: var(--status-ok);
+      border: 1px solid var(--status-ok);
+    }
+    .status-upgrading {
+      background: var(--status-warn-soft);
+      color: var(--status-warn);
+      border: 1px solid var(--status-warn);
+    }
+    .leaf-ext-link {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--accent);
     }
     .quick-note-text {
       color: var(--text-secondary);
