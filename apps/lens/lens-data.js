@@ -43,7 +43,7 @@ const CULTURE_MEDIA = {
     image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Edgar_Allan_Poe%2C_circa_1849%2C_restored%2C_squared_off.jpg/250px-Edgar_Allan_Poe%2C_circa_1849%2C_restored%2C_squared_off.jpg",
     imageAlt: "Dagherrotipo di Edgar Allan Poe (1849)",
     icon: "raven",
-    quote: "«Quoth the Raven: \"Nevermore\".»",
+    quote: "«Disse il Corvo: \"Mai più\".»",
     quoteBy: "Edgar Allan Poe · Il Corvo",
     link: { label: "Approfondisci su Wikipedia ↗", href: "https://it.wikipedia.org/wiki/Edgar_Allan_Poe" },
   },
