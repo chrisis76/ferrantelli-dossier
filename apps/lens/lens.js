@@ -1,9 +1,7 @@
 /**
- * lens.js — Motore SVG puro a 3 livelli con animazione "Ruota della Fortuna".
- * - Livello 1: Macro-aree (4 tonalità editoriali distinte)
- * - Livello 2: Categorie specifiche (ricompone l'anello a 360° + aggiorna Scheda Dossier)
- * - Livello 3: Voci sintetiche immediate nell'anello + box rapido (zero scroll su smartphone;
- *              la Scheda Dossier del Livello 2 rimane stabile sotto/a fianco!)
+ * lens.js — Motore SVG puro ricorsivo (supporta Livello 1, 2, 3, 4+ senza limiti!)
+ * con fette pesate proporzionalmente (weight), animazione "Ruota della Fortuna",
+ * badge Operativo / Upgrading e link cliccabili (es. ricerca YouTube).
  */
 
 import { initThemeToggle } from "../../js/components/theme.js";
@@ -18,9 +16,8 @@ const R_LABEL = 129;
 
 let state = {
   perspectiveId: "competenze",
-  activeAreaId: null,   // Livello 2 attivo
-  activeItemId: null,   // Livello 3 attivo (entra nelle foglie)
-  activeLeafIdx: null,  // Foglia selezionata nel Livello 3
+  path: [],            // Array di nodi attraversati (es. [Area, Categoria] o [Area, Categoria, SottoCat])
+  activeLeafIdx: null, // Indice della foglia selezionata quando il nodo corrente ha .leaves
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -36,23 +33,16 @@ function initLensControls() {
 }
 
 function goBackOneLevel() {
-  if (state.activeItemId) {
-    state.activeItemId = null;
-    state.activeLeafIdx = null;
-    renderAll("back");
-  } else if (state.activeAreaId) {
-    state.activeAreaId = null;
-    state.activeItemId = null;
-    state.activeLeafIdx = null;
-    renderAll("back");
-  }
+  if (state.path.length === 0) return;
+  state.path.pop();
+  state.activeLeafIdx = null;
+  renderAll("back");
 }
 
 function setPerspective(id) {
-  if (state.perspectiveId === id && !state.activeAreaId) return;
+  if (state.perspectiveId === id && state.path.length === 0) return;
   state.perspectiveId = id;
-  state.activeAreaId = null;
-  state.activeItemId = null;
+  state.path = [];
   state.activeLeafIdx = null;
 
   const btnComp = document.getElementById("persp-competenze");
@@ -70,20 +60,26 @@ function getCurrentPerspective() {
   return LENS_PERSPECTIVES[state.perspectiveId];
 }
 
-function getActiveArea() {
-  if (!state.activeAreaId) return null;
-  return getCurrentPerspective().areas.find((a) => a.id === state.activeAreaId) || null;
+function getCurrentNode() {
+  return state.path.length > 0 ? state.path[state.path.length - 1] : null;
 }
 
-function getActiveItem() {
-  const area = getActiveArea();
-  if (!area || !state.activeItemId) return null;
-  return area.children.find((c) => c.id === state.activeItemId) || null;
+function isLeafLevel() {
+  const node = getCurrentNode();
+  return Boolean(node && node.leaves && node.leaves.length > 0 && (!node.children || node.children.length === 0));
+}
+
+function getCurrentSlices() {
+  const node = getCurrentNode();
+  if (!node) return getCurrentPerspective().areas;
+  if (node.children && node.children.length > 0) return node.children;
+  if (node.leaves && node.leaves.length > 0) return node.leaves;
+  return [];
 }
 
 function renderAll(spinDir = "none") {
   renderBreadcrumb();
-  renderDonutAndPills(spinDir);
+  renderDonut(spinDir);
   renderQuickNote();
   renderDossierPanel();
 }
@@ -92,8 +88,6 @@ function renderBreadcrumb() {
   const nav = document.getElementById("lens-breadcrumb");
   if (!nav) return;
   const persp = getCurrentPerspective();
-  const area = getActiveArea();
-  const item = getActiveItem();
 
   nav.innerHTML = "";
 
@@ -102,35 +96,33 @@ function renderBreadcrumb() {
   rootBtn.className = "crumb-btn";
   rootBtn.textContent = persp.id === "competenze" ? "Profilo 360°" : "Settori";
   rootBtn.addEventListener("click", () => {
-    if (!state.activeAreaId) return;
-    state.activeAreaId = null;
-    state.activeItemId = null;
+    if (state.path.length === 0) return;
+    state.path = [];
     state.activeLeafIdx = null;
     renderAll("back");
   });
   nav.appendChild(rootBtn);
 
-  if (area) {
+  state.path.forEach((node, idx) => {
     nav.appendChild(createSep());
-    const areaBtn = document.createElement("button");
-    areaBtn.type = "button";
-    areaBtn.className = "crumb-btn";
-    areaBtn.textContent = area.shortLabel;
-    areaBtn.addEventListener("click", () => {
-      if (!state.activeItemId) return;
-      state.activeItemId = null;
-      state.activeLeafIdx = null;
-      renderAll("back");
-    });
-    nav.appendChild(areaBtn);
-  }
-
-  if (item) {
-    nav.appendChild(createSep());
-    const span = document.createElement("span");
-    span.textContent = item.shortLabel;
-    nav.appendChild(span);
-  }
+    const isLast = idx === state.path.length - 1;
+    if (isLast) {
+      const span = document.createElement("span");
+      span.textContent = node.shortLabel;
+      nav.appendChild(span);
+    } else {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "crumb-btn";
+      btn.textContent = node.shortLabel;
+      btn.addEventListener("click", () => {
+        state.path = state.path.slice(0, idx + 1);
+        state.activeLeafIdx = null;
+        renderAll("back");
+      });
+      nav.appendChild(btn);
+    }
+  });
 }
 
 function createSep() {
@@ -140,7 +132,7 @@ function createSep() {
   return sep;
 }
 
-function renderDonutAndPills(spinDir) {
+function renderDonut(spinDir) {
   const svg = document.getElementById("donut-svg");
   const centerKicker = document.getElementById("center-kicker");
   const centerTitle = document.getElementById("center-title");
@@ -149,25 +141,16 @@ function renderDonutAndPills(spinDir) {
   if (!svg) return;
 
   const persp = getCurrentPerspective();
-  const area = getActiveArea();
-  const item = getActiveItem();
+  const node = getCurrentNode();
+  const slices = getCurrentSlices();
+  const levelNum = state.path.length + 1;
+  const atLeaves = isLeafLevel();
 
-  let level = 1;
-  let slices = persp.areas;
-  if (item && item.leaves?.length) {
-    level = 3;
-    slices = item.leaves;
-    centerKicker.textContent = "LIVELLO 3";
-    centerTitle.textContent = item.shortLabel;
-    backBtn.hidden = false;
-  } else if (area) {
-    level = 2;
-    slices = area.children;
-    centerKicker.textContent = "LIVELLO 2";
-    centerTitle.textContent = area.shortLabel;
+  centerKicker.textContent = `LIVELLO ${levelNum}`;
+  if (node) {
+    centerTitle.textContent = node.shortLabel;
     backBtn.hidden = false;
   } else {
-    centerKicker.textContent = "LIVELLO 1";
     centerTitle.textContent = persp.id === "competenze" ? "Profilo 360°" : "Per Settore";
     backBtn.hidden = true;
   }
@@ -190,7 +173,7 @@ function renderDonutAndPills(spinDir) {
     const endAngle = startAngle + stepAngle;
     const midAngle = startAngle + stepAngle / 2;
     currentAngle = endAngle;
-    const isSelected = level === 3 && state.activeLeafIdx === idx;
+    const isSelected = atLeaves && state.activeLeafIdx === idx;
 
     const path = document.createElementNS(SVG_NS, "path");
     path.setAttribute("d", describeAnnularSector(CX, CY, R_INNER, R_OUTER, startAngle, endAngle));
@@ -201,19 +184,14 @@ function renderDonutAndPills(spinDir) {
     path.setAttribute("aria-label", slice.title);
 
     const onActivate = () => {
-      if (level === 1) {
-        state.activeAreaId = slice.id;
-        state.activeItemId = null;
-        state.activeLeafIdx = null;
-        renderAll("forward");
-      } else if (level === 2) {
-        state.activeItemId = slice.id;
-        state.activeLeafIdx = 0;
-        renderAll("forward");
-      } else {
+      if (atLeaves) {
         state.activeLeafIdx = idx;
-        renderDonutAndPills("none");
+        renderDonut("none");
         renderQuickNote();
+      } else {
+        state.path.push(slice);
+        state.activeLeafIdx = slice.leaves && slice.leaves.length > 0 && !slice.children ? 0 : null;
+        renderAll("forward");
       }
     };
 
@@ -232,6 +210,10 @@ function renderDonutAndPills(spinDir) {
     text.setAttribute("x", labelPos.x.toFixed(1));
     text.setAttribute("y", labelPos.y.toFixed(1));
     text.setAttribute("class", "slice-label");
+    // Riduce leggermente il font se ci sono 7+ spicchi (es. 8 film)
+    if (slices.length >= 7) {
+      text.style.fontSize = "9.5px";
+    }
     text.textContent = slice.shortLabel;
     svg.appendChild(text);
   });
@@ -249,12 +231,11 @@ function renderQuickNote() {
   const box = document.getElementById("quick-note-box");
   if (!box) return;
   const persp = getCurrentPerspective();
-  const area = getActiveArea();
-  const item = getActiveItem();
+  const node = getCurrentNode();
   const jumpLink = `<a href="#detail-panel" class="jump-dossier-link">Leggi scheda Dossier completa &darr;</a>`;
 
-  if (item && item.leaves?.length) {
-    const leaf = item.leaves[state.activeLeafIdx ?? 0];
+  if (isLeafLevel()) {
+    const leaf = node.leaves[state.activeLeafIdx ?? 0];
     const extLink = leaf.link
       ? `<div><a href="${leaf.link.href}" class="leaf-ext-link" target="_blank" rel="noopener noreferrer">${escapeHtml(leaf.link.label)}</a></div>`
       : "";
@@ -271,14 +252,14 @@ function renderQuickNote() {
     return;
   }
 
-  if (area) {
-    box.style.borderLeftColor = area.color;
+  if (node) {
+    box.style.borderLeftColor = node.color;
     box.innerHTML = `
       <div class="quick-note-head">
-        <span class="quick-note-title">${escapeHtml(area.title)}</span>
-        ${renderStatusPill(area.status)}
+        <span class="quick-note-title">${escapeHtml(node.title)}</span>
+        ${renderStatusPill(node.status)}
       </div>
-      <p class="quick-note-text">${escapeHtml(area.summary)}</p>
+      <p class="quick-note-text">${escapeHtml(node.summary || node.description || "")}</p>
       ${jumpLink}
     `;
     return;
@@ -287,29 +268,28 @@ function renderQuickNote() {
   box.style.borderLeftColor = "var(--accent)";
   box.innerHTML = `
     <div class="quick-note-head">
-      <span class="quick-note-title">Esplorazione a 3 livelli</span>
+      <span class="quick-note-title">Esplorazione interattiva</span>
     </div>
     <p class="quick-note-text">${escapeHtml(persp.intro)}</p>
   `;
 }
 
 /**
- * Scheda Dossier (stabile sul Livello 2: non salta quando si cliccano le foglie del Livello 3).
+ * Scheda Dossier (mostra il nodo di contesto completo e resta stabile mentre si sfogliano le foglie).
  */
 function renderDossierPanel() {
   const panel = document.getElementById("detail-panel");
   if (!panel) return;
 
   const persp = getCurrentPerspective();
-  const area = getActiveArea();
-  const item = getActiveItem();
+  const node = getCurrentNode();
 
-  if (!area) {
+  if (!node) {
     panel.innerHTML = `
       <p class="card-kicker">DOSSIER // PANORAMICA</p>
       <h2 style="margin:0 0 0.6rem 0; font-size:1.3rem;">Tocca una fetta per esplorare</h2>
       <p style="color:var(--text-secondary);">
-        Ogni area della ruota si apre in <strong>categorie specifiche (Livello 2)</strong> e poi nei <strong>dettagli sintetici immediati (Livello 3)</strong>, così puoi navigare tutto anche da smartphone senza scorrere.
+        Ogni area della ruota si ricompone a 360° scendendo nei dettagli (fino al <strong>3° e 4° livello</strong>), con ampiezza proporzionata e badge <strong>Operativo / Upgrading</strong>.
       </p>
       <div class="tag-list" style="margin-top:1rem;">
         ${persp.areas.map((a) => `<span class="tag">${escapeHtml(a.title)}</span>`).join("")}
@@ -318,34 +298,30 @@ function renderDossierPanel() {
     return;
   }
 
-  if (!item) {
-    const listHtml = area.children
-      .map((c) => `<li><strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.description)}</li>`)
-      .join("");
-    panel.innerHTML = `
-      <p class="card-kicker">DOSSIER // ${escapeHtml(area.title.toUpperCase())}</p>
-      <h2 style="margin:0 0 0.5rem 0; font-size:1.3rem;">${escapeHtml(area.title)}</h2>
-      <p style="color:var(--text-secondary);">${escapeHtml(area.summary)}</p>
-      <ul class="detail-highlights">${listHtml}</ul>
-    `;
-    return;
-  }
+  // Se il nodo ha sotto-categorie (children) ma non ha highlights propri, mostra l'elenco dei figli
+  const hasHighlights = Array.isArray(node.highlights) && node.highlights.length > 0;
+  const listHtml = hasHighlights
+    ? node.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")
+    : (node.children || node.leaves || [])
+        .map((c) => `<li><strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.description || c.note || "")}</li>`)
+        .join("");
 
-  const tagsHtml = (item.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
-  const listHtml = (item.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("");
-  const ctaHtml = item.cta
-    ? `<div style="margin-top:1.15rem;"><a href="${item.cta.href}" class="btn btn-primary btn-mono">${escapeHtml(item.cta.label)}</a></div>`
+  const tagsHtml = (node.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+  const ctaHtml = node.cta
+    ? `<div style="margin-top:1.15rem;"><a href="${node.cta.href}" class="btn btn-primary btn-mono">${escapeHtml(node.cta.label)}</a></div>`
     : "";
+
+  const kickerPath = state.path.map((n) => n.shortLabel.toUpperCase()).join(" › ");
 
   panel.innerHTML = `
     <div class="quick-note-head" style="margin-bottom:0.35rem;">
-      <p class="card-kicker" style="margin:0;">DOSSIER // ${escapeHtml(area.shortLabel.toUpperCase())} &rsaquo; ${escapeHtml(item.shortLabel.toUpperCase())}</p>
-      ${renderStatusPill(item.status)}
+      <p class="card-kicker" style="margin:0;">DOSSIER // ${escapeHtml(kickerPath)}</p>
+      ${renderStatusPill(node.status)}
     </div>
-    <h2 style="margin:0 0 0.5rem 0; font-size:1.3rem;">${escapeHtml(item.title)}</h2>
-    <p style="color:var(--text-primary);">${escapeHtml(item.description)}</p>
-    <ul class="detail-highlights">${listHtml}</ul>
-    <div class="tag-list">${tagsHtml}</div>
+    <h2 style="margin:0 0 0.5rem 0; font-size:1.3rem;">${escapeHtml(node.title)}</h2>
+    <p style="color:var(--text-primary);">${escapeHtml(node.description || node.summary || "")}</p>
+    ${listHtml ? `<ul class="detail-highlights">${listHtml}</ul>` : ""}
+    ${tagsHtml ? `<div class="tag-list">${tagsHtml}</div>` : ""}
     ${ctaHtml}
   `;
 }
