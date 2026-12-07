@@ -214,9 +214,10 @@ function renderDonut(spinDir) {
       }
     }
 
+    const sliceColor = flatMode && slice._group ? slice._group.color : slice.color;
     const path = document.createElementNS(SVG_NS, "path");
     path.setAttribute("d", describeAnnularSector(CX, CY, rInner, rOuter, startAngle, endAngle));
-    path.setAttribute("fill", slice.color);
+    path.setAttribute("fill", sliceColor);
     path.setAttribute("class", `slice-path${isSelected ? " is-selected" : ""}`);
     path.setAttribute("tabindex", "0");
     path.setAttribute("role", "button");
