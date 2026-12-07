@@ -120,21 +120,26 @@
     }
     .slice-path {
       cursor: pointer;
-      transition: transform 180ms ease, filter 180ms ease;
+      transition: transform 200ms ease, filter 200ms ease, opacity 200ms ease;
       transform-origin: 180px 180px;
       stroke: var(--bg-surface);
-      stroke-width: 3;
+      stroke-width: 3.5;
     }
     .slice-path:hover,
     .slice-path:focus-visible {
-      filter: brightness(1.12);
+      filter: brightness(1.1);
       transform: scale(1.03);
       outline: none;
     }
+    .donut-svg.has-selection .slice-path:not(.is-selected) {
+      opacity: 0.78;
+    }
     .slice-path.is-selected {
-      transform: scale(1.05);
-      stroke: var(--text-primary);
-      stroke-width: 3.5;
+      transform: scale(1.045);
+      stroke: var(--bg-surface);
+      stroke-width: 4;
+      filter: brightness(1.08);
+      opacity: 1;
     }
     .slice-label {
       pointer-events: none;

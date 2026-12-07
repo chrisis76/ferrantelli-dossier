@@ -156,11 +156,16 @@ function renderDonut(spinDir) {
   }
 
   svg.innerHTML = "";
+  svg.classList.toggle("has-selection", atLeaves && state.activeLeafIdx !== null);
 
   if (spinDir === "forward" || spinDir === "back") {
     svg.classList.remove("spin-forward", "spin-back");
-    void svg.offsetWidth;
-    svg.classList.add(spinDir === "forward" ? "spin-forward" : "spin-back");
+    // getBoundingClientRect() forza il reflow anche su elementi SVG (dove offsetWidth è undefined!)
+    svg.getBoundingClientRect();
+    const animClass = spinDir === "forward" ? "spin-forward" : "spin-back";
+    requestAnimationFrame(() => {
+      svg.classList.add(animClass);
+    });
   }
 
   const totalWeight = slices.reduce((sum, s) => sum + (s.weight || 1), 0);
