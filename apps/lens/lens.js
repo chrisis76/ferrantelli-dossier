@@ -5,7 +5,7 @@
  */
 
 import { initThemeToggle } from "../../js/components/theme.js";
-import { LENS_PERSPECTIVES } from "./lens-data.js?v=4";
+import { LENS_PERSPECTIVES } from "./lens-data.js?v=5";
 
 const FALLBACK_ICONS = {
   laurel: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-3-3-4-7-3-12 2 1 4 3 4 6"/><path d="M17 20c3-3 4-7 3-12-2 1-4 3-4 6"/><path d="M8 20h8"/><path d="M12 4l1.5 3.5L17 9l-3.5 1.5L12 14l-1.5-3.5L7 9l3.5-1.5z"/></svg>`,
