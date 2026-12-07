@@ -413,7 +413,7 @@ export const LENS_PERSPECTIVES = {
               "Diploma di Maturità Scientifica — Liceo Statale 'Augusto Monti'.",
             ],
             leaves: [
-              { shortLabel: "Inglese PET", title: "Cambridge PET (Pass with Merit)", color: "#15803D", weight: 1.4, status: "operativo", note: "Livello B1+ consolidato; lettura fluida di documentazione IT, AI e OSINT." },
+              { shortLabel: "Inglese PET", title: "Cambridge PET (Pass with Merit)", color: "#15803D", weight: 1.4, status: "operativo", note: "Livello B1+ consolidato; lettura fluida di documentazione IT, AI e tecnica." },
               { shortLabel: "Titoli", title: "Scientifico & TSM (CSEA)", color: "#166534", weight: 1.3, status: "operativo", note: "Diploma di Maturità Scientifica ('A. Monti') + Tecnico Sistemi Multimediali (CSEA Torino)." },
             ],
           },
@@ -942,7 +942,7 @@ export const LENS_PERSPECTIVES = {
                   { shortLabel: "Nautica", title: "Nautica", color: "#581C87", weight: 1.2, status: "operativo", note: "Orientamento e cartografia — passione da cui nasce l'App Nautikos." },
                   { shortLabel: "Giardinaggio", title: "Giardinaggio", color: "#7E22CE", weight: 1.0, status: "operativo", note: "Pazienza, osservazione e cura costante." },
                   { shortLabel: "Cucina", title: "Cucina", color: "#9D174D", weight: 1.0, status: "operativo", note: "Tecnica, tempi e piacere della condivisione." },
-                  { shortLabel: "Inglese PET", title: "Cambridge PET (Merit)", color: "#15803D", weight: 1.2, status: "operativo", note: "Certificazione B1+ consolidata per documentazione IT/OSINT." },
+                  { shortLabel: "Inglese PET", title: "Cambridge PET (Merit)", color: "#15803D", weight: 1.2, status: "operativo", note: "Livello B1+ consolidato; lettura fluida di documentazione IT, AI e tecnica." },
                 ],
               },
             ],
