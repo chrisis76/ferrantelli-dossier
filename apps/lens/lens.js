@@ -142,12 +142,11 @@ function createSep() {
 
 function renderDonutAndPills(spinDir) {
   const svg = document.getElementById("donut-svg");
-  const legend = document.getElementById("legend-list");
   const centerKicker = document.getElementById("center-kicker");
   const centerTitle = document.getElementById("center-title");
   const backBtn = document.getElementById("center-back-btn");
 
-  if (!svg || !legend) return;
+  if (!svg) return;
 
   const persp = getCurrentPerspective();
   const area = getActiveArea();
@@ -174,7 +173,6 @@ function renderDonutAndPills(spinDir) {
   }
 
   svg.innerHTML = "";
-  legend.innerHTML = "";
 
   if (spinDir === "forward" || spinDir === "back") {
     svg.classList.remove("spin-forward", "spin-back");
@@ -233,14 +231,6 @@ function renderDonutAndPills(spinDir) {
     text.setAttribute("class", "slice-label");
     text.textContent = slice.shortLabel;
     svg.appendChild(text);
-
-    // Pillola compatta cliccabile
-    const pill = document.createElement("button");
-    pill.type = "button";
-    pill.className = `legend-pill${isSelected ? " is-active" : ""}`;
-    pill.innerHTML = `<span class="legend-dot" style="background:${slice.color};"></span><span>${escapeHtml(slice.shortLabel)}</span>`;
-    pill.addEventListener("click", onActivate);
-    legend.appendChild(pill);
   });
 }
 

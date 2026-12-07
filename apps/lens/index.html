@@ -15,17 +15,19 @@
       padding-bottom: var(--space-10);
     }
     .lens-top-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-3);
       margin-bottom: var(--space-3);
     }
     .lens-tabs {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: var(--space-2);
+      width: 100%;
+      max-width: 400px;
+    }
+    .lens-tab {
+      white-space: nowrap;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.74rem;
     }
     .lens-tab.is-active {
       background: var(--accent);
@@ -289,9 +291,6 @@
 
         <!-- Sintesi immediata del nodo attivo (zero scroll su smartphone) -->
         <div id="quick-note-box" class="quick-note-box" aria-live="polite"></div>
-
-        <!-- Pillole compatte cliccabili -->
-        <div id="legend-list" class="legend-pills" aria-label="Voci del livello corrente"></div>
       </section>
 
       <!-- Colonna Destra: Dossier completo del Livello 2 -->
