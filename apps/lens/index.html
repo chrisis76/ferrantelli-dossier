@@ -4,17 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dossier Lens — Esplorazione Interattiva del Profilo | Christian Ferrantelli</title>
-  <meta name="description" content="Esplora in modo interattivo competenze informatiche, tecnologie investigative, percorso operativo, lingue e interessi culturali di Christian Ferrantelli tramite grafico ad anello dinamico.">
+  <meta name="description" content="Esplora in modo interattivo a 3 livelli competenze informatiche, tecnologie investigative, App Nautikos, lingue, autori, film e hobby di Christian Ferrantelli tramite ruota SVG dinamica.">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
   <link rel="stylesheet" href="../../css/tokens.css">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
+    .lens-main {
+      padding-top: var(--space-5);
+      padding-bottom: var(--space-10);
+    }
+    .lens-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
     .lens-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-2);
-      margin-bottom: var(--space-4);
     }
     .lens-tab.is-active {
       background: var(--accent);
@@ -27,10 +38,10 @@
       align-items: center;
       gap: var(--space-2);
       font-family: var(--font-mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-secondary);
-      margin-bottom: var(--space-6);
-      padding: var(--space-2) var(--space-3);
+      margin-bottom: var(--space-4);
+      padding: 0.45rem 0.75rem;
       background: var(--bg-subtle);
       border: 1px solid var(--border-default);
       border-radius: var(--radius-md);
@@ -50,25 +61,31 @@
     .lens-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: var(--space-6);
+      gap: var(--space-5);
       align-items: start;
     }
     @media (min-width: 900px) {
       .lens-grid {
-        grid-template-columns: 380px 1fr;
+        grid-template-columns: 400px 1fr;
       }
     }
     .donut-stage {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: var(--space-4);
+      gap: var(--space-3);
+      padding: var(--space-4);
     }
     .donut-svg-wrap {
       position: relative;
       width: 100%;
-      max-width: 340px;
+      max-width: 310px;
       aspect-ratio: 1 / 1;
+    }
+    @media (min-width: 900px) {
+      .donut-svg-wrap {
+        max-width: 340px;
+      }
     }
     .donut-svg {
       width: 100%;
@@ -76,28 +93,38 @@
       display: block;
       overflow: visible;
     }
-    .donut-svg.is-transitioning {
-      animation: lensMorph 280ms ease;
+    /* Animazione "Ruota della Fortuna" fluida con decelerazione morbida */
+    .donut-svg.spin-forward {
+      animation: wheelSpinForward 680ms cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @keyframes lensMorph {
-      0% { transform: scale(0.92) rotate(-14deg); opacity: 0.35; }
-      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    .donut-svg.spin-back {
+      animation: wheelSpinBack 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes wheelSpinForward {
+      0% { transform: rotate(-320deg) scale(0.86); opacity: 0.4; }
+      65% { opacity: 1; }
+      100% { transform: rotate(0deg) scale(1); opacity: 1; }
+    }
+    @keyframes wheelSpinBack {
+      0% { transform: rotate(300deg) scale(0.88); opacity: 0.4; }
+      65% { opacity: 1; }
+      100% { transform: rotate(0deg) scale(1); opacity: 1; }
     }
     .slice-path {
       cursor: pointer;
-      transition: transform 180ms ease, opacity 180ms ease, filter 180ms ease;
+      transition: transform 180ms ease, filter 180ms ease;
       transform-origin: 180px 180px;
       stroke: var(--bg-surface);
       stroke-width: 3;
     }
     .slice-path:hover,
     .slice-path:focus-visible {
-      filter: brightness(1.1);
+      filter: brightness(1.12);
       transform: scale(1.03);
       outline: none;
     }
     .slice-path.is-selected {
-      transform: scale(1.045);
+      transform: scale(1.05);
       stroke: var(--text-primary);
       stroke-width: 3.5;
     }
@@ -105,7 +132,7 @@
       pointer-events: none;
       fill: #FFFFFF;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 600;
       text-anchor: middle;
       dominant-baseline: middle;
@@ -119,79 +146,97 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: var(--space-3);
+      padding: var(--space-2);
       background: var(--bg-surface);
       border: 1px solid var(--border-default);
       box-shadow: var(--shadow-sm);
     }
     .center-kicker {
       font-family: var(--font-mono);
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
     .center-title {
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      margin: 0.2rem 0 0.45rem 0;
+      margin: 0.15rem 0 0.35rem 0;
       line-height: 1.2;
       color: var(--text-primary);
     }
-    .legend-list {
+
+    /* Box sintetico immediato (soprattutto per Livello 3 senza scroll su smartphone!) */
+    .quick-note-box {
       width: 100%;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-2);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border-left: 3px solid var(--accent);
+      font-size: 0.84rem;
+      line-height: 1.45;
     }
-    .legend-btn {
+    .quick-note-title {
+      font-weight: 700;
+      color: var(--text-primary);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .quick-note-text {
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* Legenda compatta a pillole (nessun menu chilometrico su smartphone) */
+    .legend-pills {
       width: 100%;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+    }
+    .legend-pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: var(--space-2);
-      text-align: left;
-      padding: 0.55rem 0.75rem;
-      border-radius: var(--radius-md);
+      gap: 0.35rem;
+      padding: 0.32rem 0.6rem;
+      border-radius: 999px;
       border: 1px solid var(--border-default);
       background: var(--bg-surface);
       color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 0.86rem;
-      font-weight: 500;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       cursor: pointer;
       transition: border-color var(--transition-fast), background-color var(--transition-fast);
     }
-    .legend-btn:hover,
-    .legend-btn.is-active {
+    .legend-pill:hover,
+    .legend-pill.is-active {
       border-color: var(--accent);
       background: var(--accent-soft);
+      font-weight: 600;
     }
     .legend-dot {
-      width: 10px;
-      height: 10px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
-    .legend-left {
-      display: inline-flex;
-      align-items: center;
-      gap: var(--space-2);
-    }
+
     .detail-panel {
-      min-height: 320px;
+      min-height: 260px;
     }
     .detail-highlights {
-      margin: var(--space-4) 0 0 0;
+      margin: var(--space-3) 0 0 0;
       padding-left: 1.2rem;
       color: var(--text-secondary);
-      font-size: 0.94rem;
+      font-size: 0.92rem;
     }
     .detail-highlights li {
       margin-bottom: var(--space-2);
     }
     @media (prefers-reduced-motion: reduce) {
-      .donut-svg.is-transitioning {
+      .donut-svg.spin-forward,
+      .donut-svg.spin-back {
         animation: none;
       }
     }
@@ -213,46 +258,43 @@
     </div>
   </header>
 
-  <main id="main-content" class="container dossier-section">
-    <header class="section-header">
-      <span class="section-kicker">ESPLORAZIONE INTERATTIVA // SVG PURO · ZERO LIBRERIE</span>
-      <h1 class="section-title">Dossier Lens — Indagine sul Profilo</h1>
-      <p id="lens-intro" class="section-lead">
-        Clicca su una fetta del cerchio (o sulla legenda) per ricomporre l'intero grafico a 360° ed esplorare passo dopo passo competenze, esperienze, lingue e interessi.
-      </p>
-    </header>
-
-    <!-- Switch Prospettiva -->
-    <div class="lens-tabs" role="tablist" aria-label="Prospettiva di navigazione">
-      <button type="button" id="persp-competenze" class="btn btn-mono lens-tab is-active" role="tab" aria-selected="true">
-        01 // Per Aree del Profilo
-      </button>
-      <button type="button" id="persp-settori" class="btn btn-mono lens-tab" role="tab" aria-selected="false">
-        02 // Per Settore di Interesse
-      </button>
+  <main id="main-content" class="container lens-main">
+    <div class="lens-top-bar">
+      <div class="lens-tabs" role="tablist" aria-label="Prospettiva di navigazione">
+        <button type="button" id="persp-competenze" class="btn btn-mono lens-tab is-active" role="tab" aria-selected="true">
+          01 // Aree Profilo
+        </button>
+        <button type="button" id="persp-settori" class="btn btn-mono lens-tab" role="tab" aria-selected="false">
+          02 // Per Settore
+        </button>
+      </div>
     </div>
 
     <!-- Breadcrumb -->
     <nav id="lens-breadcrumb" class="lens-breadcrumb" aria-label="Percorso di esplorazione"></nav>
 
     <div class="lens-grid">
-      <!-- Colonna Sinistra: Anello SVG + Legenda -->
-      <section class="card donut-stage" aria-label="Grafico interattivo">
+      <!-- Colonna Sinistra (subito a schermo intero su smartphone): Ruota + Sintesi rapida + Pillole -->
+      <section class="card donut-stage" aria-label="Ruota interattiva a 3 livelli">
         <div class="donut-svg-wrap">
           <svg id="donut-svg" class="donut-svg" viewBox="0 0 360 360" role="img" aria-label="Grafico ad anello interattivo del profilo"></svg>
           <div class="donut-center">
             <span id="center-kicker" class="center-kicker">LIVELLO 1</span>
             <div id="center-title" class="center-title">Profilo 360°</div>
-            <button type="button" id="center-back-btn" class="btn btn-mono" style="padding:0.25rem 0.55rem; font-size:0.72rem;" hidden>
+            <button type="button" id="center-back-btn" class="btn btn-mono" style="padding:0.2rem 0.5rem; font-size:0.7rem;" hidden>
               &larr; Indietro
             </button>
           </div>
         </div>
 
-        <div id="legend-list" class="legend-list" aria-label="Elenco sezioni cliccabili"></div>
+        <!-- Sintesi immediata del nodo attivo (zero scroll su smartphone) -->
+        <div id="quick-note-box" class="quick-note-box" aria-live="polite"></div>
+
+        <!-- Pillole compatte cliccabili -->
+        <div id="legend-list" class="legend-pills" aria-label="Voci del livello corrente"></div>
       </section>
 
-      <!-- Colonna Destra: Scheda Dettaglio -->
+      <!-- Colonna Destra: Dossier completo del Livello 2 -->
       <section id="detail-panel" class="card detail-panel" aria-live="polite"></section>
     </div>
   </main>

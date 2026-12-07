@@ -1,7 +1,9 @@
 /**
- * lens.js — Motore SVG puro + Vanilla JS per "Dossier Lens".
- * Zero librerie esterne, ricomposizione completa a 360° al drill-down,
- * navigazione da mouse, touch e tastiera.
+ * lens.js — Motore SVG puro a 3 livelli con animazione "Ruota della Fortuna".
+ * - Livello 1: Macro-aree (4 tonalità editoriali distinte)
+ * - Livello 2: Categorie specifiche (ricompone l'anello a 360° + aggiorna Scheda Dossier)
+ * - Livello 3: Voci sintetiche immediate nell'anello + box rapido (zero scroll su smartphone;
+ *              la Scheda Dossier del Livello 2 rimane stabile sotto/a fianco!)
  */
 
 import { initThemeToggle } from "../../js/components/theme.js";
@@ -16,28 +18,34 @@ const R_LABEL = 129;
 
 let state = {
   perspectiveId: "competenze",
-  activeAreaId: null,
-  activeItemId: null,
+  activeAreaId: null,   // Livello 2 attivo
+  activeItemId: null,   // Livello 3 attivo (entra nelle foglie)
+  activeLeafIdx: null,  // Foglia selezionata nel Livello 3
 };
 
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initLensControls();
-  renderAll(false);
+  renderAll("none");
 });
 
 function initLensControls() {
-  document.getElementById("persp-competenze")?.addEventListener("click", () => {
-    setPerspective("competenze");
-  });
-  document.getElementById("persp-settori")?.addEventListener("click", () => {
-    setPerspective("settori");
-  });
-  document.getElementById("center-back-btn")?.addEventListener("click", () => {
+  document.getElementById("persp-competenze")?.addEventListener("click", () => setPerspective("competenze"));
+  document.getElementById("persp-settori")?.addEventListener("click", () => setPerspective("settori"));
+  document.getElementById("center-back-btn")?.addEventListener("click", goBackOneLevel);
+}
+
+function goBackOneLevel() {
+  if (state.activeItemId) {
+    state.activeItemId = null;
+    state.activeLeafIdx = null;
+    renderAll("back");
+  } else if (state.activeAreaId) {
     state.activeAreaId = null;
     state.activeItemId = null;
-    renderAll(true);
-  });
+    state.activeLeafIdx = null;
+    renderAll("back");
+  }
 }
 
 function setPerspective(id) {
@@ -45,6 +53,7 @@ function setPerspective(id) {
   state.perspectiveId = id;
   state.activeAreaId = null;
   state.activeItemId = null;
+  state.activeLeafIdx = null;
 
   const btnComp = document.getElementById("persp-competenze");
   const btnSett = document.getElementById("persp-settori");
@@ -54,7 +63,7 @@ function setPerspective(id) {
   btnComp?.setAttribute("aria-selected", String(isComp));
   btnSett?.setAttribute("aria-selected", String(!isComp));
 
-  renderAll(true);
+  renderAll("forward");
 }
 
 function getCurrentPerspective() {
@@ -72,14 +81,11 @@ function getActiveItem() {
   return area.children.find((c) => c.id === state.activeItemId) || null;
 }
 
-function renderAll(animate = false) {
-  const persp = getCurrentPerspective();
-  const introEl = document.getElementById("lens-intro");
-  if (introEl) introEl.textContent = persp.intro;
-
+function renderAll(spinDir = "none") {
   renderBreadcrumb();
-  renderDonutAndLegend(animate);
-  renderDetailPanel();
+  renderDonutAndPills(spinDir);
+  renderQuickNote();
+  renderDossierPanel();
 }
 
 function renderBreadcrumb() {
@@ -94,11 +100,13 @@ function renderBreadcrumb() {
   const rootBtn = document.createElement("button");
   rootBtn.type = "button";
   rootBtn.className = "crumb-btn";
-  rootBtn.textContent = persp.id === "competenze" ? "Profilo 360°" : "Settori di Interesse";
+  rootBtn.textContent = persp.id === "competenze" ? "Profilo 360°" : "Settori";
   rootBtn.addEventListener("click", () => {
+    if (!state.activeAreaId) return;
     state.activeAreaId = null;
     state.activeItemId = null;
-    renderAll(true);
+    state.activeLeafIdx = null;
+    renderAll("back");
   });
   nav.appendChild(rootBtn);
 
@@ -107,10 +115,12 @@ function renderBreadcrumb() {
     const areaBtn = document.createElement("button");
     areaBtn.type = "button";
     areaBtn.className = "crumb-btn";
-    areaBtn.textContent = area.title;
+    areaBtn.textContent = area.shortLabel;
     areaBtn.addEventListener("click", () => {
+      if (!state.activeItemId) return;
       state.activeItemId = null;
-      renderAll(false);
+      state.activeLeafIdx = null;
+      renderAll("back");
     });
     nav.appendChild(areaBtn);
   }
@@ -118,19 +128,19 @@ function renderBreadcrumb() {
   if (item) {
     nav.appendChild(createSep());
     const span = document.createElement("span");
-    span.textContent = item.title;
+    span.textContent = item.shortLabel;
     nav.appendChild(span);
   }
 }
 
 function createSep() {
   const sep = document.createElement("span");
-  sep.textContent = "/";
+  sep.textContent = "›";
   sep.setAttribute("aria-hidden", "true");
   return sep;
 }
 
-function renderDonutAndLegend(animate) {
+function renderDonutAndPills(spinDir) {
   const svg = document.getElementById("donut-svg");
   const legend = document.getElementById("legend-list");
   const centerKicker = document.getElementById("center-kicker");
@@ -141,10 +151,19 @@ function renderDonutAndLegend(animate) {
 
   const persp = getCurrentPerspective();
   const area = getActiveArea();
-  const slices = area ? area.children : persp.areas;
+  const item = getActiveItem();
 
-  // Centro del cerchio
-  if (area) {
+  let level = 1;
+  let slices = persp.areas;
+  if (item && item.leaves?.length) {
+    level = 3;
+    slices = item.leaves;
+    centerKicker.textContent = "LIVELLO 3";
+    centerTitle.textContent = item.shortLabel;
+    backBtn.hidden = false;
+  } else if (area) {
+    level = 2;
+    slices = area.children;
     centerKicker.textContent = "LIVELLO 2";
     centerTitle.textContent = area.shortLabel;
     backBtn.hidden = false;
@@ -154,14 +173,13 @@ function renderDonutAndLegend(animate) {
     backBtn.hidden = true;
   }
 
-  // Ridisegna SVG a 360°
   svg.innerHTML = "";
   legend.innerHTML = "";
 
-  if (animate) {
-    svg.classList.remove("is-transitioning");
-    void svg.offsetWidth; // trigger reflow per riavviare animazione CSS
-    svg.classList.add("is-transitioning");
+  if (spinDir === "forward" || spinDir === "back") {
+    svg.classList.remove("spin-forward", "spin-back");
+    void svg.offsetWidth;
+    svg.classList.add(spinDir === "forward" ? "spin-forward" : "spin-back");
   }
 
   const count = slices.length;
@@ -171,9 +189,8 @@ function renderDonutAndLegend(animate) {
     const startAngle = -90 + idx * stepAngle;
     const endAngle = startAngle + stepAngle;
     const midAngle = startAngle + stepAngle / 2;
-    const isSelected = Boolean(area && state.activeItemId === slice.id);
+    const isSelected = level === 3 && state.activeLeafIdx === idx;
 
-    // Path SVG dello spicchio
     const path = document.createElementNS(SVG_NS, "path");
     path.setAttribute("d", describeAnnularSector(CX, CY, R_INNER, R_OUTER, startAngle, endAngle));
     path.setAttribute("fill", slice.color);
@@ -183,13 +200,19 @@ function renderDonutAndLegend(animate) {
     path.setAttribute("aria-label", slice.title);
 
     const onActivate = () => {
-      if (!area) {
+      if (level === 1) {
         state.activeAreaId = slice.id;
-        state.activeItemId = slice.children[0]?.id || null;
-        renderAll(true);
-      } else {
+        state.activeItemId = null;
+        state.activeLeafIdx = null;
+        renderAll("forward");
+      } else if (level === 2) {
         state.activeItemId = slice.id;
-        renderAll(false);
+        state.activeLeafIdx = 0;
+        renderAll("forward");
+      } else {
+        state.activeLeafIdx = idx;
+        renderDonutAndPills("none");
+        renderQuickNote();
       }
     };
 
@@ -203,7 +226,6 @@ function renderDonutAndLegend(animate) {
 
     svg.appendChild(path);
 
-    // Etichetta breve sullo spicchio
     const labelPos = polarToCartesian(CX, CY, R_LABEL, midAngle);
     const text = document.createElementNS(SVG_NS, "text");
     text.setAttribute("x", labelPos.x.toFixed(1));
@@ -212,23 +234,53 @@ function renderDonutAndLegend(animate) {
     text.textContent = slice.shortLabel;
     svg.appendChild(text);
 
-    // Voce cliccabile nella legenda
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = `legend-btn${isSelected ? " is-active" : ""}`;
-    btn.innerHTML = `
-      <span class="legend-left">
-        <span class="legend-dot" style="background:${slice.color};"></span>
-        <span>${escapeHtml(slice.title)}</span>
-      </span>
-      <span class="mono" style="font-size:0.75rem; color:var(--text-muted);">${area ? "Dettaglio" : `${slice.children.length} voci →`}</span>
-    `;
-    btn.addEventListener("click", onActivate);
-    legend.appendChild(btn);
+    // Pillola compatta cliccabile
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = `legend-pill${isSelected ? " is-active" : ""}`;
+    pill.innerHTML = `<span class="legend-dot" style="background:${slice.color};"></span><span>${escapeHtml(slice.shortLabel)}</span>`;
+    pill.addEventListener("click", onActivate);
+    legend.appendChild(pill);
   });
 }
 
-function renderDetailPanel() {
+function renderQuickNote() {
+  const box = document.getElementById("quick-note-box");
+  if (!box) return;
+  const persp = getCurrentPerspective();
+  const area = getActiveArea();
+  const item = getActiveItem();
+
+  if (item && item.leaves?.length) {
+    const leaf = item.leaves[state.activeLeafIdx ?? 0];
+    box.style.borderLeftColor = leaf.color;
+    box.innerHTML = `
+      <span class="quick-note-title">${escapeHtml(leaf.title)}</span>
+      <p class="quick-note-text">${escapeHtml(leaf.note)}</p>
+    `;
+    return;
+  }
+
+  if (area) {
+    box.style.borderLeftColor = area.color;
+    box.innerHTML = `
+      <span class="quick-note-title">${escapeHtml(area.title)}</span>
+      <p class="quick-note-text">${escapeHtml(area.summary)}</p>
+    `;
+    return;
+  }
+
+  box.style.borderLeftColor = "var(--accent)";
+  box.innerHTML = `
+    <span class="quick-note-title">Esplorazione a 3 livelli</span>
+    <p class="quick-note-text">${escapeHtml(persp.intro)}</p>
+  `;
+}
+
+/**
+ * Scheda Dossier (stabile sul Livello 2: non salta quando si cliccano le foglie del Livello 3).
+ */
+function renderDossierPanel() {
   const panel = document.getElementById("detail-panel");
   if (!panel) return;
 
@@ -238,24 +290,27 @@ function renderDetailPanel() {
 
   if (!area) {
     panel.innerHTML = `
-      <p class="card-kicker">INDAGINE GUIDATA // LIVELLO 1</p>
-      <h2 style="margin:0 0 0.75rem 0; font-size:1.35rem;">Seleziona un'area per iniziare</h2>
+      <p class="card-kicker">DOSSIER // PANORAMICA</p>
+      <h2 style="margin:0 0 0.6rem 0; font-size:1.3rem;">Tocca una fetta per esplorare</h2>
       <p style="color:var(--text-secondary);">
-        Clicca su una delle <strong>${persp.areas.length} macro-aree</strong> del grafico (o della legenda) per ricomporre l'intero anello a 360° e approfondire competenze, esperienze reali, lingue, libri, film e canali seguiti.
+        Ogni area della ruota si apre in <strong>categorie specifiche (Livello 2)</strong> e poi nei <strong>dettagli sintetici immediati (Livello 3)</strong>, così puoi navigare tutto anche da smartphone senza scorrere.
       </p>
-      <div class="tag-list" style="margin-top:1.25rem;">
-        ${persp.areas.map((a) => `<span class="tag">${escapeHtml(a.shortLabel)} (${a.children.length})</span>`).join("")}
+      <div class="tag-list" style="margin-top:1rem;">
+        ${persp.areas.map((a) => `<span class="tag">${escapeHtml(a.title)}</span>`).join("")}
       </div>
     `;
     return;
   }
 
   if (!item) {
+    const listHtml = area.children
+      .map((c) => `<li><strong>${escapeHtml(c.title)}:</strong> ${escapeHtml(c.description)}</li>`)
+      .join("");
     panel.innerHTML = `
-      <p class="card-kicker">AREA ATTIVA // ${escapeHtml(area.shortLabel.toUpperCase())}</p>
-      <h2 style="margin:0 0 0.75rem 0; font-size:1.35rem;">${escapeHtml(area.title)}</h2>
+      <p class="card-kicker">DOSSIER // ${escapeHtml(area.title.toUpperCase())}</p>
+      <h2 style="margin:0 0 0.5rem 0; font-size:1.3rem;">${escapeHtml(area.title)}</h2>
       <p style="color:var(--text-secondary);">${escapeHtml(area.summary)}</p>
-      <p class="form-note">Clicca su uno spicchio dell'anello per leggere la scheda di dettaglio.</p>
+      <ul class="detail-highlights">${listHtml}</ul>
     `;
     return;
   }
@@ -263,12 +318,12 @@ function renderDetailPanel() {
   const tagsHtml = (item.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
   const listHtml = (item.highlights || []).map((h) => `<li>${escapeHtml(h)}</li>`).join("");
   const ctaHtml = item.cta
-    ? `<div style="margin-top:1.25rem;"><a href="${item.cta.href}" class="btn btn-primary btn-mono">${escapeHtml(item.cta.label)}</a></div>`
+    ? `<div style="margin-top:1.15rem;"><a href="${item.cta.href}" class="btn btn-primary btn-mono">${escapeHtml(item.cta.label)}</a></div>`
     : "";
 
   panel.innerHTML = `
-    <p class="card-kicker">${escapeHtml(area.title.toUpperCase())} // DETTAGLIO</p>
-    <h2 style="margin:0 0 0.6rem 0; font-size:1.35rem;">${escapeHtml(item.title)}</h2>
+    <p class="card-kicker">DOSSIER // ${escapeHtml(area.shortLabel.toUpperCase())} &rsaquo; ${escapeHtml(item.shortLabel.toUpperCase())}</p>
+    <h2 style="margin:0 0 0.5rem 0; font-size:1.3rem;">${escapeHtml(item.title)}</h2>
     <p style="color:var(--text-primary);">${escapeHtml(item.description)}</p>
     <ul class="detail-highlights">${listHtml}</ul>
     <div class="tag-list">${tagsHtml}</div>
