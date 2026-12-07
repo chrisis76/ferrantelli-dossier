@@ -10,9 +10,9 @@ import { LENS_PERSPECTIVES } from "./lens-data.js";
 const SVG_NS = "http://www.w3.org/2000/svg";
 const CX = 180;
 const CY = 180;
-const R_OUTER = 162;
-const R_INNER = 96;
-const R_LABEL = 129;
+const R_OUTER = 170;
+const R_INNER = 72;
+const R_LABEL = 122;
 
 let state = {
   perspectiveId: "competenze",
