@@ -216,7 +216,7 @@ export const LENS_PERSPECTIVES = {
               "Script Python di automazione/audit (audit_site.py, JSON, OCR) sviluppati e rifiniti con AI.",
             ],
             leaves: [
-              { shortLabel: "App Nautikos", title: "App Nautikos / Nautilex", color: "#1E3A8A", weight: 1.5, status: "operativo", note: "App complessa di simulazione di carteggio grafico nautico a scopo didattico (Web/Flutter + JSON/OCR)." },
+              { shortLabel: "App Nautikos", title: "App Nautikos", color: "#1E3A8A", weight: 1.5, status: "operativo", note: "App complessa di simulazione di carteggio grafico nautico a scopo didattico (Web/Flutter + JSON/OCR)." },
               { shortLabel: "Dossier App", title: "Dossier & Micro-App", color: "#0284C7", weight: 1.5, status: "operativo", note: "Sito privacy-first + Tool EXIF/ELA, Report Builder con ZIP/GPS e Dossier Lens." },
               { shortLabel: "Python AI", title: "Python AI-Assisted", color: "#3B82F6", weight: 1.1, status: "upgrading", note: "Logica applicativa e realizzazione script Python (audit, OCR, dati) governati via IA." },
               { shortLabel: "Metodi App", title: "Flutter & Prototipi App", color: "#0369A1", weight: 0.9, status: "upgrading", note: "Metodi moderni di creazione app (Dart/Flutter, Web App, AI Studio) guidati da IA." },
