@@ -153,7 +153,8 @@ function createSep() {
 
 function renderDonut(spinDir) {
   const svg = document.getElementById("donut-svg");
-  const centerKicker = document.getElementById("center-kicker");
+  const centerEl = document.getElementById("donut-center");
+  const dotsEl = document.getElementById("level-dots");
   const centerTitle = document.getElementById("center-title");
   const backBtn = document.getElementById("center-back-btn");
 
@@ -170,7 +171,27 @@ function renderDonut(spinDir) {
   const rInner = flatMode ? 66 : R_INNER;
   const rLabel = flatMode ? 105 : R_LABEL;
 
-  centerKicker.textContent = flatMode ? "VISTA UNICA" : `LIVELLO ${levelNum}`;
+  // Colore dinamico sul bordo della lente centrale
+  let activeColor = "var(--accent)";
+  if (atLeaves && state.activeLeafIdx !== null && slices[state.activeLeafIdx]) {
+    const activeSlice = slices[state.activeLeafIdx];
+    activeColor = flatMode && activeSlice._group ? activeSlice._group.color : activeSlice.color;
+  } else if (node && node.color) {
+    activeColor = node.color;
+  }
+  centerEl?.style.setProperty("--lens-active-color", activeColor);
+
+  // Pallini di profondità nel centro (1..3 o 4)
+  if (dotsEl) {
+    const totalDots = Math.max(3, levelNum);
+    dotsEl.innerHTML = "";
+    for (let i = 1; i <= totalDots; i++) {
+      const dot = document.createElement("span");
+      dot.className = `level-dot${i <= levelNum ? " is-on" : ""}`;
+      dotsEl.appendChild(dot);
+    }
+  }
+
   if (node) {
     centerTitle.textContent = node.shortLabel;
     backBtn.hidden = false;

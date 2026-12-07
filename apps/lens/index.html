@@ -122,12 +122,12 @@
       cursor: pointer;
       transition: transform 200ms ease, filter 200ms ease, opacity 200ms ease;
       transform-origin: 180px 180px;
-      stroke: var(--bg-surface);
-      stroke-width: 3.5;
+      stroke: var(--bg-primary);
+      stroke-width: 4;
     }
     .slice-path:hover,
     .slice-path:focus-visible {
-      filter: brightness(1.1);
+      filter: brightness(1.08);
       transform: scale(1.03);
       outline: none;
     }
@@ -136,8 +136,8 @@
     }
     .slice-path.is-selected {
       transform: scale(1.045);
-      stroke: var(--bg-surface);
-      stroke-width: 4;
+      stroke: var(--bg-primary);
+      stroke-width: 4.5;
       filter: brightness(1.08);
       opacity: 1;
     }
@@ -174,17 +174,28 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0.35rem;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-default);
-      box-shadow: var(--shadow-sm);
+      padding: 0.4rem;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 52%), var(--bg-surface);
+      border: 2.5px solid var(--lens-active-color, var(--border-default));
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
+      transition: border-color 240ms ease;
     }
-    .center-kicker {
-      font-family: var(--font-mono);
-      font-size: 0.56rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
+    .level-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-bottom: 0.2rem;
+    }
+    .level-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      transition: background-color 200ms ease, transform 200ms ease;
+    }
+    .level-dot.is-on {
+      background: var(--lens-active-color, var(--accent));
+      transform: scale(1.15);
     }
     .center-title {
       font-size: 0.78rem;
@@ -332,8 +343,8 @@
       <section class="donut-stage" aria-label="Ruota interattiva a 3 livelli">
         <div class="donut-svg-wrap">
           <svg id="donut-svg" class="donut-svg" viewBox="0 0 360 360" role="img" aria-label="Grafico ad anello interattivo del profilo"></svg>
-          <div class="donut-center">
-            <span id="center-kicker" class="center-kicker">LIVELLO 1</span>
+          <div id="donut-center" class="donut-center">
+            <div id="level-dots" class="level-dots" aria-hidden="true"></div>
             <div id="center-title" class="center-title">Profilo 360°</div>
             <button type="button" id="center-back-btn" class="btn btn-mono" style="padding:0.2rem 0.5rem; font-size:0.7rem;" hidden>
               &larr; Indietro
