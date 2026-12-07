@@ -5,7 +5,29 @@
  */
 
 import { initThemeToggle } from "../../js/components/theme.js";
-import { LENS_PERSPECTIVES } from "./lens-data.js?v=3";
+import { LENS_PERSPECTIVES } from "./lens-data.js?v=4";
+
+const FALLBACK_ICONS = {
+  laurel: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-3-3-4-7-3-12 2 1 4 3 4 6"/><path d="M17 20c3-3 4-7 3-12-2 1-4 3-4 6"/><path d="M8 20h8"/><path d="M12 4l1.5 3.5L17 9l-3.5 1.5L12 14l-1.5-3.5L7 9l3.5-1.5z"/></svg>`,
+  column: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M5 9h14M7 9v10M12 9v10M17 9v10M4 19h16"/></svg>`,
+  lens: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>`,
+  key: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l3 3M14 9l2 2"/></svg>`,
+  raven: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18c2-5 6-10 12-11l4 1-3 2c0 5-4 8-9 8H4z"/><circle cx="14.5" cy="9.5" r="0.8"/></svg>`,
+  quill: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4c-6 1-11 5-13 11l-3 5 5-3c6-2 10-7 11-13z"/><path d="M8 16l7-7"/></svg>`,
+  matrix: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18M4 10c0 3 2 5 4.5 5S11 13 11 10M13 10c0 3 2 5 4.5 5S20 13 20 10"/><path d="M6 5v2M12 4v3M18 5v2"/></svg>`,
+  delta: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L5 20l7-4 7 4L12 3z"/></svg>`,
+  saber: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19l4-4M9 15L19 5M19 19l-4-4M15 15L5 5"/></svg>`,
+  target: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>`,
+  goggles: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="3.5"/><circle cx="16" cy="14" r="3.5"/><path d="M11.5 14h1M13 3l-2 4h3l-2 4"/></svg>`,
+  bat: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12c3-4 6-3 8 0l2-2 2 2c2-3 5-4 8 0-3 1-5 3-6 5-2-2-3-2-4 0-1-2-2-2-4 0-1-2-3-4-6-5z"/></svg>`,
+  briefcase: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 12h18"/></svg>`,
+  mustache: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13c-1.5-2.5-4.5-3-7-1-1.5 1.2-2.5 1-3 .5 1 2.5 3.5 3.5 6 2.5 1.5-.6 3-.6 4 0 1-.6 2.5-.6 4 0 2.5 1 5 0 6-2.5-.5.5-1.5.7-3-.5-2.5-2-5.5-1.5-7 1z"/></svg>`,
+  typewriter: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="10" width="18" height="9" rx="2"/><path d="M7 10V5h10v5M7 14h2M11 14h2M15 14h2M8 17h8"/></svg>`,
+};
+
+function getFallbackIconSvg(iconKey) {
+  return FALLBACK_ICONS[iconKey] || FALLBACK_ICONS.lens;
+}
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const CX = 180;
@@ -339,16 +361,43 @@ function renderQuickNote() {
     const extLink = leaf.link
       ? `<div><a href="${leaf.link.href}" class="leaf-ext-link" target="_blank" rel="noopener noreferrer">${escapeHtml(leaf.link.label)}</a></div>`
       : "";
+    const hasMedia = Boolean(leaf.image || leaf.quote);
+    const avatarInner = leaf.image
+      ? `<img src="${escapeHtml(leaf.image)}" alt="${escapeHtml(leaf.imageAlt || leaf.title)}" loading="lazy" referrerpolicy="no-referrer" />`
+      : getFallbackIconSvg(leaf.icon);
+    const mediaHtml = hasMedia
+      ? `
+        <div class="leaf-media-row">
+          <div class="leaf-avatar" style="--leaf-color:${escapeHtml(leaf.color)};" data-fallback-icon="${escapeHtml(leaf.icon || "lens")}">
+            ${avatarInner}
+          </div>
+          <div class="leaf-media-body">
+            ${leaf.quote ? `<blockquote class="leaf-quote">${escapeHtml(leaf.quote)}</blockquote>` : ""}
+            ${leaf.quoteBy ? `<div class="leaf-quote-by">— ${escapeHtml(leaf.quoteBy)}</div>` : ""}
+          </div>
+        </div>
+      `
+      : "";
     box.style.borderLeftColor = leaf.color;
     box.innerHTML = `
       <div class="quick-note-head">
         <span class="quick-note-title">${escapeHtml(groupPrefix + leaf.title)}</span>
         ${renderStatusPill(leaf.status)}
       </div>
+      ${mediaHtml}
       <p class="quick-note-text">${escapeHtml(leaf.note)}</p>
       ${extLink}
       ${jumpLink}
     `;
+    const avatarImg = box.querySelector(".leaf-avatar img");
+    if (avatarImg) {
+      avatarImg.addEventListener("error", () => {
+        const wrap = avatarImg.parentElement;
+        if (wrap) {
+          wrap.innerHTML = getFallbackIconSvg(wrap.dataset.fallbackIcon);
+        }
+      });
+    }
     return;
   }
 
