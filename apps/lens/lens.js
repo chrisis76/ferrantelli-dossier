@@ -178,13 +178,14 @@ function renderDonut(spinDir) {
   const useDepth = (isAree && isL1) || (!isAree && isL1) || (!isAree && !isL1);
   const useGrid = !isAree && !isL1;
 
+  const stage = svgWrap?.parentElement;
   svg.classList.toggle("style-depth", useDepth);
   svgWrap?.classList.toggle("style-depth-wrap", useDepth);
-  svgWrap?.classList.toggle("style-grid", useGrid);
+  stage?.classList.toggle("style-grid", useGrid);
 
-  const rOuter = flatMode ? 142 : useTicks ? 162 : R_OUTER;
+  const rOuter = flatMode ? 142 : useTicks ? 156 : R_OUTER;
   const rInner = flatMode ? 66 : R_INNER;
-  const rLabel = flatMode ? 105 : useTicks ? 118 : R_LABEL;
+  const rLabel = flatMode ? 105 : useTicks ? 114 : R_LABEL;
 
   centerKicker.textContent = flatMode ? "VISTA UNICA" : `LIVELLO ${levelNum}`;
   if (node) {
@@ -201,41 +202,48 @@ function renderDonut(spinDir) {
   const defs = document.createElementNS(SVG_NS, "defs");
   svg.appendChild(defs);
 
-  // Stile 2: overlay gradiente radiale per profondità vetro/lente (senza snaturare i colori)
+  // Stile 2: overlay gradiente radiale ben percepibile (profondità lente / vetro satinato)
   if (useDepth) {
     const grad = document.createElementNS(SVG_NS, "radialGradient");
     grad.setAttribute("id", "lens-depth-overlay");
     grad.setAttribute("cx", "50%");
-    grad.setAttribute("cy", "45%");
-    grad.setAttribute("r", "55%");
+    grad.setAttribute("cy", "42%");
+    grad.setAttribute("r", "58%");
     const s1 = document.createElementNS(SVG_NS, "stop");
-    s1.setAttribute("offset", "35%");
+    s1.setAttribute("offset", "32%");
     s1.setAttribute("stop-color", "#000000");
-    s1.setAttribute("stop-opacity", "0.14");
+    s1.setAttribute("stop-opacity", "0.28");
     const s2 = document.createElementNS(SVG_NS, "stop");
-    s2.setAttribute("offset", "78%");
+    s2.setAttribute("offset", "72%");
     s2.setAttribute("stop-color", "#FFFFFF");
-    s2.setAttribute("stop-opacity", "0.08");
+    s2.setAttribute("stop-opacity", "0.06");
     const s3 = document.createElementNS(SVG_NS, "stop");
     s3.setAttribute("offset", "100%");
     s3.setAttribute("stop-color", "#FFFFFF");
-    s3.setAttribute("stop-opacity", "0.16");
+    s3.setAttribute("stop-opacity", "0.24");
     grad.append(s1, s2, s3);
     defs.appendChild(grad);
   }
 
-  // Stile 1: Ghiera ottica/bussola a tacche sottili + anello interno tratteggiato
+  // Stile 1: Ghiera ottica/bussola ben visibile + anello esterno + anello interno tratteggiato
   if (useTicks && !flatMode) {
+    const outerTrack = document.createElementNS(SVG_NS, "circle");
+    outerTrack.setAttribute("cx", String(CX));
+    outerTrack.setAttribute("cy", String(CY));
+    outerTrack.setAttribute("r", String(rOuter + 12));
+    outerTrack.setAttribute("class", "lens-outer-track");
+    svg.appendChild(outerTrack);
+
     for (let deg = 0; deg < 360; deg += 10) {
       const isMajor = deg % 90 === 0;
-      const p1 = polarToCartesian(CX, CY, rOuter + 5, deg - 90);
-      const p2 = polarToCartesian(CX, CY, rOuter + (isMajor ? 14 : 9), deg - 90);
+      const p1 = polarToCartesian(CX, CY, rOuter + 6, deg - 90);
+      const p2 = polarToCartesian(CX, CY, rOuter + (isMajor ? 20 : 12), deg - 90);
       const line = document.createElementNS(SVG_NS, "line");
       line.setAttribute("x1", p1.x.toFixed(1));
       line.setAttribute("y1", p1.y.toFixed(1));
       line.setAttribute("x2", p2.x.toFixed(1));
       line.setAttribute("y2", p2.y.toFixed(1));
-      line.setAttribute("stroke-width", isMajor ? "1.6" : "1");
+      line.setAttribute("stroke-width", isMajor ? "2.4" : "1.4");
       line.setAttribute("class", isMajor ? "lens-tick lens-tick-major" : "lens-tick");
       svg.appendChild(line);
     }

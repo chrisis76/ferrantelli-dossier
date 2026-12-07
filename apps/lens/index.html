@@ -82,7 +82,16 @@
       flex-direction: column;
       align-items: center;
       gap: var(--space-3);
-      padding: 0;
+      padding: var(--space-2) 0;
+      border-radius: var(--radius-lg);
+    }
+    /* Stile 3: Griglia cartografica visibile attorno alla ruota (sia Light che Dark) */
+    .donut-stage.style-grid {
+      background-image:
+        linear-gradient(to right, rgba(100, 116, 139, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(100, 116, 139, 0.16) 1px, transparent 1px);
+      background-size: 22px 22px;
+      background-position: center;
     }
     .donut-svg-wrap {
       position: relative;
@@ -91,39 +100,40 @@
       aspect-ratio: 1 / 1;
       border-radius: 50%;
     }
-    /* Stile 3: Micro-griglia cartografica sfumata dietro la ruota */
-    .donut-svg-wrap.style-grid {
-      background-image: radial-gradient(circle, var(--border-strong) 1px, transparent 1px);
-      background-size: 16px 16px;
-      -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 74%);
-      mask-image: radial-gradient(circle, #000 54%, transparent 74%);
-    }
-    /* Stile 2: Profondità tattile (ombra morbida su anello e centro) */
+    /* Stile 2: Profondità tattile ben percepibile */
     .donut-svg.style-depth .slice-path {
-      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.16));
+      filter: drop-shadow(0 5px 9px rgba(15, 23, 42, 0.28));
     }
     .donut-svg.style-depth .slice-path.is-selected {
-      filter: brightness(1.08) drop-shadow(0 6px 10px rgba(15, 23, 42, 0.26));
+      filter: brightness(1.1) drop-shadow(0 8px 14px rgba(15, 23, 42, 0.38));
     }
     .donut-svg-wrap.style-depth-wrap .donut-center {
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.4);
+      border-width: 2px;
+    }
+    .lens-outer-track {
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 1.2;
+      opacity: 0.45;
+      pointer-events: none;
     }
     .lens-tick {
-      stroke: var(--text-muted);
+      stroke: var(--text-secondary);
       stroke-linecap: round;
-      opacity: 0.32;
+      opacity: 0.6;
       pointer-events: none;
     }
     .lens-tick-major {
       stroke: var(--accent);
-      opacity: 0.5;
+      opacity: 0.95;
     }
     .lens-inner-ring {
       fill: none;
-      stroke: var(--text-muted);
-      stroke-width: 1;
-      stroke-dasharray: 3 4;
-      opacity: 0.4;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 4;
+      opacity: 0.65;
       pointer-events: none;
     }
     @media (min-width: 900px) {
