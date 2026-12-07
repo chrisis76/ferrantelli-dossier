@@ -5,7 +5,7 @@
  */
 
 import { initThemeToggle } from "../../js/components/theme.js";
-import { LENS_PERSPECTIVES } from "./lens-data.js";
+import { LENS_PERSPECTIVES } from "./lens-data.js?v=3";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const CX = 180;
