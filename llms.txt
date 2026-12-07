@@ -19,6 +19,7 @@ Unisce una lunga esperienza nello sviluppo web, nella gestione sistemi/CMS, nell
 - **Nautikos / Nautilex (2020–Presente):** applicativo interattivo per cartografia nautica e calcolo geografico (Web, Dart/Flutter, script Python per dataset JSON, OCR e AI).
 - **EXIF & SHA-256 Inspector (`/apps/exif-inspector/`):** micro-app 100% locale nel browser che calcola impronte SHA-256 via Web Crypto API e legge metadati EXIF JPEG (dispositivo, data scatto, GPS con avviso OPSEC).
 - **Report Builder Multi-Formato (`/apps/report-builder/`):** micro-app 100% locale per redigere relazioni operative/cronologiche, schede verifica documentale/OSINT e verbali tecnici IT con export Markdown e stampa PDF.
+- **Dossier Lens (`/apps/lens/`):** esplorazione interattiva del profilo tramite grafico ad anello SVG puro con 2 prospettive (*Per Aree del Profilo* e *Per Settore di Interesse*), lingue, autori, film, canali YouTube seguiti e hobby.
 - **Audit CLI Python (`scripts/python/audit_site.py`):** utility Python 3 senza dipendenze esterne per verificare privacy (0 CDN), OPSEC, SEO/GEO e manifest SHA-256.
 
 ## Contatti (Politica OPSEC)

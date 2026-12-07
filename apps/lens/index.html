@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dossier Lens — Esplorazione Interattiva del Profilo | Christian Ferrantelli</title>
+  <meta name="description" content="Esplora in modo interattivo competenze informatiche, tecnologie investigative, percorso operativo, lingue e interessi culturali di Christian Ferrantelli tramite grafico ad anello dinamico.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+  <link rel="stylesheet" href="../../css/tokens.css">
+  <link rel="stylesheet" href="../../css/style.css">
+  <style>
+    .lens-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .lens-tab.is-active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+    .lens-breadcrumb {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-6);
+      padding: var(--space-2) var(--space-3);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+    }
+    .crumb-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      font: inherit;
+      color: var(--accent);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .crumb-btn:hover {
+      text-decoration: underline;
+    }
+    .lens-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .lens-grid {
+        grid-template-columns: 380px 1fr;
+      }
+    }
+    .donut-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-4);
+    }
+    .donut-svg-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 1 / 1;
+    }
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+    .donut-svg.is-transitioning {
+      animation: lensMorph 280ms ease;
+    }
+    @keyframes lensMorph {
+      0% { transform: scale(0.92) rotate(-14deg); opacity: 0.35; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .slice-path {
+      cursor: pointer;
+      transition: transform 180ms ease, opacity 180ms ease, filter 180ms ease;
+      transform-origin: 180px 180px;
+      stroke: var(--bg-surface);
+      stroke-width: 3;
+    }
+    .slice-path:hover,
+    .slice-path:focus-visible {
+      filter: brightness(1.1);
+      transform: scale(1.03);
+      outline: none;
+    }
+    .slice-path.is-selected {
+      transform: scale(1.045);
+      stroke: var(--text-primary);
+      stroke-width: 3.5;
+    }
+    .slice-label {
+      pointer-events: none;
+      fill: #FFFFFF;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    .donut-center {
+      position: absolute;
+      inset: 26%;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: var(--space-3);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      box-shadow: var(--shadow-sm);
+    }
+    .center-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .center-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin: 0.2rem 0 0.45rem 0;
+      line-height: 1.2;
+      color: var(--text-primary);
+    }
+    .legend-list {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+    .legend-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast);
+    }
+    .legend-btn:hover,
+    .legend-btn.is-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .legend-left {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .detail-panel {
+      min-height: 320px;
+    }
+    .detail-highlights {
+      margin: var(--space-4) 0 0 0;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+    .detail-highlights li {
+      margin-bottom: var(--space-2);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .donut-svg.is-transitioning {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand">
+        <span>Christian Ferrantelli</span>
+        <span class="brand-sub">Dossier Lens</span>
+      </a>
+      <div class="header-actions">
+        <a href="../../index.html" class="btn btn-mono">&larr; Home</a>
+        <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Attiva tema scuro" aria-pressed="false">Tema scuro</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container dossier-section">
+    <header class="section-header">
+      <span class="section-kicker">ESPLORAZIONE INTERATTIVA // SVG PURO · ZERO LIBRERIE</span>
+      <h1 class="section-title">Dossier Lens — Indagine sul Profilo</h1>
+      <p id="lens-intro" class="section-lead">
+        Clicca su una fetta del cerchio (o sulla legenda) per ricomporre l'intero grafico a 360° ed esplorare passo dopo passo competenze, esperienze, lingue e interessi.
+      </p>
+    </header>
+
+    <!-- Switch Prospettiva -->
+    <div class="lens-tabs" role="tablist" aria-label="Prospettiva di navigazione">
+      <button type="button" id="persp-competenze" class="btn btn-mono lens-tab is-active" role="tab" aria-selected="true">
+        01 // Per Aree del Profilo
+      </button>
+      <button type="button" id="persp-settori" class="btn btn-mono lens-tab" role="tab" aria-selected="false">
+        02 // Per Settore di Interesse
+      </button>
+    </div>
+
+    <!-- Breadcrumb -->
+    <nav id="lens-breadcrumb" class="lens-breadcrumb" aria-label="Percorso di esplorazione"></nav>
+
+    <div class="lens-grid">
+      <!-- Colonna Sinistra: Anello SVG + Legenda -->
+      <section class="card donut-stage" aria-label="Grafico interattivo">
+        <div class="donut-svg-wrap">
+          <svg id="donut-svg" class="donut-svg" viewBox="0 0 360 360" role="img" aria-label="Grafico ad anello interattivo del profilo"></svg>
+          <div class="donut-center">
+            <span id="center-kicker" class="center-kicker">LIVELLO 1</span>
+            <div id="center-title" class="center-title">Profilo 360°</div>
+            <button type="button" id="center-back-btn" class="btn btn-mono" style="padding:0.25rem 0.55rem; font-size:0.72rem;" hidden>
+              &larr; Indietro
+            </button>
+          </div>
+        </div>
+
+        <div id="legend-list" class="legend-list" aria-label="Elenco sezioni cliccabili"></div>
+      </section>
+
+      <!-- Colonna Destra: Scheda Dettaglio -->
+      <section id="detail-panel" class="card detail-panel" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <script type="module" src="lens.js"></script>
+</body>
+</html>
