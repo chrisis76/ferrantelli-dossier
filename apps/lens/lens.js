@@ -64,14 +64,33 @@ function getCurrentNode() {
   return state.path.length > 0 ? state.path[state.path.length - 1] : null;
 }
 
+function isFlatGroupMode() {
+  const node = getCurrentNode();
+  return Boolean(node && node.flatGroups && node.children && node.children.length > 0);
+}
+
+function getFlatLeaves() {
+  const node = getCurrentNode();
+  if (!isFlatGroupMode()) return [];
+  const out = [];
+  node.children.forEach((group) => {
+    (group.leaves || []).forEach((leaf) => {
+      out.push({ ...leaf, _group: group });
+    });
+  });
+  return out;
+}
+
 function isLeafLevel() {
   const node = getCurrentNode();
+  if (isFlatGroupMode()) return true;
   return Boolean(node && node.leaves && node.leaves.length > 0 && (!node.children || node.children.length === 0));
 }
 
 function getCurrentSlices() {
   const node = getCurrentNode();
   if (!node) return getCurrentPerspective().areas;
+  if (isFlatGroupMode()) return getFlatLeaves();
   if (node.children && node.children.length > 0) return node.children;
   if (node.leaves && node.leaves.length > 0) return node.leaves;
   return [];
@@ -145,8 +164,13 @@ function renderDonut(spinDir) {
   const slices = getCurrentSlices();
   const levelNum = state.path.length + 1;
   const atLeaves = isLeafLevel();
+  const flatMode = isFlatGroupMode();
 
-  centerKicker.textContent = `LIVELLO ${levelNum}`;
+  const rOuter = flatMode ? 142 : R_OUTER;
+  const rInner = flatMode ? 66 : R_INNER;
+  const rLabel = flatMode ? 105 : R_LABEL;
+
+  centerKicker.textContent = flatMode ? "VISTA UNICA" : `LIVELLO ${levelNum}`;
   if (node) {
     centerTitle.textContent = node.shortLabel;
     backBtn.hidden = false;
@@ -170,6 +194,7 @@ function renderDonut(spinDir) {
 
   const totalWeight = slices.reduce((sum, s) => sum + (s.weight || 1), 0);
   let currentAngle = -90;
+  const groupSpans = new Map();
 
   slices.forEach((slice, idx) => {
     const sliceWeight = slice.weight || 1;
@@ -180,8 +205,17 @@ function renderDonut(spinDir) {
     currentAngle = endAngle;
     const isSelected = atLeaves && state.activeLeafIdx === idx;
 
+    if (flatMode && slice._group) {
+      const gid = slice._group.id;
+      if (!groupSpans.has(gid)) {
+        groupSpans.set(gid, { group: slice._group, start: startAngle, end: endAngle });
+      } else {
+        groupSpans.get(gid).end = endAngle;
+      }
+    }
+
     const path = document.createElementNS(SVG_NS, "path");
-    path.setAttribute("d", describeAnnularSector(CX, CY, R_INNER, R_OUTER, startAngle, endAngle));
+    path.setAttribute("d", describeAnnularSector(CX, CY, rInner, rOuter, startAngle, endAngle));
     path.setAttribute("fill", slice.color);
     path.setAttribute("class", `slice-path${isSelected ? " is-selected" : ""}`);
     path.setAttribute("tabindex", "0");
@@ -193,9 +227,14 @@ function renderDonut(spinDir) {
         state.activeLeafIdx = idx;
         renderDonut("none");
         renderQuickNote();
+        if (flatMode) renderDossierPanel();
       } else {
         state.path.push(slice);
-        state.activeLeafIdx = slice.leaves && slice.leaves.length > 0 && !slice.children ? 0 : null;
+        const entersLeaves = Boolean(
+          (slice.flatGroups && slice.children?.length) ||
+          (slice.leaves && slice.leaves.length > 0 && !slice.children)
+        );
+        state.activeLeafIdx = entersLeaves ? 0 : null;
         renderAll("forward");
       }
     };
@@ -210,18 +249,57 @@ function renderDonut(spinDir) {
 
     svg.appendChild(path);
 
-    const labelPos = polarToCartesian(CX, CY, R_LABEL, midAngle);
+    const labelPos = polarToCartesian(CX, CY, rLabel, midAngle);
     const text = document.createElementNS(SVG_NS, "text");
     text.setAttribute("x", labelPos.x.toFixed(1));
     text.setAttribute("y", labelPos.y.toFixed(1));
     text.setAttribute("class", "slice-label");
-    // Riduce leggermente il font se ci sono 7+ spicchi (es. 8 film)
     if (slices.length >= 7) {
-      text.style.fontSize = "9.5px";
+      text.style.fontSize = "8.8px";
     }
     text.textContent = slice.shortLabel;
     svg.appendChild(text);
   });
+
+  // Corona esterna con archi e testo curvato lungo il cerchio (solo in flatGroups)
+  if (flatMode && groupSpans.size > 0) {
+    const defs = document.createElementNS(SVG_NS, "defs");
+    svg.appendChild(defs);
+
+    let arcIdx = 0;
+    groupSpans.forEach(({ group, start, end }) => {
+      const pad = 2.5;
+      const aStart = start + pad;
+      const aEnd = end - pad;
+      if (aEnd <= aStart) return;
+
+      const decoArc = document.createElementNS(SVG_NS, "path");
+      decoArc.setAttribute("d", describeSimpleArc(CX, CY, rOuter + 7, aStart, aEnd, false));
+      decoArc.setAttribute("stroke", group.color);
+      decoArc.setAttribute("class", "outer-group-arc");
+      svg.appendChild(decoArc);
+
+      const mid = ((aStart + aEnd) / 2 + 360) % 360;
+      const isBottomHalf = mid > 0 && mid < 180;
+      const textRadius = isBottomHalf ? rOuter + 24 : rOuter + 18;
+      const pathId = `outer-arc-path-${arcIdx++}`;
+
+      const textPathDef = document.createElementNS(SVG_NS, "path");
+      textPathDef.setAttribute("id", pathId);
+      textPathDef.setAttribute("d", describeSimpleArc(CX, CY, textRadius, aStart, aEnd, isBottomHalf));
+      defs.appendChild(textPathDef);
+
+      const textEl = document.createElementNS(SVG_NS, "text");
+      textEl.setAttribute("class", "outer-group-label");
+      const tp = document.createElementNS(SVG_NS, "textPath");
+      tp.setAttribute("href", `#${pathId}`);
+      tp.setAttribute("startOffset", "50%");
+      tp.setAttribute("text-anchor", "middle");
+      tp.textContent = group.shortLabel;
+      textEl.appendChild(tp);
+      svg.appendChild(textEl);
+    });
+  }
 }
 
 function renderStatusPill(status) {
@@ -240,14 +318,16 @@ function renderQuickNote() {
   const jumpLink = `<a href="#detail-panel" class="jump-dossier-link">Leggi scheda Dossier completa &darr;</a>`;
 
   if (isLeafLevel()) {
-    const leaf = node.leaves[state.activeLeafIdx ?? 0];
+    const activeLeaves = isFlatGroupMode() ? getFlatLeaves() : node.leaves;
+    const leaf = activeLeaves[state.activeLeafIdx ?? 0];
+    const groupPrefix = leaf._group ? `${leaf._group.shortLabel} › ` : "";
     const extLink = leaf.link
       ? `<div><a href="${leaf.link.href}" class="leaf-ext-link" target="_blank" rel="noopener noreferrer">${escapeHtml(leaf.link.label)}</a></div>`
       : "";
     box.style.borderLeftColor = leaf.color;
     box.innerHTML = `
       <div class="quick-note-head">
-        <span class="quick-note-title">${escapeHtml(leaf.title)}</span>
+        <span class="quick-note-title">${escapeHtml(groupPrefix + leaf.title)}</span>
         ${renderStatusPill(leaf.status)}
       </div>
       <p class="quick-note-text">${escapeHtml(leaf.note)}</p>
@@ -287,7 +367,14 @@ function renderDossierPanel() {
   if (!panel) return;
 
   const persp = getCurrentPerspective();
-  const node = getCurrentNode();
+  let node = getCurrentNode();
+
+  if (isFlatGroupMode()) {
+    const activeLeaf = getFlatLeaves()[state.activeLeafIdx ?? 0];
+    if (activeLeaf && activeLeaf._group) {
+      node = activeLeaf._group;
+    }
+  }
 
   if (!node) {
     panel.innerHTML = `
@@ -338,6 +425,18 @@ function polarToCartesian(cx, cy, radius, angleDeg) {
     x: cx + radius * Math.cos(rad),
     y: cy + radius * Math.sin(rad),
   };
+}
+
+function describeSimpleArc(cx, cy, radius, startAngle, endAngle, reverse) {
+  const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+  if (!reverse) {
+    const s = polarToCartesian(cx, cy, radius, startAngle);
+    const e = polarToCartesian(cx, cy, radius, endAngle);
+    return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
+  }
+  const s = polarToCartesian(cx, cy, radius, endAngle);
+  const e = polarToCartesian(cx, cy, radius, startAngle);
+  return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${radius} ${radius} 0 ${largeArc} 0 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
 }
 
 function describeAnnularSector(cx, cy, rInner, rOuter, startAngle, endAngle) {

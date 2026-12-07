@@ -396,6 +396,7 @@ export const LENS_PERSPECTIVES = {
         color: "#15803D",
         weight: 1.2,
         status: "operativo",
+        flatGroups: true,
         summary:
           "Titoli di studio, certificazione Cambridge PET, certificati LinkedIn Learning & Alison, docenza ICT istituzionale e studio normativo.",
         children: [
