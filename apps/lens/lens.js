@@ -153,6 +153,7 @@ function createSep() {
 
 function renderDonut(spinDir) {
   const svg = document.getElementById("donut-svg");
+  const svgWrap = svg?.parentElement;
   const centerKicker = document.getElementById("center-kicker");
   const centerTitle = document.getElementById("center-title");
   const backBtn = document.getElementById("center-back-btn");
@@ -166,9 +167,24 @@ function renderDonut(spinDir) {
   const atLeaves = isLeafLevel();
   const flatMode = isFlatGroupMode();
 
-  const rOuter = flatMode ? 142 : R_OUTER;
+  // Esperimento A/B/C/D sui 4 stili visivi:
+  // A (Aree L1): 1+2 (Ghiera + Profondità)
+  // B (Aree L2+): Solo 1 (Ghiera ottica)
+  // C (Settori L1): Solo 2 (Profondità tattile)
+  // D (Settori L2+): 1+2+3 (Ghiera + Profondità + Griglia cartografica)
+  const isAree = persp.id === "competenze";
+  const isL1 = levelNum === 1;
+  const useTicks = (isAree && isL1) || (isAree && !isL1) || (!isAree && !isL1);
+  const useDepth = (isAree && isL1) || (!isAree && isL1) || (!isAree && !isL1);
+  const useGrid = !isAree && !isL1;
+
+  svg.classList.toggle("style-depth", useDepth);
+  svgWrap?.classList.toggle("style-depth-wrap", useDepth);
+  svgWrap?.classList.toggle("style-grid", useGrid);
+
+  const rOuter = flatMode ? 142 : useTicks ? 162 : R_OUTER;
   const rInner = flatMode ? 66 : R_INNER;
-  const rLabel = flatMode ? 105 : R_LABEL;
+  const rLabel = flatMode ? 105 : useTicks ? 118 : R_LABEL;
 
   centerKicker.textContent = flatMode ? "VISTA UNICA" : `LIVELLO ${levelNum}`;
   if (node) {
@@ -181,6 +197,55 @@ function renderDonut(spinDir) {
 
   svg.innerHTML = "";
   svg.classList.toggle("has-selection", atLeaves && state.activeLeafIdx !== null);
+
+  const defs = document.createElementNS(SVG_NS, "defs");
+  svg.appendChild(defs);
+
+  // Stile 2: overlay gradiente radiale per profondità vetro/lente (senza snaturare i colori)
+  if (useDepth) {
+    const grad = document.createElementNS(SVG_NS, "radialGradient");
+    grad.setAttribute("id", "lens-depth-overlay");
+    grad.setAttribute("cx", "50%");
+    grad.setAttribute("cy", "45%");
+    grad.setAttribute("r", "55%");
+    const s1 = document.createElementNS(SVG_NS, "stop");
+    s1.setAttribute("offset", "35%");
+    s1.setAttribute("stop-color", "#000000");
+    s1.setAttribute("stop-opacity", "0.14");
+    const s2 = document.createElementNS(SVG_NS, "stop");
+    s2.setAttribute("offset", "78%");
+    s2.setAttribute("stop-color", "#FFFFFF");
+    s2.setAttribute("stop-opacity", "0.08");
+    const s3 = document.createElementNS(SVG_NS, "stop");
+    s3.setAttribute("offset", "100%");
+    s3.setAttribute("stop-color", "#FFFFFF");
+    s3.setAttribute("stop-opacity", "0.16");
+    grad.append(s1, s2, s3);
+    defs.appendChild(grad);
+  }
+
+  // Stile 1: Ghiera ottica/bussola a tacche sottili + anello interno tratteggiato
+  if (useTicks && !flatMode) {
+    for (let deg = 0; deg < 360; deg += 10) {
+      const isMajor = deg % 90 === 0;
+      const p1 = polarToCartesian(CX, CY, rOuter + 5, deg - 90);
+      const p2 = polarToCartesian(CX, CY, rOuter + (isMajor ? 14 : 9), deg - 90);
+      const line = document.createElementNS(SVG_NS, "line");
+      line.setAttribute("x1", p1.x.toFixed(1));
+      line.setAttribute("y1", p1.y.toFixed(1));
+      line.setAttribute("x2", p2.x.toFixed(1));
+      line.setAttribute("y2", p2.y.toFixed(1));
+      line.setAttribute("stroke-width", isMajor ? "1.6" : "1");
+      line.setAttribute("class", isMajor ? "lens-tick lens-tick-major" : "lens-tick");
+      svg.appendChild(line);
+    }
+    const innerRing = document.createElementNS(SVG_NS, "circle");
+    innerRing.setAttribute("cx", String(CX));
+    innerRing.setAttribute("cy", String(CY));
+    innerRing.setAttribute("r", String(rInner - 5));
+    innerRing.setAttribute("class", "lens-inner-ring");
+    svg.appendChild(innerRing);
+  }
 
   if (spinDir === "forward" || spinDir === "back") {
     svg.classList.remove("spin-forward", "spin-back");
@@ -250,6 +315,14 @@ function renderDonut(spinDir) {
 
     svg.appendChild(path);
 
+    if (useDepth) {
+      const sheen = document.createElementNS(SVG_NS, "path");
+      sheen.setAttribute("d", describeAnnularSector(CX, CY, rInner, rOuter, startAngle, endAngle));
+      sheen.setAttribute("fill", "url(#lens-depth-overlay)");
+      sheen.style.pointerEvents = "none";
+      svg.appendChild(sheen);
+    }
+
     const labelPos = polarToCartesian(CX, CY, rLabel, midAngle);
     const text = document.createElementNS(SVG_NS, "text");
     text.setAttribute("x", labelPos.x.toFixed(1));
@@ -264,9 +337,6 @@ function renderDonut(spinDir) {
 
   // Corona esterna con archi e testo curvato lungo il cerchio (solo in flatGroups)
   if (flatMode && groupSpans.size > 0) {
-    const defs = document.createElementNS(SVG_NS, "defs");
-    svg.appendChild(defs);
-
     let arcIdx = 0;
     groupSpans.forEach(({ group, start, end }) => {
       const pad = 2.5;

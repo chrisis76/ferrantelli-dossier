@@ -89,6 +89,42 @@
       width: 100%;
       max-width: 310px;
       aspect-ratio: 1 / 1;
+      border-radius: 50%;
+    }
+    /* Stile 3: Micro-griglia cartografica sfumata dietro la ruota */
+    .donut-svg-wrap.style-grid {
+      background-image: radial-gradient(circle, var(--border-strong) 1px, transparent 1px);
+      background-size: 16px 16px;
+      -webkit-mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+      mask-image: radial-gradient(circle, #000 54%, transparent 74%);
+    }
+    /* Stile 2: Profondità tattile (ombra morbida su anello e centro) */
+    .donut-svg.style-depth .slice-path {
+      filter: drop-shadow(0 3px 5px rgba(15, 23, 42, 0.16));
+    }
+    .donut-svg.style-depth .slice-path.is-selected {
+      filter: brightness(1.08) drop-shadow(0 6px 10px rgba(15, 23, 42, 0.26));
+    }
+    .donut-svg-wrap.style-depth-wrap .donut-center {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+    .lens-tick {
+      stroke: var(--text-muted);
+      stroke-linecap: round;
+      opacity: 0.32;
+      pointer-events: none;
+    }
+    .lens-tick-major {
+      stroke: var(--accent);
+      opacity: 0.5;
+    }
+    .lens-inner-ring {
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 1;
+      stroke-dasharray: 3 4;
+      opacity: 0.4;
+      pointer-events: none;
     }
     @media (min-width: 900px) {
       .donut-svg-wrap {
