@@ -82,59 +82,13 @@
       flex-direction: column;
       align-items: center;
       gap: var(--space-3);
-      padding: var(--space-2) 0;
-      border-radius: var(--radius-lg);
-    }
-    /* Stile 3: Griglia cartografica visibile attorno alla ruota (sia Light che Dark) */
-    .donut-stage.style-grid {
-      background-image:
-        linear-gradient(to right, rgba(100, 116, 139, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(100, 116, 139, 0.16) 1px, transparent 1px);
-      background-size: 22px 22px;
-      background-position: center;
+      padding: 0;
     }
     .donut-svg-wrap {
       position: relative;
       width: 100%;
       max-width: 310px;
       aspect-ratio: 1 / 1;
-      border-radius: 50%;
-    }
-    /* Stile 2: Profondità tattile ben percepibile */
-    .donut-svg.style-depth .slice-path {
-      filter: drop-shadow(0 5px 9px rgba(15, 23, 42, 0.28));
-    }
-    .donut-svg.style-depth .slice-path.is-selected {
-      filter: brightness(1.1) drop-shadow(0 8px 14px rgba(15, 23, 42, 0.38));
-    }
-    .donut-svg-wrap.style-depth-wrap .donut-center {
-      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.4);
-      border-width: 2px;
-    }
-    .lens-outer-track {
-      fill: none;
-      stroke: var(--text-muted);
-      stroke-width: 1.2;
-      opacity: 0.45;
-      pointer-events: none;
-    }
-    .lens-tick {
-      stroke: var(--text-secondary);
-      stroke-linecap: round;
-      opacity: 0.6;
-      pointer-events: none;
-    }
-    .lens-tick-major {
-      stroke: var(--accent);
-      opacity: 0.95;
-    }
-    .lens-inner-ring {
-      fill: none;
-      stroke: var(--accent);
-      stroke-width: 1.5;
-      stroke-dasharray: 4 4;
-      opacity: 0.65;
-      pointer-events: none;
     }
     @media (min-width: 900px) {
       .donut-svg-wrap {
