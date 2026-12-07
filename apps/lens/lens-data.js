@@ -212,7 +212,7 @@ export const LENS_PERSPECTIVES = {
         weight: 1.3,
         status: "operativo",
         summary:
-          "Uso quotidiano di agenti AI in VS Code (Antigravity) per costruire app complesse, skill riutilizzabili, piattaforme cloud (Gemini/AI Studio) ed esplorazione automazioni.",
+          "Uso quotidiano di agenti AI in VS Code (Antigravity) per costruire app complesse, skill riutilizzabili, connessioni a sistemi esterni via MCP (Model Context Protocol — il protocollo che collega l'IA a database, file e tool aziendali) ed esplorazione automazioni.",
         children: [
           {
             id: "agenti-dev",
@@ -221,18 +221,18 @@ export const LENS_PERSPECTIVES = {
             color: "#4338CA",
             weight: 1.5,
             status: "operativo",
-            tags: ["Antigravity", "VS Code", "AI Skills", "Claude Code", "Docs-as-Code"],
+            tags: ["Antigravity", "VS Code", "MCP (Model Context Protocol)", "AI Skills", "Claude Code"],
             description:
-              "Governo strutturato di agenti AI in VS Code per progettare, documentare e realizzare app reali (come Nautikos e questo Dossier).",
+              "Governo strutturato di agenti AI in VS Code collegabili a strumenti, file e servizi esterni tramite MCP (Model Context Protocol) per progettare, documentare e realizzare app reali.",
             highlights: [
-              "Antigravity in VS Code usato quotidianamente come ambiente principale di sviluppo.",
-              "Creazione di skill AI versionate (.agents/skills/), ADR e documentazione ordinata.",
+              "Antigravity in VS Code usato quotidianamente come ambiente principale, con skill versionate e connettori MCP verso strumenti esterni.",
+              "Comprensione del protocollo MCP (Model Context Protocol) per far dialogare in sicurezza agenti AI con archivi, database e servizi.",
               "Studio delle logiche di Claude / Claude Code e architetture tipo second brain.",
             ],
             leaves: [
-              { shortLabel: "Antigravity", title: "Antigravity & VS Code", color: "#4338CA", weight: 1.6, status: "operativo", note: "Uso quotidiano per costruire app complesse (Nautikos), micro-app e progetti ordinati." },
+              { shortLabel: "Antigravity", title: "Antigravity & VS Code", color: "#4338CA", weight: 1.6, status: "operativo", note: "Uso quotidiano per costruire app complesse (Nautikos), micro-app e integrare tool esterni tramite MCP (Model Context Protocol)." },
               { shortLabel: "AI Skills", title: "Skill AI & Docs-as-Code", color: "#4F46E5", weight: 1.4, status: "operativo", note: "Routine ripetibili in .agents/skills/, ADR, Git CI/CD e standard verificabili." },
-              { shortLabel: "Claude", title: "Claude & Claude Code", color: "#6366F1", weight: 1.0, status: "upgrading", note: "Comprensione delle logiche Claude e studio di workflow evoluti per ufficio / second brain." },
+              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#6366F1", weight: 1.0, status: "upgrading", note: "Comprensione delle logiche Claude/Claude Code, server MCP (connessione dell'IA a strumenti esterni) e workflow tipo second brain." },
             ],
           },
           {
@@ -250,7 +250,7 @@ export const LENS_PERSPECTIVES = {
               "Esperimenti su generatori immagini e video AI (Nano Banana, Google Flow/Labs).",
             ],
             leaves: [
-              { shortLabel: "Gemini/AI St.", title: "Google AI Studio & Gemini", color: "#4F46E5", weight: 1.5, status: "operativo", note: "Prototipazione app, analisi documentale e prompting strutturato su ecosistema Google." },
+              { shortLabel: "Gemini/AI St.", title: "Google AI Studio & Gemini", color: "#4F46E5", weight: 1.5, status: "operativo", note: "Prototipazione app, analisi documentale, prompting strutturato e integrazione con strumenti esterni (API / MCP)." },
               { shortLabel: "Claude", title: "Claude & Claude Code", color: "#6366F1", weight: 1.2, status: "upgrading", note: "Utilizzo e approfondimento di Claude e Claude Code per analisi, scrittura tecnica e workflow." },
               { shortLabel: "ChatGPT", title: "ChatGPT & Prompting", color: "#4338CA", weight: 1.1, status: "operativo", note: "Supporto rapido su sintesi, stesura testi e verifica logica." },
               { shortLabel: "Media AI", title: "Immagini & Video AI", color: "#3730A3", weight: 0.9, status: "upgrading", note: "Primi utilizzi di strumenti generativi visuali/video (Nano Banana, Google Flow)." },
@@ -719,14 +719,14 @@ export const LENS_PERSPECTIVES = {
             color: "#4338CA",
             weight: 1.5,
             status: "operativo",
-            tags: ["Antigravity", "Claude & Claude Code", "Google AI Studio", "App Nautikos", "Python & n8n"],
-            description: "Sviluppo di app reali (Nautikos, Dossier) e automazioni Python governando gli agenti AI principali.",
-            highlights: ["Antigravity + VS Code quotidiani, Claude & Claude Code (in approfondimento), Google AI Studio, App Nautikos didattica, Python/OCR e n8n."],
+            tags: ["Antigravity", "MCP (Model Context Protocol)", "Claude & Claude Code", "Google AI Studio", "App Nautikos", "Python & n8n"],
+            description: "Sviluppo di app reali (Nautikos, Dossier) e automazioni Python governando agenti AI collegati a sistemi esterni via MCP (Model Context Protocol — il protocollo standard che connette l'IA a database, file e tool aziendali).",
+            highlights: ["Antigravity + VS Code con connettori MCP, Claude & Claude Code (in approfondimento), Google AI Studio/Gemini, App Nautikos didattica, Python/OCR e n8n."],
             leaves: [
-              { shortLabel: "Antigravity", title: "Antigravity & VS Code", color: "#4338CA", weight: 1.6, status: "operativo", note: "Ambiente quotidiano per creare app complesse, skill AI (.agents/skills/) e Docs-as-Code." },
-              { shortLabel: "Claude", title: "Claude & Claude Code", color: "#6366F1", weight: 1.2, status: "upgrading", note: "Comprensione delle logiche Claude / Claude Code e studio di workflow evoluti per ufficio." },
+              { shortLabel: "Antigravity", title: "Antigravity, VS Code & MCP", color: "#4338CA", weight: 1.6, status: "operativo", note: "Ambiente quotidiano per creare app complesse, skill AI (.agents/skills/) e connettere strumenti esterni tramite MCP (Model Context Protocol)." },
+              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#6366F1", weight: 1.2, status: "upgrading", note: "Logiche Claude / Claude Code, server MCP (connessione sicura dell'IA a strumenti esterni) e workflow per ufficio." },
               { shortLabel: "App Nautikos", title: "App Nautikos (Didattica)", color: "#1E40AF", weight: 1.5, status: "operativo", note: "App di simulazione di carteggio grafico nautico a scopo didattico (Web/Flutter + JSON)." },
-              { shortLabel: "AI Studio", title: "Google AI Studio & Gemini", color: "#4F46E5", weight: 1.35, status: "operativo", note: "Prototipazione rapida, analisi documentale e prompting strutturato (+ ChatGPT)." },
+              { shortLabel: "AI Studio", title: "Google AI Studio & Gemini", color: "#4F46E5", weight: 1.35, status: "operativo", note: "Prototipazione rapida, analisi documentale e integrazione con strumenti/API esterni (anche via MCP)." },
               { shortLabel: "Python/n8n", title: "Script Python, OCR & n8n", color: "#2563EB", weight: 1.2, status: "upgrading", note: "Script locali AI-assisted (es. audit_site.py), OCR, JSON e studio flussi visuali n8n." },
             ],
           },
