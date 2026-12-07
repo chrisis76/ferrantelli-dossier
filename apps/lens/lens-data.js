@@ -238,21 +238,22 @@ export const LENS_PERSPECTIVES = {
           {
             id: "piattaforme-media-ai",
             title: "Piattaforme & Media AI",
-            shortLabel: "Gemini & AI",
+            shortLabel: "Gemini/Claude",
             color: "#4F46E5",
             weight: 1.3,
             status: "operativo",
-            tags: ["Google AI Studio", "Gemini", "ChatGPT", "Nano Banana", "Google Flow"],
+            tags: ["Google AI Studio", "Gemini", "Claude", "ChatGPT", "Nano Banana", "Google Flow"],
             description:
-              "Utilizzo operativo dei principali ecosistemi AI cloud per analisi, prompting strutturato, prototipazione e contenuti multimediali.",
+              "Utilizzo dei principali ecosistemi AI cloud (Gemini, Claude, ChatGPT) per analisi, prompting strutturato, prototipazione e contenuti multimediali.",
             highlights: [
-              "Google AI Studio, Gemini e ChatGPT usati operativamente per analisi e prototipi.",
+              "Google AI Studio, Gemini, Claude e ChatGPT per analisi, codice e prototipi.",
               "Esperimenti su generatori immagini e video AI (Nano Banana, Google Flow/Labs).",
             ],
             leaves: [
               { shortLabel: "Gemini/AI St.", title: "Google AI Studio & Gemini", color: "#4F46E5", weight: 1.5, status: "operativo", note: "Prototipazione app, analisi documentale e prompting strutturato su ecosistema Google." },
+              { shortLabel: "Claude", title: "Claude & Claude Code", color: "#6366F1", weight: 1.2, status: "upgrading", note: "Utilizzo e approfondimento di Claude e Claude Code per analisi, scrittura tecnica e workflow." },
               { shortLabel: "ChatGPT", title: "ChatGPT & Prompting", color: "#4338CA", weight: 1.1, status: "operativo", note: "Supporto rapido su sintesi, stesura testi e verifica logica." },
-              { shortLabel: "Media AI", title: "Immagini & Video AI", color: "#6366F1", weight: 0.9, status: "upgrading", note: "Primi utilizzi di strumenti generativi visuali/video (Nano Banana, Google Flow)." },
+              { shortLabel: "Media AI", title: "Immagini & Video AI", color: "#3730A3", weight: 0.9, status: "upgrading", note: "Primi utilizzi di strumenti generativi visuali/video (Nano Banana, Google Flow)." },
             ],
           },
           {
@@ -718,15 +719,15 @@ export const LENS_PERSPECTIVES = {
             color: "#4338CA",
             weight: 1.5,
             status: "operativo",
-            tags: ["Antigravity", "Google AI Studio", "App Nautikos", "Python & OCR", "Claude & n8n"],
+            tags: ["Antigravity", "Claude & Claude Code", "Google AI Studio", "App Nautikos", "Python & n8n"],
             description: "Sviluppo di app reali (Nautikos, Dossier) e automazioni Python governando gli agenti AI principali.",
-            highlights: ["Antigravity + VS Code quotidiani, Google AI Studio, App Nautikos didattica, Python/OCR, studio Claude e n8n."],
+            highlights: ["Antigravity + VS Code quotidiani, Claude & Claude Code (in approfondimento), Google AI Studio, App Nautikos didattica, Python/OCR e n8n."],
             leaves: [
               { shortLabel: "Antigravity", title: "Antigravity & VS Code", color: "#4338CA", weight: 1.6, status: "operativo", note: "Ambiente quotidiano per creare app complesse, skill AI (.agents/skills/) e Docs-as-Code." },
+              { shortLabel: "Claude", title: "Claude & Claude Code", color: "#6366F1", weight: 1.2, status: "upgrading", note: "Comprensione delle logiche Claude / Claude Code e studio di workflow evoluti per ufficio." },
               { shortLabel: "App Nautikos", title: "App Nautikos (Didattica)", color: "#1E40AF", weight: 1.5, status: "operativo", note: "App di simulazione di carteggio grafico nautico a scopo didattico (Web/Flutter + JSON)." },
               { shortLabel: "AI Studio", title: "Google AI Studio & Gemini", color: "#4F46E5", weight: 1.35, status: "operativo", note: "Prototipazione rapida, analisi documentale e prompting strutturato (+ ChatGPT)." },
-              { shortLabel: "Python/OCR", title: "Script Python & OCR", color: "#2563EB", weight: 1.2, status: "upgrading", note: "Script locali AI-assisted (es. audit_site.py), normalizzazione JSON e OCR." },
-              { shortLabel: "Claude/n8n", title: "Claude Code & n8n", color: "#6366F1", weight: 1.0, status: "upgrading", note: "Studio delle logiche Claude/Claude Code e diagrammi di flusso n8n per ufficio." },
+              { shortLabel: "Python/n8n", title: "Script Python, OCR & n8n", color: "#2563EB", weight: 1.2, status: "upgrading", note: "Script locali AI-assisted (es. audit_site.py), OCR, JSON e studio flussi visuali n8n." },
             ],
           },
           {
