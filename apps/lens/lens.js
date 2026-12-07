@@ -154,7 +154,7 @@ function createSep() {
 function renderDonut(spinDir) {
   const svg = document.getElementById("donut-svg");
   const centerEl = document.getElementById("donut-center");
-  const dotsEl = document.getElementById("level-dots");
+  const centerKicker = document.getElementById("center-kicker");
   const centerTitle = document.getElementById("center-title");
   const backBtn = document.getElementById("center-back-btn");
 
@@ -181,15 +181,8 @@ function renderDonut(spinDir) {
   }
   centerEl?.style.setProperty("--lens-active-color", activeColor);
 
-  // Pallini di profondità nel centro (1..3 o 4)
-  if (dotsEl) {
-    const totalDots = Math.max(3, levelNum);
-    dotsEl.innerHTML = "";
-    for (let i = 1; i <= totalDots; i++) {
-      const dot = document.createElement("span");
-      dot.className = `level-dot${i <= levelNum ? " is-on" : ""}`;
-      dotsEl.appendChild(dot);
-    }
+  if (centerKicker) {
+    centerKicker.textContent = flatMode ? "LIVELLO 2" : `LIVELLO ${levelNum}`;
   }
 
   if (node) {

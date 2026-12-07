@@ -180,22 +180,12 @@
       box-shadow: 0 6px 20px rgba(15, 23, 42, 0.14);
       transition: border-color 240ms ease;
     }
-    .level-dots {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      margin-bottom: 0.2rem;
-    }
-    .level-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--border-strong);
-      transition: background-color 200ms ease, transform 200ms ease;
-    }
-    .level-dot.is-on {
-      background: var(--lens-active-color, var(--accent));
-      transform: scale(1.15);
+    .center-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
     .center-title {
       font-size: 0.78rem;
@@ -344,7 +334,7 @@
         <div class="donut-svg-wrap">
           <svg id="donut-svg" class="donut-svg" viewBox="0 0 360 360" role="img" aria-label="Grafico ad anello interattivo del profilo"></svg>
           <div id="donut-center" class="donut-center">
-            <div id="level-dots" class="level-dots" aria-hidden="true"></div>
+            <span id="center-kicker" class="center-kicker">LIVELLO 1</span>
             <div id="center-title" class="center-title">Profilo 360°</div>
             <button type="button" id="center-back-btn" class="btn btn-mono" style="padding:0.2rem 0.5rem; font-size:0.7rem;" hidden>
               &larr; Indietro
@@ -361,6 +351,6 @@
     </div>
   </main>
 
-  <script type="module" src="lens.js"></script>
+  <script type="module" src="lens.js?v=2"></script>
 </body>
 </html>
