@@ -10,9 +10,15 @@
   <link rel="stylesheet" href="../../css/tokens.css">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
+    /* Recupero spazio laterale uniforme su smartphone */
+    @media (max-width: 767px) {
+      .container {
+        padding: 0 0.65rem;
+      }
+    }
     .lens-main {
-      padding-top: var(--space-5);
-      padding-bottom: var(--space-10);
+      padding-top: var(--space-3);
+      padding-bottom: var(--space-8);
     }
     .lens-top-bar {
       margin-bottom: var(--space-3);
@@ -76,7 +82,7 @@
       flex-direction: column;
       align-items: center;
       gap: var(--space-3);
-      padding: var(--space-4);
+      padding: 0;
     }
     .donut-svg-wrap {
       position: relative;
@@ -168,68 +174,59 @@
       color: var(--text-primary);
     }
 
-    /* Box sintetico immediato (soprattutto per Livello 3 senza scroll su smartphone!) */
+    /* Box sintetico immediato (riquadro pulito, senza card esterna attorno alla ruota) */
     .quick-note-box {
       width: 100%;
-      padding: 0.65rem 0.85rem;
+      padding: 0.7rem 0.85rem;
       border-radius: var(--radius-md);
-      background: var(--bg-subtle);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
       border-left: 3px solid var(--accent);
-      font-size: 0.84rem;
-      line-height: 1.45;
+      box-shadow: var(--shadow-sm);
+      font-size: 0.86rem;
+      line-height: 1.5;
     }
     .quick-note-title {
       font-weight: 700;
       color: var(--text-primary);
       display: block;
-      margin-bottom: 0.15rem;
+      margin-bottom: 0.2rem;
     }
     .quick-note-text {
       color: var(--text-secondary);
       margin: 0;
     }
-
-    /* Legenda compatta a pillole (nessun menu chilometrico su smartphone) */
-    .legend-pills {
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.4rem;
-    }
-    .legend-pill {
+    .jump-dossier-link {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.32rem 0.6rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-default);
-      background: var(--bg-surface);
-      color: var(--text-primary);
+      margin-top: 0.55rem;
+      padding-top: 0.45rem;
+      border-top: 1px dashed var(--border-default);
+      width: 100%;
       font-family: var(--font-mono);
-      font-size: 0.72rem;
-      cursor: pointer;
-      transition: border-color var(--transition-fast), background-color var(--transition-fast);
-    }
-    .legend-pill:hover,
-    .legend-pill.is-active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
+      font-size: 0.74rem;
       font-weight: 600;
+      color: var(--accent);
     }
-    .legend-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
+    @media (min-width: 900px) {
+      .jump-dossier-link {
+        display: none;
+      }
     }
 
     .detail-panel {
-      min-height: 260px;
+      min-height: 240px;
+      padding: 0.95rem 0.9rem;
+    }
+    @media (min-width: 768px) {
+      .detail-panel {
+        padding: var(--space-6);
+      }
     }
     .detail-highlights {
       margin: var(--space-3) 0 0 0;
-      padding-left: 1.2rem;
+      padding-left: 1.05rem;
       color: var(--text-secondary);
       font-size: 0.92rem;
     }
@@ -276,8 +273,8 @@
     <nav id="lens-breadcrumb" class="lens-breadcrumb" aria-label="Percorso di esplorazione"></nav>
 
     <div class="lens-grid">
-      <!-- Colonna Sinistra (subito a schermo intero su smartphone): Ruota + Sintesi rapida + Pillole -->
-      <section class="card donut-stage" aria-label="Ruota interattiva a 3 livelli">
+      <!-- Colonna Sinistra (senza card esterna: ciambella libera + box sintetico pulito) -->
+      <section class="donut-stage" aria-label="Ruota interattiva a 3 livelli">
         <div class="donut-svg-wrap">
           <svg id="donut-svg" class="donut-svg" viewBox="0 0 360 360" role="img" aria-label="Grafico ad anello interattivo del profilo"></svg>
           <div class="donut-center">

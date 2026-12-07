@@ -240,6 +240,7 @@ function renderQuickNote() {
   const persp = getCurrentPerspective();
   const area = getActiveArea();
   const item = getActiveItem();
+  const jumpLink = `<a href="#detail-panel" class="jump-dossier-link">Leggi scheda Dossier completa &darr;</a>`;
 
   if (item && item.leaves?.length) {
     const leaf = item.leaves[state.activeLeafIdx ?? 0];
@@ -247,6 +248,7 @@ function renderQuickNote() {
     box.innerHTML = `
       <span class="quick-note-title">${escapeHtml(leaf.title)}</span>
       <p class="quick-note-text">${escapeHtml(leaf.note)}</p>
+      ${jumpLink}
     `;
     return;
   }
@@ -256,6 +258,7 @@ function renderQuickNote() {
     box.innerHTML = `
       <span class="quick-note-title">${escapeHtml(area.title)}</span>
       <p class="quick-note-text">${escapeHtml(area.summary)}</p>
+      ${jumpLink}
     `;
     return;
   }
