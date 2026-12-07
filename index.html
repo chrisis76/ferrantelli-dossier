@@ -85,10 +85,15 @@
   <!-- Header Sticky -->
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#profilo" class="brand" aria-label="Christian Ferrantelli — Torna in cima">
-        <span class="brand-code">CF // DOSSIER</span>
-        <span>Christian Ferrantelli</span>
-      </a>
+      <div class="brand-wrap">
+        <button type="button" id="avatar-trigger" class="avatar-btn" aria-label="Ingrandisci foto profilo di Christian Ferrantelli" aria-haspopup="dialog" aria-controls="photo-modal" title="Clicca per ingrandire">
+          <img src="assets/img/CF_Informale.png" alt="Christian Ferrantelli" width="42" height="42">
+        </button>
+        <a href="#profilo" class="brand" aria-label="Christian Ferrantelli — Torna in cima">
+          <span>Christian Ferrantelli</span>
+          <span class="brand-sub">Dossier</span>
+        </a>
+      </div>
 
       <nav class="site-nav" aria-label="Navigazione principale">
         <ul class="nav-links">
@@ -101,10 +106,10 @@
 
         <div class="header-actions">
           <button type="button" id="inspect-trigger" class="btn btn-mono" aria-haspopup="dialog" aria-controls="inspect-modal">
-            [ Ispeziona &amp; Privacy ]
+            <span class="hide-xs">Ispeziona &amp; </span>Privacy
           </button>
-          <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Cambia tema chiaro o scuro" aria-pressed="false">
-            Tema: Chiaro
+          <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Attiva tema scuro" aria-pressed="false">
+            Tema scuro
           </button>
         </div>
       </nav>
@@ -115,40 +120,27 @@
     <!-- 01 — HERO SECTION -->
     <section id="profilo" class="dossier-section hero" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-top">
-          <div>
-            <div class="status-badge">
-              <span class="status-dot" aria-hidden="true"></span>
-              <span>DISPONIBILE — AREA METROPOLITANA DI TORINO / REMOTO</span>
-            </div>
-
-            <h1 id="hero-heading" class="hero-title">Christian Ferrantelli</h1>
-            <p class="hero-payoff">
-              Sviluppo Web, Automazione &amp; Cartografia Digitale &nbsp;|&nbsp; Reportistica, OSINT &amp; Supporto Operativo
-            </p>
-            <p class="hero-bio">
-              Unisco una lunga esperienza nello sviluppo web, nella gestione sistemi/CMS, nell'automazione Python e nella
-              didattica informatica a oltre vent'anni di direzione operativa a contatto con il pubblico e servizi di vigilanza.
-              Applico questo metodo ibrido tanto a progetti IT e tool interni quanto al supporto d'ufficio investigativo,
-              alla verifica metadati/OSINT e agli incarichi operativi sul territorio (C.I.I.E.).
-            </p>
-
-            <div class="hero-cta">
-              <a href="#laboratorio" class="btn btn-primary">Esplora Laboratorio &amp; Progetti</a>
-              <a href="#contatti" class="btn">Contattami (Form OPSEC)</a>
-            </div>
+        <div style="margin-bottom:2rem;">
+          <div class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>DISPONIBILE — AREA METROPOLITANA DI TORINO / REMOTO</span>
           </div>
 
-          <figure class="profile-frame" style="margin:0;">
-            <img
-              src="assets/img/CF_Informale.png"
-              alt="Ritratto di Christian Ferrantelli"
-              class="profile-photo"
-              width="341"
-              height="420"
-            >
-            <figcaption class="profile-caption">ID // CF-TO · PRIVACY-FIRST</figcaption>
-          </figure>
+          <h1 id="hero-heading" class="hero-title">Christian Ferrantelli</h1>
+          <p class="hero-payoff">
+            Sviluppo Web, Automazione &amp; Cartografia Digitale &nbsp;|&nbsp; Reportistica, OSINT &amp; Supporto Operativo
+          </p>
+          <p class="hero-bio">
+            Unisco una lunga esperienza nello sviluppo web, nella gestione sistemi/CMS, nell'automazione Python e nella
+            didattica informatica a oltre vent'anni di direzione operativa a contatto con il pubblico e servizi di vigilanza.
+            Applico questo metodo ibrido tanto a progetti IT e tool interni quanto al supporto d'ufficio investigativo,
+            alla verifica metadati/OSINT e agli incarichi operativi sul territorio (C.I.I.E.).
+          </p>
+
+          <div class="hero-cta">
+            <a href="#laboratorio" class="btn btn-primary">Esplora Laboratorio &amp; Progetti</a>
+            <a href="#contatti" class="btn">Contattami (Form OPSEC)</a>
+          </div>
         </div>
 
         <div class="pillars-grid" aria-label="Tre pilastri operativi">
@@ -522,6 +514,17 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modale Foto Profilo Ingrandita -->
+  <div id="photo-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title" hidden>
+    <div class="photo-modal">
+      <div class="photo-modal-bar">
+        <span id="photo-modal-title">Christian Ferrantelli · ID // CF-TO</span>
+        <button type="button" id="photo-modal-close" class="btn btn-mono" style="padding:0.2rem 0.55rem;" aria-label="Chiudi foto">Chiudi</button>
+      </div>
+      <img src="assets/img/CF_Informale.png" alt="Ritratto di Christian Ferrantelli" width="341" height="420">
+    </div>
+  </div>
 
   <!-- Modale Terminale "[ Ispeziona Sorgente & Privacy ]" -->
   <div id="inspect-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspect-title" hidden>

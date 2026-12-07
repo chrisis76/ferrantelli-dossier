@@ -24,8 +24,35 @@ function initLocalFormNotice() {
   });
 }
 
+function initPhotoModal() {
+  const trigger = document.getElementById("avatar-trigger");
+  const modal = document.getElementById("photo-modal");
+  const closeBtn = document.getElementById("photo-modal-close");
+  if (!trigger || !modal || !closeBtn) return;
+
+  const open = () => {
+    modal.hidden = false;
+    closeBtn.focus();
+  };
+  const close = () => {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    trigger.focus();
+  };
+
+  trigger.addEventListener("click", open);
+  closeBtn.addEventListener("click", close);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !modal.hidden) close();
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initInspectModal();
+  initPhotoModal();
   initLocalFormNotice();
 });

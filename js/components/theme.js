@@ -23,11 +23,13 @@ export function initThemeToggle() {
 function applyTheme(theme, button) {
   if (theme === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
-    button.textContent = "Tema: Scuro";
+    button.textContent = "Tema chiaro";
+    button.setAttribute("aria-label", "Attiva tema chiaro");
     button.setAttribute("aria-pressed", "true");
   } else {
     document.documentElement.removeAttribute("data-theme");
-    button.textContent = "Tema: Chiaro";
+    button.textContent = "Tema scuro";
+    button.setAttribute("aria-label", "Attiva tema scuro");
     button.setAttribute("aria-pressed", "false");
   }
 }
