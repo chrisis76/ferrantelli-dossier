@@ -11,6 +11,7 @@ Ogni documento ha una responsabilità precisa per mantenere il progetto leggibil
 | :--- | :--- | :--- |
 | [`Master Blueprint`](../Master%20Blueprint%20-%20Sito%20Personale%20(VS%20Code%20&%20Antigravity).md) | Visione strategica, decisioni confermate e roadmap in 6 fasi | Approvato |
 | [`README.md`](../README.md) | Panoramica del repository, stack tecnico e avvio rapido | Attivo |
+| [`TODO.md`](../TODO.md) | Roadmap operativa dei prossimi sviluppi (navigazione, Dossier PDF, EN, app) | Attivo |
 
 ---
 
@@ -25,6 +26,7 @@ Ogni documento ha una responsabilità precisa per mantenere il progetto leggibil
 | `05` | [`05-seo-geo-ottimizzazione.md`](05-seo-geo-ottimizzazione.md) | Ottimizzazione motori di ricerca (SEO) e ricerca AI (GEO): JSON-LD, `llms.txt`, Core Web Vitals | Attivo |
 | `06` | [`06-ai-workflow-guida.md`](06-ai-workflow-guida.md) | Metodologia di sviluppo AI-assisted, uso delle skill locali e convenzioni Git | Attivo |
 | `07` | [`07-mappa-contenuti-lens.md`](07-mappa-contenuti-lens.md) | Studio e Matrice Master interconnessa dei contenuti di `Dossier Lens` (6 spicchi) | Attivo |
+| `08` | [`08-matrice-allineamento-contenuti.md`](08-matrice-allineamento-contenuti.md) | Matrice granulare di allineamento tra Home (`#interventi`), Lens 01 e Lens 02 | Attivo |
 
 ---
 

@@ -238,8 +238,8 @@ export const LENS_PERSPECTIVES = {
               "Photoshop e Canva operativi; conoscenze base/intermedie di Illustrator e Figma.",
             ],
             leaves: [
-              { shortLabel: "Office/GWS", title: "Office, LibreOffice & Workspace", color: "#3B82F6", weight: 1.5, status: "operativo", note: "Microsoft Office, LibreOffice, Google Workspace, Markdown e Obsidian per documenti e dati." },
-              { shortLabel: "ERP/Gest.", title: "Gestionali & ERP", color: "#1E3A8A", weight: 1.4, status: "operativo", note: "Utilizzo pratico di software gestionali ed ERP per processi aziendali, magazzino e controllo." },
+              { shortLabel: "Office/GWS", title: "Office, LibreOffice & Second Brain", color: "#3B82F6", weight: 1.5, status: "operativo", note: "Microsoft Office, LibreOffice, Google Workspace, Obsidian e sistemi Second Brain assistiti da IA (Antigravity, Claude) con dashboard e riordino archivi." },
+              { shortLabel: "ERP/Gest.", title: "Gestionali & ERP (es. Odoo)", color: "#1E3A8A", weight: 1.4, status: "operativo", note: "Scelta proporzionata e uso pratico di gestionali, e-commerce (WordPress/WooCommerce) ed ERP modulari come Odoo per processi aziendali, magazzino e controllo." },
               { shortLabel: "Grafica", title: "Photoshop, Canva, Figma", color: "#0284C7", weight: 1.2, status: "operativo", note: "Photoshop e Canva operativi; conoscenze base/intermedie di Illustrator e Figma." },
               { shortLabel: "Audio/Video", title: "Media Base & AI", color: "#60A5FA", weight: 0.9, status: "upgrading", note: "Editing audio/video di base supportato da strumenti generativi AI." },
             ],
@@ -261,7 +261,7 @@ export const LENS_PERSPECTIVES = {
             ],
             cta: { label: "Apri EXIF & ELA Inspector →", href: "../exif-inspector/index.html#confronto" },
             leaves: [
-              { shortLabel: "Exif/Autopsy", title: "ExifTool, Autopsy & ELA", color: "#1E3A8A", weight: 1.2, status: "upgrading", note: "Analisi metadati (ExifTool, MAT2), impronte SHA-256, ELA e logica operativa di Autopsy." },
+              { shortLabel: "Exif/Autopsy", title: "ExifTool, Metadati PDF/Foto & ELA", color: "#1E3A8A", weight: 1.2, status: "upgrading", note: "Analisi metadati foto/PDF (ExifTool, MAT2), controllo date reali, duplicati e impronte SHA-256 (utile anche per studi professionali e archivi), ELA e logica Autopsy." },
               { shortLabel: "QGIS/Mappe", title: "QGIS & Cartografia", color: "#0284C7", weight: 1.2, status: "operativo", note: "Cartografia open source con QGIS, OpenStreetMap, Google Earth Pro e tracciati GPS." },
               { shortLabel: "OSINT Open", title: "OSINT Open Source", color: "#3B82F6", weight: 1.1, status: "upgrading", note: "Google Dorks, Sherlock, Maigret e framework open source su fonti pubbliche." },
               { shortLabel: "Linux OSINT", title: "Distro Linux Forensics", color: "#0369A1", weight: 1.0, status: "upgrading", note: "Comprensione logica di ambienti live dedicati: CSI Linux, Trace Labs OSINT VM, CAINE, Kali." },
@@ -387,9 +387,9 @@ export const LENS_PERSPECTIVES = {
               "Studio delle logiche di Claude / Claude Code e architetture tipo second brain.",
             ],
             leaves: [
-              { shortLabel: "Antigravity", title: "Antigravity & VS Code", color: "#4338CA", weight: 1.6, status: "operativo", note: "Uso quotidiano per costruire app complesse (Nautikos), micro-app e integrare tool esterni tramite MCP (Model Context Protocol)." },
+              { shortLabel: "Antigravity", title: "Antigravity & VS Code", color: "#4338CA", weight: 1.6, status: "operativo", note: "Uso quotidiano per costruire app (Nautikos), micro-app, sistemi Second Brain con dashboard e collegare strumenti d'ufficio (email, calendario, Outlook, file) tramite MCP." },
               { shortLabel: "AI Skills", title: "Skill AI & Docs-as-Code", color: "#4F46E5", weight: 1.4, status: "operativo", note: "Routine ripetibili in .agents/skills/, ADR, Git CI/CD e standard verificabili." },
-              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#6366F1", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'IA a strumenti esterni) e workflow evoluti." },
+              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#6366F1", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'IA a email, calendario, Outlook e archivi) e workflow evoluti." },
             ],
           },
           {
@@ -562,17 +562,17 @@ export const LENS_PERSPECTIVES = {
             color: "#16A34A",
             weight: 1.35,
             status: "operativo",
-            tags: ["Cambridge PET (Merit)", "Maturità Scientifica", "TSM CSEA"],
+            tags: ["IFTS Liv. IV (con lode)", "Politecnico TO / Pininfarina", "Cambridge PET (Merit)", "Maturità Scientifica"],
             description:
-              "Formazione scientifica e multimediale unita a certificazione internazionale di lingua inglese per documentazione tecnica.",
+              "Specializzazione tecnica superiore IFTS in Telecomunicazioni e Sistemi Multimediali (conseguita con lode), maturità scientifica e certificazione Cambridge PET.",
             highlights: [
-              "Inglese: University of Cambridge PET — Level 2, Pass with Merit (B1+ consolidato).",
-              "Qualifica Tecnico dei Sistemi Multimediali (TSM) — CSEA Torino.",
-              "Diploma di Maturità Scientifica — Liceo Statale 'Augusto Monti'.",
+              "Specializzazione Tecnica Superiore (IFTS — Livello Europeo IV) in Operatore Telecomunicazioni, indirizzo Tecnico di Sistemi Multimediali — conseguita con lode (1.800 ore · Regione Piemonte · ITIS Pininfarina, Politecnico di Torino, CSEA, AMMA).",
+              "Inglese: University of Cambridge — Preliminary English Test (PET, Level 2 — Pass with Merit), con alto livello di performance in Listening.",
+              "Diploma di Maturità Scientifica — Liceo Scientifico Statale 'Augusto Monti'.",
             ],
             leaves: [
-              { shortLabel: "Inglese PET", title: "Cambridge PET (Pass with Merit)", color: "#16A34A", weight: 1.4, status: "operativo", note: "Livello B1+ consolidato; lettura fluida di documentazione IT, AI e tecnica." },
-              { shortLabel: "Titoli", title: "Scientifico & TSM (CSEA)", color: "#159644", weight: 1.3, status: "operativo", note: "Diploma di Maturità Scientifica ('A. Monti') + Tecnico Sistemi Multimediali (CSEA Torino)." },
+              { shortLabel: "Inglese PET", title: "Cambridge PET (Pass with Merit)", color: "#16A34A", weight: 1.4, status: "operativo", note: "University of Cambridge PET (Level 2 — Pass with Merit, alto livello in Listening): lettura fluida di documentazione IT, AI e tecnica." },
+              { shortLabel: "Titoli", title: "IFTS Telecomunicazioni/TSM (con lode) & Scientifico", color: "#159644", weight: 1.4, status: "operativo", note: "Specializzazione Tecnica Superiore (Livello Europeo IV, 1.800 ore, con lode · ITIS Pininfarina, Politecnico di Torino, CSEA, AMMA) + Maturità Scientifica ('A. Monti')." },
             ],
           },
           {
@@ -863,7 +863,7 @@ export const LENS_PERSPECTIVES = {
             highlights: ["Demo live nel Tool 01 (Foto 3 originale vs Foto 4 alterata AI)."],
             cta: { label: "Apri EXIF & ELA →", href: "../exif-inspector/index.html#confronto" },
             leaves: [
-              { shortLabel: "EXIF/ELA", title: "ExifTool, SHA-256 & ELA", color: "#0F766E", weight: 1.3, status: "operativo", note: "Estrazione metadati, verifica impronte crittografiche e mappa visiva ELA." },
+              { shortLabel: "EXIF/ELA", title: "ExifTool, Metadati PDF/Foto & ELA", color: "#0F766E", weight: 1.3, status: "operativo", note: "Estrazione metadati EXIF/PDF, verifica date reali, duplicati e impronte SHA-256 (per studi professionali, archivi e indagini) e mappa visiva ELA." },
               { shortLabel: "Autopsy/OSINT", title: "Autopsy, Sherlock & Distro", color: "#0891B2", weight: 1.1, status: "upgrading", note: "Logica operativa di Autopsy, Sherlock, Maigret e distro CSI Linux / CAINE / Kali." },
               { shortLabel: "GPS/Sensori", title: "QGIS, GPS & Dispositivi", color: "#134E4A", weight: 1.2, status: "operativo", note: "QGIS, OpenStreetMap, tracker GPS e conoscenza base telecamere IP." },
             ],
@@ -955,8 +955,8 @@ export const LENS_PERSPECTIVES = {
             description: "Sviluppo di app reali (Nautikos, Dossier) e automazioni Python governando agenti AI collegati a sistemi esterni via MCP (Model Context Protocol — il protocollo standard che connette l'IA a database, file e tool aziendali).",
             highlights: ["Antigravity + VS Code con connettori MCP, Claude & Claude Code (in approfondimento), Google AI Studio/Gemini, App Nautikos didattica, Python/OCR e n8n."],
             leaves: [
-              { shortLabel: "Antigravity", title: "Antigravity, VS Code & MCP", color: "#4338CA", weight: 1.6, status: "operativo", note: "Ambiente quotidiano per creare app complesse, skill AI (.agents/skills/) e connettere strumenti esterni tramite MCP (Model Context Protocol)." },
-              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#7C3AED", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'IA a strumenti esterni) e workflow per ufficio." },
+              { shortLabel: "Antigravity", title: "Antigravity, VS Code & MCP", color: "#4338CA", weight: 1.6, status: "operativo", note: "Ambiente quotidiano per creare app, skill AI (.agents/skills/), Second Brain con dashboard e connettere strumenti d'ufficio (email, calendario, Outlook, file) via MCP." },
+              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#7C3AED", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'IA a email, calendario, Outlook e archivi) e workflow per ufficio." },
               { shortLabel: "App Nautikos", title: "App Nautikos (Didattica)", color: "#1E3A8A", weight: 1.5, status: "operativo", note: "App di simulazione di carteggio grafico nautico a scopo didattico (Web/Flutter + JSON)." },
               { shortLabel: "AI Studio", title: "Google AI Studio & Gemini", color: "#6366F1", weight: 1.35, status: "operativo", note: "Prototipazione rapida, analisi documentale e integrazione con strumenti/API esterni (anche via MCP)." },
               { shortLabel: "Python/n8n", title: "Script Python, OCR & n8n", color: "#0284C7", weight: 1.2, status: "upgrading", note: "Script locali AI-assisted (es. audit_site.py), OCR, JSON e studio flussi visuali n8n." },
@@ -1077,8 +1077,8 @@ export const LENS_PERSPECTIVES = {
             highlights: ["Microsoft Office, LibreOffice, Google Workspace, Obsidian e software ERP."],
             leaves: [
               { shortLabel: "Office/Libre", title: "Microsoft Office & LibreOffice", color: "#B45309", weight: 1.4, status: "operativo", note: "Excel/Calc avanzato, Writer/Word, archiviazione ordinata e fogli di controllo." },
-              { shortLabel: "Workspace", title: "Google Workspace & Obsidian", color: "#EA580C", weight: 1.3, status: "operativo", note: "Collaborazione cloud, Drive/Docs/Sheets e knowledge base in Markdown/Obsidian." },
-              { shortLabel: "ERP/Gest.", title: "Software Gestionali & ERP", color: "#7C2D12", weight: 1.4, status: "operativo", note: "Gestione operativa di magazzino, ordini, fornitori e processi amministrativi." },
+              { shortLabel: "Workspace", title: "Workspace, Obsidian & Second Brain", color: "#EA580C", weight: 1.3, status: "operativo", note: "Collaborazione cloud, riordino archivi PDF/documenti, Obsidian e Second Brain assistito da IA (Antigravity, Claude) con dashboard." },
+              { shortLabel: "ERP/Gest.", title: "Gestionali & ERP (es. Odoo)", color: "#7C2D12", weight: 1.4, status: "operativo", note: "Analisi flussi, scelta proporzionata (da WordPress/WooCommerce fino a ERP modulari come Odoo) e gestione quotidiana di magazzino, ordini e fornitori." },
             ],
           },
           {

@@ -50,9 +50,57 @@ function initPhotoModal() {
   });
 }
 
+function initLabCarousel() {
+  const track = document.getElementById("lab-track");
+  if (!track) return;
+
+  const slides = Array.from(track.querySelectorAll(".lab-slide"));
+  const tabs = Array.from(document.querySelectorAll(".lab-tab"));
+  const prevBtn = document.getElementById("lab-prev");
+  const nextBtn = document.getElementById("lab-next");
+  const counter = document.getElementById("lab-counter");
+  let current = 0;
+
+  const syncUi = (idx) => {
+    current = Math.max(0, Math.min(slides.length - 1, idx));
+    tabs.forEach((tab, i) => {
+      const active = i === current;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", active ? "true" : "false");
+    });
+    if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+  };
+
+  const goTo = (idx) => {
+    const target = (idx + slides.length) % slides.length;
+    syncUi(target);
+    const slide = slides[target];
+    if (slide) {
+      track.scrollTo({ left: slide.offsetLeft - track.offsetLeft, behavior: "smooth" });
+    }
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => goTo(Number(tab.dataset.labIdx || 0)));
+  });
+  if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
+
+  let scrollTimer = null;
+  track.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      const width = track.clientWidth || 1;
+      const idx = Math.round(track.scrollLeft / width);
+      if (idx !== current) syncUi(idx);
+    }, 60);
+  }, { passive: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initInspectModal();
   initPhotoModal();
   initLocalFormNotice();
+  initLabCarousel();
 });
