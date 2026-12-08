@@ -23,6 +23,7 @@
 
 ## 4. Checklist di Chiusura
 - [ ] Stessi Design Token del sito (`../../css/tokens.css`)
+- [ ] Card nel carosello Home conforme alla Sezione 5 di [`03-design-system.md`](../03-design-system.md) (testata full-width, emblema `108×108` a sinistra, barra azioni, tab menu)
 - [ ] Link di ritorno alla Home (`../../index.html`)
 - [ ] Aggiunta a `sitemap.xml` e `llms.txt`
 - [ ] Testata su desktop e mobile

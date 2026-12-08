@@ -23,15 +23,18 @@ export function initThemeToggle() {
 function applyTheme(theme, button) {
   if (theme === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
-    button.textContent = "Tema chiaro";
-    button.setAttribute("aria-label", "Attiva tema chiaro");
+    document.documentElement.setAttribute("data-variant", "tech");
+    button.textContent = "Stile Dossier";
+    button.setAttribute("aria-label", "Attiva Stile Dossier (chiaro editoriale)");
     button.setAttribute("aria-pressed", "true");
   } else {
     document.documentElement.removeAttribute("data-theme");
-    button.textContent = "Tema scuro";
-    button.setAttribute("aria-label", "Attiva tema scuro");
+    document.documentElement.setAttribute("data-variant", "editorial");
+    button.textContent = "Stile Futuro";
+    button.setAttribute("aria-label", "Attiva Stile Futuro (scuro tech)");
     button.setAttribute("aria-pressed", "false");
   }
+  window.dispatchEvent(new CustomEvent("dossier:themechange", { detail: { theme } }));
 }
 
 function readStoredTheme() {

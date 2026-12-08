@@ -28,9 +28,26 @@ function initPhotoModal() {
   const trigger = document.getElementById("avatar-trigger");
   const modal = document.getElementById("photo-modal");
   const closeBtn = document.getElementById("photo-modal-close");
+  const contactLink = document.getElementById("id-card-contact-link");
+  const idPhoto = document.getElementById("id-card-photo");
+  const idMode = document.getElementById("id-card-mode");
   if (!trigger || !modal || !closeBtn) return;
 
+  const syncIdPhoto = () => {
+    const isFuturo = document.documentElement.getAttribute("data-theme") === "dark";
+    if (idPhoto) {
+      idPhoto.src = isFuturo ? "assets/img/preview-foto-6.jpg" : "assets/img/preview-foto-1.jpg";
+    }
+    if (idMode) {
+      idMode.textContent = isFuturo ? "FUTURO // FLUSSI & AI" : "DOSSIER // STUDIO";
+    }
+  };
+
+  syncIdPhoto();
+  window.addEventListener("dossier:themechange", syncIdPhoto);
+
   const open = () => {
+    syncIdPhoto();
     modal.hidden = false;
     closeBtn.focus();
   };
@@ -42,6 +59,11 @@ function initPhotoModal() {
 
   trigger.addEventListener("click", open);
   closeBtn.addEventListener("click", close);
+  if (contactLink) {
+    contactLink.addEventListener("click", () => {
+      modal.hidden = true;
+    });
+  }
   modal.addEventListener("click", (e) => {
     if (e.target === modal) close();
   });
@@ -97,10 +119,27 @@ function initLabCarousel() {
   }, { passive: true });
 }
 
+function initHeroVisualSync() {
+  const heroImg = document.getElementById("hero-visual-img");
+  if (!heroImg) return;
+
+  const syncHeroVisual = () => {
+    const isFuturo = document.documentElement.getAttribute("data-theme") === "dark";
+    heroImg.src = isFuturo ? "assets/img/hero-futuro-wide.jpg" : "assets/img/hero-dossier-wide.jpg";
+    heroImg.alt = isFuturo
+      ? "Christian Ferrantelli — Stile Futuro: automazioni, flussi e soluzioni AI"
+      : "Christian Ferrantelli — Stile Dossier: processi, web, dati e soluzioni";
+  };
+
+  syncHeroVisual();
+  window.addEventListener("dossier:themechange", syncHeroVisual);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initInspectModal();
   initPhotoModal();
   initLocalFormNotice();
   initLabCarousel();
+  initHeroVisualSync();
 });

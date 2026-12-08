@@ -126,3 +126,55 @@
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
   --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
+
+/* --- Stile Dossier (Default · Chiaro Moderno Bianco/Inchiostro stile Notion/Apple) --- */
+[data-variant="editorial"] {
+  --bg-primary: #EEF2F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #E6ECF2;
+  --border-default: #CBD5E1;
+  --border-strong: #94A3B8;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --accent: #0F172A;
+  --accent-hover: #1E293B;
+  --accent-soft: rgba(15, 23, 42, 0.08);
+  --accent-warm: #1D4ED8;
+
+  --status-ok: #0F766E;
+  --status-ok-soft: rgba(15, 118, 110, 0.10);
+  --status-warn: #B45309;
+  --status-warn-soft: rgba(180, 83, 9, 0.10);
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.11);
+}
+
+/* --- Stile Futuro (Blu notte + Ciano tech, coerente con foto Futuro) --- */
+[data-variant="tech"] {
+  --bg-primary: #0B1220;
+  --bg-surface: #131E33;
+  --bg-subtle: #1B2A46;
+  --border-default: #25385A;
+  --border-strong: #35507D;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --accent: #0284C7;
+  --accent-hover: #0369A1;
+  --accent-soft: rgba(56, 189, 248, 0.16);
+  --accent-warm: #38BDF8;
+
+  --status-ok: #2DD4BF;
+  --status-ok-soft: rgba(45, 212, 191, 0.12);
+  --status-warn: #FBBF24;
+  --status-warn-soft: rgba(251, 191, 36, 0.14);
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.52);
+}

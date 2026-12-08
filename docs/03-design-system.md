@@ -57,3 +57,26 @@
 * Link "Salta al contenuto principale" (`skip-link`) in testa al documento.
 * Modale `[ Ispeziona Sorgente & Privacy ]` chiudibile con tasto `Esc`, clic esterno e gestione del focus.
 * Rispetto di `@media (prefers-reduced-motion: reduce)`.
+
+---
+
+## 5. Anatomia Card Micro-App & Carosello (`#laboratorio`)
+
+Standard grafico obbligatorio per tutte le card presenti nel carosello della sezione `02 // LABORATORIO & FASCICOLI PROGETTO` in `index.html` (così da mantenere coerenza visiva sia su desktop sia su smartphone):
+
+### Struttura HTML / Visiva (3 blocchi verticali)
+1. **Testata a tutta larghezza (`.lab-slide-header`):**
+   - Riga `.lab-meta`: codice in monospaziato (`.card-kicker`, es. `TOOL 01 // ...` o `FASCICOLO PRJ-001 // ...`) + badge di stato (`.badge-phase.badge-live`).
+   - Titolo `<h3>` a piena larghezza (mai affiancato all'immagine, per evitare a capo forzati su smartphone).
+2. **Corpo editoriale (`.lab-slide-body` con `display: flow-root`):**
+   - **Emblema / Logo (`.lab-emblem`):** flottato a sinistra (`float: left`), dimensione **`108×108 px`** su desktop e **`84×84 px`** su smartphone (`<= 520px`), bordo `1px solid var(--border-default)`, sfondo `var(--bg-subtle)`, raggio `var(--radius-md)`.
+   - **Formato icona/logo:** SVG monocolore `stroke` (`viewBox="0 0 48 48"`, `72×72 px` desktop / `56×56 px` mobile, colore `var(--accent)`) oppure PNG/WebP ottimizzato `256×256 px` (`object-fit: contain`, peso target `< 65 KB`).
+   - **Testo `<p>`:** scorre naturalmente a destra dell'emblema e prosegue sotto a tutta larghezza (massimo 3–4 righe).
+3. **Barra azioni (`.lab-slide-actions`):**
+   - Separata da un filetto superiore `1px solid var(--border-default)`.
+   - Contiene la CTA primaria (`.btn.btn-primary.btn-mono`) ed eventuale secondaria (`.btn.btn-mono`), oppure i tag tecnici (`.tag`) per i progetti esterni.
+
+### Navigazione del Carosello (`.lab-carousel-nav`)
+* **Tab Menu (`.lab-tabs`):** pillole numerate (`01 · Nome Breve`, `02 · ...`) con stato attivo `.is-active` sincronizzato via JS (`initLabCarousel()` in `js/main.js`).
+* **Frecce + Contatore (`.lab-arrows`):** pulsanti `←` / `→` + indicatore `N / Totale`.
+* **Swipe Mobile:** pista `.lab-track` con `overflow-x: auto` e `scroll-snap-type: x mandatory` (zero librerie esterne).

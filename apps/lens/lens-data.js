@@ -218,8 +218,8 @@ export const LENS_PERSPECTIVES = {
             leaves: [
               { shortLabel: "App Nautikos", title: "App Nautikos", color: "#1E3A8A", weight: 1.5, status: "operativo", note: "App complessa di simulazione di carteggio grafico nautico a scopo didattico (Web/Flutter + JSON/OCR)." },
               { shortLabel: "Dossier App", title: "Dossier & Micro-App", color: "#0284C7", weight: 1.5, status: "operativo", note: "Sito privacy-first + Tool EXIF/ELA, Report Builder con ZIP/GPS e Dossier Lens." },
-              { shortLabel: "Python AI", title: "Python AI-Assisted", color: "#3B82F6", weight: 1.1, status: "upgrading", note: "Logica applicativa e realizzazione script Python (audit, OCR, dati) governati via IA." },
-              { shortLabel: "Metodi App", title: "Flutter & Prototipi App", color: "#0369A1", weight: 0.9, status: "upgrading", note: "Metodi moderni di creazione app (Dart/Flutter, Web App, AI Studio) guidati da IA." },
+              { shortLabel: "Python AI", title: "Python AI-Assisted", color: "#3B82F6", weight: 1.1, status: "upgrading", note: "Logica applicativa e realizzazione script Python (audit, OCR, dati) governati via AI." },
+              { shortLabel: "Metodi App", title: "Flutter & Prototipi App", color: "#0369A1", weight: 0.9, status: "upgrading", note: "Metodi moderni di creazione app (Dart/Flutter, Web App, AI Studio) guidati da AI." },
             ],
           },
           {
@@ -238,7 +238,7 @@ export const LENS_PERSPECTIVES = {
               "Photoshop e Canva operativi; conoscenze base/intermedie di Illustrator e Figma.",
             ],
             leaves: [
-              { shortLabel: "Office/GWS", title: "Office, LibreOffice & Second Brain", color: "#3B82F6", weight: 1.5, status: "operativo", note: "Microsoft Office, LibreOffice, Google Workspace, Obsidian e sistemi Second Brain assistiti da IA (Antigravity, Claude) con dashboard e riordino archivi." },
+              { shortLabel: "Office/GWS", title: "Office, LibreOffice & Second Brain", color: "#3B82F6", weight: 1.5, status: "operativo", note: "Microsoft Office, LibreOffice, Google Workspace, Obsidian e sistemi Second Brain assistiti da AI (Antigravity, Claude) con dashboard e riordino archivi." },
               { shortLabel: "ERP/Gest.", title: "Gestionali & ERP (es. Odoo)", color: "#1E3A8A", weight: 1.4, status: "operativo", note: "Scelta proporzionata e uso pratico di gestionali, e-commerce (WordPress/WooCommerce) ed ERP modulari come Odoo per processi aziendali, magazzino e controllo." },
               { shortLabel: "Grafica", title: "Photoshop, Canva, Figma", color: "#0284C7", weight: 1.2, status: "operativo", note: "Photoshop e Canva operativi; conoscenze base/intermedie di Illustrator e Figma." },
               { shortLabel: "Audio/Video", title: "Media Base & AI", color: "#60A5FA", weight: 0.9, status: "upgrading", note: "Editing audio/video di base supportato da strumenti generativi AI." },
@@ -369,7 +369,7 @@ export const LENS_PERSPECTIVES = {
         weight: 1.3,
         status: "operativo",
         summary:
-          "Uso quotidiano di agenti AI in VS Code (Antigravity) per costruire app complesse, skill riutilizzabili, connessioni a sistemi esterni via MCP (Model Context Protocol — il protocollo che collega l'IA a database, file e tool aziendali) ed esplorazione automazioni.",
+          "Uso quotidiano di agenti AI in VS Code (Antigravity) per costruire app complesse, skill riutilizzabili, connessioni a sistemi esterni via MCP (Model Context Protocol — il protocollo che collega l'AI a database, file e tool aziendali) ed esplorazione automazioni.",
         children: [
           {
             id: "agenti-dev",
@@ -389,7 +389,7 @@ export const LENS_PERSPECTIVES = {
             leaves: [
               { shortLabel: "Antigravity", title: "Antigravity & VS Code", color: "#4338CA", weight: 1.6, status: "operativo", note: "Uso quotidiano per costruire app (Nautikos), micro-app, sistemi Second Brain con dashboard e collegare strumenti d'ufficio (email, calendario, Outlook, file) tramite MCP." },
               { shortLabel: "AI Skills", title: "Skill AI & Docs-as-Code", color: "#4F46E5", weight: 1.4, status: "operativo", note: "Routine ripetibili in .agents/skills/, ADR, Git CI/CD e standard verificabili." },
-              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#6366F1", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'IA a email, calendario, Outlook e archivi) e workflow evoluti." },
+              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#6366F1", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'AI a email, calendario, Outlook e archivi) e workflow evoluti." },
             ],
           },
           {
@@ -952,11 +952,11 @@ export const LENS_PERSPECTIVES = {
             weight: 1.5,
             status: "operativo",
             tags: ["Antigravity", "MCP (Model Context Protocol)", "Claude & Claude Code", "Google AI Studio", "App Nautikos", "Python & n8n"],
-            description: "Sviluppo di app reali (Nautikos, Dossier) e automazioni Python governando agenti AI collegati a sistemi esterni via MCP (Model Context Protocol — il protocollo standard che connette l'IA a database, file e tool aziendali).",
+            description: "Sviluppo di app reali (Nautikos, Dossier) e automazioni Python governando agenti AI collegati a sistemi esterni via MCP (Model Context Protocol — il protocollo standard che connette l'AI a database, file e tool aziendali).",
             highlights: ["Antigravity + VS Code con connettori MCP, Claude & Claude Code (in approfondimento), Google AI Studio/Gemini, App Nautikos didattica, Python/OCR e n8n."],
             leaves: [
               { shortLabel: "Antigravity", title: "Antigravity, VS Code & MCP", color: "#4338CA", weight: 1.6, status: "operativo", note: "Ambiente quotidiano per creare app, skill AI (.agents/skills/), Second Brain con dashboard e connettere strumenti d'ufficio (email, calendario, Outlook, file) via MCP." },
-              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#7C3AED", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'IA a email, calendario, Outlook e archivi) e workflow per ufficio." },
+              { shortLabel: "Claude", title: "Claude, Claude Code & MCP", color: "#7C3AED", weight: 1.3, status: "operativo", note: "Utilizzo operativo di Claude / Claude Code, server MCP (connessione dell'AI a email, calendario, Outlook e archivi) e workflow per ufficio." },
               { shortLabel: "App Nautikos", title: "App Nautikos (Didattica)", color: "#1E3A8A", weight: 1.5, status: "operativo", note: "App di simulazione di carteggio grafico nautico a scopo didattico (Web/Flutter + JSON)." },
               { shortLabel: "AI Studio", title: "Google AI Studio & Gemini", color: "#6366F1", weight: 1.35, status: "operativo", note: "Prototipazione rapida, analisi documentale e integrazione con strumenti/API esterni (anche via MCP)." },
               { shortLabel: "Python/n8n", title: "Script Python, OCR & n8n", color: "#0284C7", weight: 1.2, status: "upgrading", note: "Script locali AI-assisted (es. audit_site.py), OCR, JSON e studio flussi visuali n8n." },
@@ -1077,7 +1077,7 @@ export const LENS_PERSPECTIVES = {
             highlights: ["Microsoft Office, LibreOffice, Google Workspace, Obsidian e software ERP."],
             leaves: [
               { shortLabel: "Office/Libre", title: "Microsoft Office & LibreOffice", color: "#B45309", weight: 1.4, status: "operativo", note: "Excel/Calc avanzato, Writer/Word, archiviazione ordinata e fogli di controllo." },
-              { shortLabel: "Workspace", title: "Workspace, Obsidian & Second Brain", color: "#EA580C", weight: 1.3, status: "operativo", note: "Collaborazione cloud, riordino archivi PDF/documenti, Obsidian e Second Brain assistito da IA (Antigravity, Claude) con dashboard." },
+              { shortLabel: "Workspace", title: "Workspace, Obsidian & Second Brain", color: "#EA580C", weight: 1.3, status: "operativo", note: "Collaborazione cloud, riordino archivi PDF/documenti, Obsidian e Second Brain assistito da AI (Antigravity, Claude) con dashboard." },
               { shortLabel: "ERP/Gest.", title: "Gestionali & ERP (es. Odoo)", color: "#7C2D12", weight: 1.4, status: "operativo", note: "Analisi flussi, scelta proporzionata (da WordPress/WooCommerce fino a ERP modulari come Odoo) e gestione quotidiana di magazzino, ordini e fornitori." },
             ],
           },
