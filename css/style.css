@@ -941,9 +941,10 @@ a:hover {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 4 / 3;
+  max-height: 290px;
   object-fit: cover;
-  object-position: left center;
+  object-position: center 22%;
 }
 
 .hero-stage-inner {

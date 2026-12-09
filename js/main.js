@@ -125,7 +125,7 @@ function initHeroVisualSync() {
 
   const syncHeroVisual = () => {
     const isFuturo = document.documentElement.getAttribute("data-theme") === "dark";
-    heroImg.src = isFuturo ? "assets/img/hero-futuro-wide.jpg" : "assets/img/hero-dossier-wide.jpg";
+    heroImg.src = isFuturo ? "assets/img/hero-futuro-mobile.jpg" : "assets/img/hero-dossier-mobile.jpg";
     heroImg.alt = isFuturo
       ? "Christian Ferrantelli — Stile Futuro: automazioni, flussi e soluzioni AI"
       : "Christian Ferrantelli — Stile Dossier: processi, web, dati e soluzioni";
