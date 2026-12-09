@@ -4,6 +4,7 @@
 
 import { initThemeToggle } from "./components/theme.js";
 import { initInspectModal } from "./components/inspect-modal.js";
+import { initDonut } from "../apps/lens/lens.js?v=11";
 
 function initLocalFormNotice() {
   const form = document.getElementById("contact-form");
@@ -135,6 +136,107 @@ function initHeroVisualSync() {
   window.addEventListener("dossier:themechange", syncHeroVisual);
 }
 
+function initSmartHeroAndNextNav() {
+  const nextBtn = document.getElementById("section-next-btn");
+  const nextLabel = document.getElementById("section-next-label");
+  const nextArrow = document.getElementById("section-next-arrow");
+  const header = document.querySelector(".site-header");
+  if (!nextBtn || !nextLabel || !nextArrow) return;
+
+  let currentTargetId = "interventi";
+  let isArrowVisible = false;
+
+  const getHeaderHeight = () => (header ? header.getBoundingClientRect().height : 74);
+
+  const getFocusElement = (id) => {
+    const el = document.getElementById(id);
+    if (!el) return null;
+    if (el.classList.contains("dossier-section")) {
+      return el.querySelector(".section-header") || el;
+    }
+    return el;
+  };
+
+  const stops = [
+    { id: "profilo", label: "Profilo" },
+    { id: "interventi", label: "01 Interventi" },
+    { id: "nota-01", label: "Nota 01" },
+    { id: "laboratorio", label: "02 Laboratorio" },
+    { id: "nota-02", label: "Nota 02" },
+    { id: "normativa", label: "03 Formazione" },
+    { id: "background", label: "04 Percorso" },
+    { id: "contatti", label: "05 Contatti" },
+  ]
+    .map((s) => ({ ...s, el: getFocusElement(s.id) }))
+    .filter((s) => s.el);
+
+  const scrollToStop = (id) => {
+    if (id === "profilo") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const el = getFocusElement(id);
+    if (!el) return;
+    const margin = id.startsWith("nota-") ? 0 : 12;
+    const top = window.scrollY + el.getBoundingClientRect().top - getHeaderHeight() - margin;
+    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+  };
+
+  const updateFloatingAnchor = () => {
+    if (!isArrowVisible || stops.length < 2) return;
+
+    const headerH = getHeaderHeight();
+    const triggerY = headerH + 64;
+    let activeIdx = 0;
+
+    for (let i = 0; i < stops.length; i += 1) {
+      if (stops[i].el.getBoundingClientRect().top <= triggerY) {
+        activeIdx = i;
+      }
+    }
+
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+    if (atBottom || activeIdx >= stops.length - 1) {
+      currentTargetId = "profilo";
+      nextBtn.href = "#profilo";
+      nextLabel.textContent = "Torna su";
+      nextArrow.innerHTML = "&uarr;";
+      nextBtn.setAttribute("aria-label", "Torna all'inizio della pagina");
+    } else {
+      const target = stops[activeIdx + 1];
+      currentTargetId = target.id;
+      nextBtn.href = `#${target.id}`;
+      nextLabel.textContent = target.label;
+      nextArrow.innerHTML = "&darr;";
+      nextBtn.setAttribute("aria-label", `Vai a ${target.label}`);
+    }
+
+    nextBtn.hidden = false;
+  };
+
+  nextBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    scrollToStop(currentTargetId);
+  });
+
+  window.setTimeout(() => {
+    isArrowVisible = true;
+    updateFloatingAnchor();
+  }, 1500);
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!isArrowVisible && window.scrollY > 30) {
+        isArrowVisible = true;
+      }
+      updateFloatingAnchor();
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", updateFloatingAnchor, { passive: true });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initInspectModal();
@@ -142,4 +244,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initLocalFormNotice();
   initLabCarousel();
   initHeroVisualSync();
+  initDonut({ withTheme: false });
+  initSmartHeroAndNextNav();
 });

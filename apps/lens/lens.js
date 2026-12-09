@@ -5,7 +5,7 @@
  */
 
 import { initThemeToggle } from "../../js/components/theme.js";
-import { LENS_PERSPECTIVES } from "./lens-data.js?v=7";
+import { LENS_PERSPECTIVES } from "./lens-data.js?v=11";
 
 const FALLBACK_ICONS = {
   laurel: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 20c-3-3-4-7-3-12 2 1 4 3 4 6"/><path d="M17 20c3-3 4-7 3-12-2 1-4 3-4 6"/><path d="M8 20h8"/><path d="M12 4l1.5 3.5L17 9l-3.5 1.5L12 14l-1.5-3.5L7 9l3.5-1.5z"/></svg>`,
@@ -37,15 +37,22 @@ const R_INNER = 72;
 const R_LABEL = 122;
 
 let state = {
-  perspectiveId: "competenze",
+  perspectiveId: "settori",
   path: [],            // Array di nodi attraversati (es. [Area, Categoria] o [Area, Categoria, SottoCat])
   activeLeafIdx: null, // Indice della foglia selezionata quando il nodo corrente ha .leaves
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  initThemeToggle();
+export function initDonut({ withTheme = true } = {}) {
+  if (!document.getElementById("donut-svg")) return;
+  if (withTheme) initThemeToggle();
   initLensControls();
   renderAll("none");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (document.body?.dataset.lensStandalone === "true") {
+    initDonut({ withTheme: true });
+  }
 });
 
 function initLensControls() {
@@ -463,8 +470,15 @@ function renderDossierPanel() {
         .join("");
 
   const tagsHtml = (node.tags || []).map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+  const resolveAppHref = (href) => {
+    if (!href) return "#";
+    if (href.startsWith("../") && document.body?.dataset.lensStandalone !== "true") {
+      return `apps/${href.slice(3)}`;
+    }
+    return href;
+  };
   const ctaHtml = node.cta
-    ? `<div style="margin-top:1.15rem;"><a href="${node.cta.href}" class="btn btn-primary btn-mono">${escapeHtml(node.cta.label)}</a></div>`
+    ? `<div style="margin-top:1.15rem;"><a href="${resolveAppHref(node.cta.href)}" class="btn btn-primary btn-mono">${escapeHtml(node.cta.label)}</a></div>`
     : "";
 
   const kickerPath = state.path.map((n) => n.shortLabel.toUpperCase()).join(" › ");

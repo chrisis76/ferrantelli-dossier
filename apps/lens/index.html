@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dossier Lens — Esplorazione Interattiva del Profilo | Christian Ferrantelli</title>
+  <title>Dossier Donut — Esplorazione Interattiva del Profilo | Christian Ferrantelli</title>
   <meta name="description" content="Esplora in modo interattivo a 3 livelli competenze informatiche, tecnologie investigative, App Nautikos, lingue, autori, film e hobby di Christian Ferrantelli tramite ruota SVG dinamica.">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
@@ -374,14 +374,14 @@
     }
   </style>
 </head>
-<body>
+<body data-lens-standalone="true">
   <a class="skip-link" href="#main-content">Salta al contenuto principale</a>
 
   <header class="site-header">
     <div class="container header-inner">
       <a href="../../index.html" class="brand">
         <span>Christian Ferrantelli</span>
-        <span class="brand-sub">Dossier Lens</span>
+        <span class="brand-sub">Dossier Donut</span>
       </a>
       <div class="header-actions">
         <a href="../../index.html" class="btn btn-mono">&larr; Home</a>
@@ -393,11 +393,11 @@
   <main id="main-content" class="container lens-main">
     <div class="lens-top-bar">
       <div class="lens-tabs" role="tablist" aria-label="Prospettiva di navigazione">
-        <button type="button" id="persp-competenze" class="btn btn-mono lens-tab is-active" role="tab" aria-selected="true">
-          01 // Aree Profilo
+        <button type="button" id="persp-settori" class="btn btn-mono lens-tab is-active" role="tab" aria-selected="true">
+          01 // Cosa vuoi realizzare?
         </button>
-        <button type="button" id="persp-settori" class="btn btn-mono lens-tab" role="tab" aria-selected="false">
-          02 // Per Settore
+        <button type="button" id="persp-competenze" class="btn btn-mono lens-tab" role="tab" aria-selected="false">
+          02 // Mappa Competenze
         </button>
       </div>
     </div>
@@ -428,6 +428,6 @@
     </div>
   </main>
 
-  <script type="module" src="lens.js?v=7"></script>
+  <script type="module" src="lens.js?v=11"></script>
 </body>
 </html>

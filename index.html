@@ -72,7 +72,7 @@
         "IoT / Smart Home / Shelly",
         "Arduino & Raspberry Pi",
         "VirtualBox / VMware / Docker",
-        "Modular ERP (Odoo) & Office / Google Workspace",
+        "Modular ERP (Odoo), CRM & Office / Google Workspace",
         "Second Brain (Obsidian + AI Dashboards)",
         "PDF & Photo Metadata Verification (EXIF, SHA-256, ELA)",
         "QGIS & Digital Cartography",
@@ -149,132 +149,57 @@
       </div>
     </section>
 
-    <div class="lens-bridge-strip">
-      <div class="container">
-        <div class="lens-bridge-bar" style="margin-top:0;">
-          <span>
-            <strong>Preferisci navigare tutto senza scrollare?</strong> Esplora la mappa interattiva completa di software, certificazioni, ambiti e cultura in <strong>Dossier Lens</strong>.
-          </span>
-          <a href="apps/lens/index.html" class="btn btn-primary btn-mono">Apri Dossier Lens &rarr;</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- 02 — AREE DI INTERVENTO (DAL PROBLEMA ALLA SOLUZIONE) -->
+    <!-- 01 — AREE DI INTERVENTO (VISTA SCHEDE | VISTA DONUT) -->
     <section id="interventi" class="dossier-section" aria-labelledby="interventi-heading">
       <div class="container">
         <header class="section-header">
           <span class="section-kicker">01 // AREE DI INTERVENTO</span>
-          <h2 id="interventi-heading" class="section-title">Aree di Intervento</h2>
+          <h2 id="interventi-heading" class="section-title">Cosa Vuoi Realizzare &amp; Mappa Competenze</h2>
           <p class="section-lead">
-            Gli ambiti concreti in cui intervengo in ufficio e nei progetti digitali.
+            Esplora il grafico interattivo a ciambella: scegli un obiettivo concreto in <strong>Cosa vuoi realizzare?</strong> oppure esplora strumenti, titoli e interessi nella <strong>Mappa Competenze</strong>.
           </p>
         </header>
 
-        <div class="cards-grid-2">
-          <article class="card">
-            <p class="card-kicker">01.1 // WEB, APP &amp; HOSTING</p>
-            <h3>Siti Web, Micro-App &amp; Infrastruttura</h3>
-            <p class="ps-intro">
-              Dalla creazione del sito fino a micro-app dedicate e gestione dell'hosting, senza sovrastrutture inutili.
-            </p>
-            <ul class="ps-list">
-              <li data-lens-ref="settori:settore-web-tech/tech-siti-seo,settore-web-tech/tech-vm-docker">
-                <strong>Siti Web, CMS &amp; Hosting:</strong> realizzazione o restyling di siti leggeri su misura, oppure su <strong>CMS come WordPress</strong> (per molti contenuti o e-commerce), inclusa gestione di domini, hosting e cloud (Aruba, Google Cloud, Drive).
-              </li>
-              <li data-lens-ref="settori:settore-web-tech/tech-app-ai">
-                <strong>Micro-App &amp; Funzioni Web:</strong> sviluppo di piccoli tool e funzioni interattive dedicate sul sito senza installare piattaforme pesanti o pagare plugin per una singola esigenza.
-              </li>
-              <li data-lens-ref="settori:settore-web-tech/tech-siti-seo,settore-marketing/mkt-ads-analytics,settore-marketing/mkt-grafica">
-                <strong>Visibilità &amp; Supporto Digitale (SEO/GEO):</strong> ottimizzazione per Google e motori AI (GEO), lettura statistiche (Analytics/Ads) e supporto tecnico legato al sito (grafica operativa Photoshop/Canva, blog o mailing list).
-              </li>
-            </ul>
-          </article>
+        <!-- Vista Donut (direttamente visibile, default su Cosa vuoi realizzare?) -->
+        <div id="interventi-donut-wrap">
+          <div class="lens-top-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div class="lens-tabs" role="tablist" aria-label="Prospettive Dossier Donut">
+              <button type="button" id="persp-settori" class="btn btn-mono lens-tab is-active" role="tab" aria-selected="true">
+                01 // Cosa vuoi realizzare?
+              </button>
+              <button type="button" id="persp-competenze" class="btn btn-mono lens-tab" role="tab" aria-selected="false">
+                02 // Mappa Competenze
+              </button>
+            </div>
+            <a href="apps/lens/index.html" class="donut-fullscreen-link">Apri Donut a schermo intero &nearr;</a>
+          </div>
 
-          <article class="card">
-            <p class="card-kicker">01.2 // INTELLIGENZA ARTIFICIALE &amp; AUTOMAZIONE</p>
-            <h3>Script Python, MCP, Second Brain &amp; Dashboard</h3>
-            <p class="ps-intro">
-              Portare l'Intelligenza Artificiale dentro i flussi reali dell'ufficio, sempre con logica e verifica umana al centro.
-            </p>
-            <ul class="ps-list">
-              <li data-lens-ref="settori:settore-web-tech/tech-app-ai">
-                <strong>Automazione &amp; Script Python:</strong> uso consapevole dell'AI per creare script Python su misura che velocizzano controlli, estrazioni dati e attività ripetitive d'ufficio <strong>senza spreco continuo di token AI</strong>.
-              </li>
-              <li data-lens-ref="settori:settore-web-tech/tech-app-ai,settore-ufficio/uff-suite-erp">
-                <strong>Workflow AI &amp; Connettori (MCP):</strong> agenti AI collegati tramite protocollo <strong>MCP</strong> agli strumenti quotidiani (email, calendario, Outlook, fogli e archivi), sempre con logica e verifica umana.
-              </li>
-              <li data-lens-ref="settori:settore-web-tech/tech-app-ai,settore-ufficio/uff-suite-erp">
-                <strong>Second Brain, Dashboard, Report &amp; App AI:</strong> archivi interrogabili e applicativi personalizzati (fino a progetti applicativi complessi accelerati con AI) per generare <strong>report testuali o grafici, slide e dashboard su misura</strong> per i diversi utenti dell'ufficio.
-              </li>
-              <li data-lens-ref="settori:settore-marketing/mkt-grafica,settore-web-tech/tech-app-ai">
-                <strong>Contenuti Media AI:</strong> generazione di immagini, audio e video a supporto di siti web, presentazioni e materiali di comunicazione.
-              </li>
-            </ul>
-          </article>
+          <nav id="lens-breadcrumb" class="lens-breadcrumb" aria-label="Livello corrente"></nav>
 
-          <article class="card">
-            <p class="card-kicker">01.3 // GESTIONALI &amp; ERP</p>
-            <h3>Gestionali su Misura &amp; Flussi Aziendali</h3>
-            <p class="ps-intro">
-              Scegliere e usare il gestionale giusto per la dimensione reale dell'azienda — né troppo stretto né sovradimensionato.
-            </p>
-            <ul class="ps-list">
-              <li data-lens-ref="settori:settore-ufficio/uff-suite-erp,settore-ufficio/uff-gestione">
-                <strong>Analisi prima dello strumento:</strong> mappatura dei flussi reali (ordini, magazzino, clienti, scadenze) per evitare sia soluzioni improvvisate sia software costosi e pieni di funzioni inutili.
-              </li>
-              <li data-lens-ref="settori:settore-ufficio/uff-suite-erp,settore-web-tech/tech-siti-seo">
-                <strong>Approccio modulare &amp; scalabile:</strong> dal gestionale leggero o e-commerce (es. <strong>WordPress / WooCommerce</strong> o CMS dedicati) fino a piattaforme <strong>ERP modulari come Odoo</strong>, partendo dai moduli essenziali per crescere senza cambiare sistema.
-              </li>
-              <li data-lens-ref="settori:settore-ufficio/uff-suite-erp,settore-ufficio/uff-gestione">
-                <strong>Operatività &amp; Supporto d'Ufficio:</strong> gestione quotidiana, ordine degli archivi, importazione dati e affiancamento pratico del team sul gestionale già in uso o appena adottato.
-              </li>
-            </ul>
-          </article>
+          <div class="lens-grid">
+            <section class="donut-stage" aria-label="Grafico Donut interattivo">
+              <div class="donut-svg-wrap">
+                <svg id="donut-svg" class="donut-svg" viewBox="0 0 360 360" role="img" aria-label="Grafico Donut interattivo del profilo"></svg>
+                <div id="donut-center" class="donut-center">
+                  <span id="center-kicker" class="center-kicker">LIVELLO 1</span>
+                  <div id="center-title" class="center-title">Profilo 360°</div>
+                  <button type="button" id="center-back-btn" class="btn btn-mono" style="padding:0.2rem 0.5rem; font-size:0.7rem;" hidden>
+                    &larr; Indietro
+                  </button>
+                </div>
+              </div>
 
-          <article class="card">
-            <p class="card-kicker">01.4 // DOCUMENTI, DATI, SICUREZZA &amp; MAPPE</p>
-            <h3>Ordine Documentale, Verifiche &amp; Ambienti Isolati</h3>
-            <p class="ps-intro">
-              Trasformare archivi disordinati di PDF, foto e note in documentazione chiara, protetta e verificabile.
-            </p>
-            <ul class="ps-list">
-              <li data-lens-ref="settori:settore-ufficio/uff-suite-erp">
-                <strong>Archivi d'Ufficio &amp; Knowledge Base:</strong> riordino di cartelle complesse (es. PDF di clienti in studi professionali o archivi fotografici), fogli di controllo (Office, Workspace) e basi strutturate in <strong>Obsidian</strong>.
-              </li>
-              <li data-lens-ref="settori:settore-investigazione/inv-forensics,settore-web-tech/tech-vm-docker,settore-investigazione/inv-normativa">
-                <strong>Metadati, Verifiche &amp; Sicurezza:</strong> controllo di date reali, versioni, duplicati, impronte (SHA-256) e metadati (EXIF/PDF, OSINT su richiesta), uniti ad ambienti isolati (VirtualBox, VMware, Docker) e cifratura credenziali.
-              </li>
-              <li data-lens-ref="settori:settore-investigazione/inv-report,settore-investigazione/inv-forensics">
-                <strong>Report &amp; Cartografia:</strong> relazioni cronologiche chiare e mappatura di luoghi, percorsi o coordinate su cartografia digitale (QGIS, OpenStreetMap).
-              </li>
-            </ul>
-          </article>
+              <div id="quick-note-box" class="quick-note-box" aria-live="polite"></div>
+            </section>
 
-          <article class="card card-span-2">
-            <p class="card-kicker">01.5 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</p>
-            <h3>Gestione Operativa, Manuali &amp; Supporto Pratico</h3>
-            <p class="ps-intro">
-              Affidabilità concreta nella gestione quotidiana, nella formazione del team e nella presenza sul territorio.
-            </p>
-            <ul class="ps-list">
-              <li data-lens-ref="settori:settore-ufficio/uff-gestione">
-                <strong>Gestione &amp; Logistica:</strong> oltre vent'anni di direzione operativa a contatto con il pubblico, coordinamento flussi, fornitori e problem solving sotto pressione.
-              </li>
-              <li data-lens-ref="settori:settore-ufficio/uff-docenza">
-                <strong>Docenza &amp; Guide Operative (SOP):</strong> esperienza di formazione ICT e stesura di manuali chiari per rendere autonomo chi lavora in ufficio.
-              </li>
-              <li data-lens-ref="settori:settore-investigazione/inv-osservazione,settore-web-tech/tech-iot">
-                <strong>Territorio, Flessibilità &amp; Supporto Reti/IoT:</strong> base su Torino e cintura, automunito (patenti A e B), disponibilità a lavoro remoto, trasferte e orari molto flessibili — con supporto pratico su reti locali, periferiche e dispositivi smart/IoT (Shelly, sensori) quando serve.
-              </li>
-            </ul>
-          </article>
+            <section id="detail-panel" class="card detail-panel" aria-live="polite"></section>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CITAZIONE 01 (Filigrana gigante Rosa dei Venti / Bussola) -->
-    <aside class="quote-band" aria-label="Nota di metodo">
+    <aside id="nota-01" class="quote-band" aria-label="Nota di metodo">
       <svg class="quote-watermark quote-watermark--right" viewBox="0 0 120 120" aria-hidden="true">
         <circle cx="60" cy="60" r="46"/>
         <circle cx="60" cy="60" r="34" stroke-dasharray="3 4"/>
@@ -423,7 +348,7 @@
               </p>
             </div>
             <div class="lab-slide-actions">
-              <a href="apps/lens/index.html" class="btn btn-primary btn-mono">Apri Dossier Lens &rarr;</a>
+              <a href="apps/lens/index.html" class="btn btn-primary btn-mono">Apri Dossier Donut &rarr;</a>
               <button type="button" class="btn btn-mono" data-open-inspect>Ispeziona Stack &amp; Privacy</button>
             </div>
           </article>
@@ -432,7 +357,7 @@
     </section>
 
     <!-- CITAZIONE 02 (Filigrana gigante Baffi di Poirot & Nodi Logici) -->
-    <aside class="quote-band" aria-label="Nota su logica e formazione">
+    <aside id="nota-02" class="quote-band" aria-label="Nota su logica e formazione">
       <svg class="quote-watermark quote-watermark--left" viewBox="0 0 140 120" aria-hidden="true">
         <path d="M70 64c-8-14-24-17-38-6-9 7-15 6-19 2 6 15 21 21 36 15 8-3 15-3 21 0 6-3 13-3 21 0 15 6 30 0 36-15-4 4-10 5-19-2-14-11-30-8-38 6z" stroke-width="2.2"/>
         <circle cx="32" cy="30" r="6"/>
@@ -644,7 +569,7 @@
 
       <div class="id-card-actions">
         <a href="#contatti" id="id-card-contact-link" class="btn btn-mono">Contattami (OPSEC)</a>
-        <a href="apps/lens/index.html" class="btn btn-primary btn-mono">Apri Dossier Lens &rarr;</a>
+        <a href="apps/lens/index.html" class="btn btn-primary btn-mono">Apri Dossier Donut &rarr;</a>
       </div>
     </div>
   </div>
@@ -684,6 +609,12 @@
       </div>
     </div>
   </div>
+
+  <!-- Pulsante ancora dinamico per navigazione tra sezioni e note -->
+  <a id="section-next-btn" class="floating-next-btn" href="#nota-01" aria-label="Vai alla sezione successiva" hidden>
+    <span id="section-next-label">Nota 01</span>
+    <span id="section-next-arrow" aria-hidden="true">&darr;</span>
+  </a>
 
   <script type="module" src="js/main.js"></script>
 </body>

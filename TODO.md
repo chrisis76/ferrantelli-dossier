@@ -12,7 +12,8 @@ Elenco operativo delle prossime attività pianificate per far evolvere il sito e
 
 ## 2. Navigazione, Menu & Pulsanti
 - [ ] **Revisione menu principale (Header):** valutare se mantenere il menu attuale in alto o semplificarlo/eliminarlo in favore di una navigazione più essenziale (soprattutto tra Home, `percorso.html` e `apps/lens/`).
-- [ ] **Uniformazione pulsanti e CTA:** rivedere gerarchia visiva, etichette e collegamenti di tutti i pulsanti (Hero, ponte verso Lens, card cliccabili di `04 Percorso`, footer e pulsanti di ritorno).
+- [ ] **Posizionamento freccia ancora floating (`#section-next-btn`):** nell'angolo in basso a destra copre parzialmente gli elementi proprio in fondo alla pagina (es. footer); valutare in seguito una posizione o un comportamento alternativo (es. nasconderla sul footer o integrarla diversamente).
+- [ ] **Uniformazione pulsanti e CTA:** rivedere gerarchia visiva, etichette e collegamenti di tutti i pulsanti (Hero, card cliccabili di `04 Percorso`, footer e pulsanti di ritorno).
 
 ## 3. Nuova Micro-App: Generatore di "Dossier" del Profilo
 - [ ] **Progettare e sviluppare il Generatore di Dossier scaricabile (PDF/stampa):**
@@ -34,6 +35,9 @@ Elenco operativo delle prossime attività pianificate per far evolvere il sito e
 
 ## 6. Elementi Grafici & Rifinitura Visiva
 - [ ] **Accenti grafici mirati:** valutare l'inserimento di qualche elemento grafico sobrio in più (icone leggere, divisori o micro-visualizzazioni in stile *dossier*) per arricchire la pagina senza appesantirla o rompere lo stile pulito.
+
+## 7. Documentazione & Skill AI
+- [ ] **Rivedere la skill di paragone dei contenuti (`.agents/skills/dossier-sync-audit/SKILL.md`):** aggiornarla alla nuova architettura della Sezione `01` (dove il Donut è ora integrato direttamente in Home con le 2 viste `01 // Cosa vuoi realizzare?` e `02 // Mappa Competenze`).
 
 ---
 
