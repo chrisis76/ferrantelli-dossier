@@ -169,6 +169,31 @@ function initSmartHeroAndNextNav() {
   const stops = [
     { id: "profilo", label: "Profilo" },
     { id: "soluzioni-ai", label: "01 Soluzioni AI" },
+    ...(() => {
+      const subCards = [
+        { id: "soluzione-1", label: "01.1 Analisi" },
+        { id: "soluzione-2", label: "01.2 Costruzione" },
+        { id: "soluzione-3", label: "01.3 Coaching" },
+        { id: "soluzione-4", label: "01.4 Editoria" },
+      ]
+        .map((c) => ({ ...c, el: document.getElementById(c.id) }))
+        .filter((c) => c.el);
+
+      const rows = [];
+      subCards.forEach((card) => {
+        const top = Math.round(card.el.getBoundingClientRect().top + window.scrollY);
+        const sameRow = rows.find((r) => Math.abs(r.top - top) < 24);
+        if (sameRow) sameRow.items.push(card);
+        else rows.push({ top, items: [card] });
+      });
+
+      return rows.map((row) => {
+        if (row.items.length === 1) return { id: row.items[0].id, label: row.items[0].label };
+        const firstCode = row.items[0].label.split(" ")[0];
+        const lastCode = row.items[row.items.length - 1].label.split(" ")[0];
+        return { id: row.items[0].id, label: `${firstCode}–${lastCode}` };
+      });
+    })(),
     { id: "interventi", label: "02 Interventi" },
     { id: "nota-01", label: "Nota 01" },
     { id: "progetti", label: "03 Progetti" },
@@ -226,6 +251,19 @@ function initSmartHeroAndNextNav() {
     scrollToStop(currentTargetId);
   });
 
+  // Posizionamento preciso anche per tutti i link ancora interni (Hero, Navbar, ecc.)
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    if (anchor.id === "section-next-btn") return;
+    anchor.addEventListener("click", (event) => {
+      const targetId = anchor.getAttribute("href")?.slice(1);
+      if (!targetId) return;
+      if (targetId === "profilo" || getFocusElement(targetId)) {
+        event.preventDefault();
+        scrollToStop(targetId);
+      }
+    });
+  });
+
   window.setTimeout(() => {
     isArrowVisible = true;
     updateFloatingAnchor();
@@ -249,8 +287,9 @@ function initAreasBanner() {
   if (!banner) return;
 
   const slides = Array.from(banner.querySelectorAll(".areas-slide"));
-  const pills = Array.from(banner.querySelectorAll(".areas-pill"));
-  const bar = document.getElementById("areas-banner-bar");
+  const dots = Array.from(banner.querySelectorAll(".areas-dot"));
+  const prevBtn = document.getElementById("areas-prev");
+  const nextBtn = document.getElementById("areas-next");
   if (slides.length === 0) return;
 
   let current = 0;
@@ -263,21 +302,37 @@ function initAreasBanner() {
       s.hidden = !active;
       s.classList.toggle("is-active", active);
     });
-    pills.forEach((p, i) => {
+    dots.forEach((d, i) => {
       const active = i === current;
-      p.classList.toggle("is-active", active);
-      p.setAttribute("aria-selected", String(active));
+      d.classList.toggle("is-active", active);
+      d.setAttribute("aria-selected", String(active));
     });
-    if (bar) {
-      bar.style.width = `${((current + 1) / slides.length) * 100}%`;
-    }
   };
 
-  pills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      show(Number(pill.getAttribute("data-banner-idx") || 0));
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      show(Number(dot.getAttribute("data-banner-idx") || 0));
     });
   });
+
+  prevBtn?.addEventListener("click", () => show(current - 1));
+  nextBtn?.addEventListener("click", () => show(current + 1));
+
+  // Gesto swipe con il dito su smartphone/tablet
+  let touchStartX = 0;
+  banner.addEventListener("touchstart", (e) => {
+    paused = true;
+    touchStartX = e.changedTouches[0]?.clientX || 0;
+  }, { passive: true });
+
+  banner.addEventListener("touchend", (e) => {
+    const touchEndX = e.changedTouches[0]?.clientX || 0;
+    const diff = touchStartX - touchEndX;
+    if (Math.abs(diff) > 40) {
+      show(diff > 0 ? current + 1 : current - 1);
+    }
+    paused = false;
+  }, { passive: true });
 
   banner.addEventListener("mouseenter", () => { paused = true; });
   banner.addEventListener("mouseleave", () => { paused = false; });
@@ -286,7 +341,7 @@ function initAreasBanner() {
 
   window.setInterval(() => {
     if (!paused) show(current + 1);
-  }, 3800);
+  }, 6000);
 }
 
 document.addEventListener("DOMContentLoaded", () => {

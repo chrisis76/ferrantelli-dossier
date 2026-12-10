@@ -29,7 +29,7 @@
 
   <!-- Design System & Stili -->
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261210">
 
   <!-- Dati Strutturati JSON-LD (Schema.org — SEO & AI Search / GEO) -->
   <script type="application/ld+json">
@@ -148,7 +148,7 @@
         </header>
 
         <div class="cards-grid-2">
-          <article class="card">
+          <article id="soluzione-1" class="card">
             <p class="card-kicker">01.1 // ANALISI &amp; MAPPATURA OPERATIVA</p>
             <h3>Capire Prima di Automatizzare</h3>
             <p>
@@ -156,7 +156,7 @@
             </p>
           </article>
 
-          <article class="card">
+          <article id="soluzione-2" class="card">
             <p class="card-kicker">01.2 // COSTRUZIONE DA ZERO (WEB, APP &amp; TOOL)</p>
             <h3>Siti, Web App &amp; Prototipi su Misura</h3>
             <p>
@@ -164,7 +164,7 @@
             </p>
           </article>
 
-          <article class="card">
+          <article id="soluzione-3" class="card">
             <p class="card-kicker">01.3 // AI IN AZIENDA &amp; AFFIANCAMENTO</p>
             <h3>Coaching 1-to-1, Second Brain &amp; Privacy</h3>
             <p>
@@ -172,7 +172,7 @@
             </p>
           </article>
 
-          <article class="card">
+          <article id="soluzione-4" class="card">
             <p class="card-kicker">01.4 // EDITORIA, E-BOOK &amp; MEDIA</p>
             <h3>Contenuti Editoriali &amp; Materiali Digitali</h3>
             <p>
@@ -183,33 +183,16 @@
       </div>
     </section>
 
-    <!-- 02 — AREE DI INTERVENTO (BANNER ANIMATO IN SEQUENZA + FILIGRANA POIROT) -->
-    <section id="interventi" class="dossier-section" aria-labelledby="interventi-heading">
-      <svg class="quote-watermark quote-watermark--left" viewBox="0 0 140 120" aria-hidden="true">
-        <path d="M70 64c-8-14-24-17-38-6-9 7-15 6-19 2 6 15 21 21 36 15 8-3 15-3 21 0 6-3 13-3 21 0 15 6 30 0 36-15-4 4-10 5-19-2-14-11-30-8-38 6z" stroke-width="2.2"/>
-        <circle cx="32" cy="30" r="6"/>
-        <circle cx="70" cy="22" r="6"/>
-        <circle cx="108" cy="30" r="6"/>
-        <path d="M38 29l26-6M76 23l26 6" stroke-dasharray="3 3"/>
-        <path d="M22 95h96" stroke-dasharray="2 5"/>
-      </svg>
-      <div class="container">
-        <header class="section-header">
-          <span id="interventi-heading" class="section-kicker">02 // AREE DI INTERVENTO</span>
-        </header>
+    <!-- 02 — AREE DI INTERVENTO (BANNER STILE HERO FUTURO) -->
+    <section id="interventi" class="areas-hero" aria-labelledby="interventi-heading">
+      <img class="hero-mobile-img" src="assets/img/hero-futuro-mobile.jpg" alt="Aree di intervento — Automazioni, flussi e soluzioni AI" width="645" height="515" loading="lazy">
+      <div id="areas-banner" class="container areas-hero-inner">
+        <div class="areas-hero-copy">
+          <span id="interventi-heading" class="section-kicker" style="color:#38BDF8;">02 // AREE DI INTERVENTO</span>
 
-        <div class="areas-banner" id="areas-banner">
-          <div class="areas-banner-pills" role="tablist" aria-label="Seleziona area di intervento">
-            <button type="button" class="areas-pill is-active" role="tab" aria-selected="true" data-banner-idx="0">02.1 · Web &amp; App</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="1">02.2 · AI &amp; Python</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="2">02.3 · ERP &amp; CRM</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="3">02.4 · Documenti &amp; Mappe</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="4">02.5 · Operatività</button>
-          </div>
-
-          <div class="areas-banner-stage" aria-live="polite">
+          <div class="areas-hero-stage" aria-live="polite">
             <article class="areas-slide is-active" data-banner-slide="0">
-              <span class="card-kicker">02.1 // WEB, APP &amp; HOSTING</span>
+              <span class="card-kicker" style="color:#7DD3FC;">02.1 // WEB, APP &amp; HOSTING</span>
               <h3>Siti Web, Micro-App &amp; Infrastruttura</h3>
               <ul class="ps-list">
                 <li>Siti leggeri su misura e CMS (WordPress), domini, hosting e cloud.</li>
@@ -218,7 +201,7 @@
             </article>
 
             <article class="areas-slide" data-banner-slide="1" hidden>
-              <span class="card-kicker">02.2 // AI &amp; AUTOMAZIONE</span>
+              <span class="card-kicker" style="color:#7DD3FC;">02.2 // AI &amp; AUTOMAZIONE</span>
               <h3>Script Python, MCP, Second Brain &amp; Dashboard</h3>
               <ul class="ps-list">
                 <li>Script Python su misura senza spreco continuo di token AI.</li>
@@ -227,7 +210,7 @@
             </article>
 
             <article class="areas-slide" data-banner-slide="2" hidden>
-              <span class="card-kicker">02.3 // GESTIONALI, ERP &amp; CRM</span>
+              <span class="card-kicker" style="color:#7DD3FC;">02.3 // GESTIONALI, ERP &amp; CRM</span>
               <h3>Gestionali, ERP &amp; CRM su Misura</h3>
               <ul class="ps-list">
                 <li>Analisi flussi prima dello strumento (ordini, magazzino, clienti).</li>
@@ -236,7 +219,7 @@
             </article>
 
             <article class="areas-slide" data-banner-slide="3" hidden>
-              <span class="card-kicker">02.4 // DOCUMENTI, DATI &amp; MAPPE</span>
+              <span class="card-kicker" style="color:#7DD3FC;">02.4 // DOCUMENTI, DATI &amp; MAPPE</span>
               <h3>Ordine Documentale, Verifiche &amp; Sicurezza</h3>
               <ul class="ps-list">
                 <li>Riordino archivi PDF, knowledge base Obsidian e fogli di controllo.</li>
@@ -245,7 +228,7 @@
             </article>
 
             <article class="areas-slide" data-banner-slide="4" hidden>
-              <span class="card-kicker">02.5 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</span>
+              <span class="card-kicker" style="color:#7DD3FC;">02.5 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</span>
               <h3>Gestione Operativa, Manuali &amp; Supporto Pratico</h3>
               <ul class="ps-list">
                 <li>Oltre 20 anni di direzione operativa, logistica, docenza ICT e guide SOP.</li>
@@ -254,13 +237,20 @@
             </article>
           </div>
 
-          <div class="areas-banner-progress" aria-hidden="true">
-            <div id="areas-banner-bar" class="areas-banner-bar"></div>
+          <div class="areas-hero-controls">
+            <a href="aree-intervento.html" class="btn btn-primary">Approfondisci &rarr;</a>
+            <div class="areas-hero-nav" aria-label="Controlli scorrimento aree">
+              <button type="button" id="areas-prev" class="areas-arrow-btn" aria-label="Area precedente">&larr;</button>
+              <div class="areas-dots" role="tablist" aria-label="Indicatori aree di intervento">
+                <button type="button" class="areas-dot is-active" role="tab" aria-selected="true" aria-label="Area 02.1" data-banner-idx="0"></button>
+                <button type="button" class="areas-dot" role="tab" aria-selected="false" aria-label="Area 02.2" data-banner-idx="1"></button>
+                <button type="button" class="areas-dot" role="tab" aria-selected="false" aria-label="Area 02.3" data-banner-idx="2"></button>
+                <button type="button" class="areas-dot" role="tab" aria-selected="false" aria-label="Area 02.4" data-banner-idx="3"></button>
+                <button type="button" class="areas-dot" role="tab" aria-selected="false" aria-label="Area 02.5" data-banner-idx="4"></button>
+              </div>
+              <button type="button" id="areas-next" class="areas-arrow-btn" aria-label="Area successiva">&rarr;</button>
+            </div>
           </div>
-        </div>
-
-        <div style="margin-top: var(--space-5); display:flex; flex-wrap:wrap; gap:0.75rem;">
-          <a href="aree-intervento.html" class="btn btn-primary">Approfondisci &rarr;</a>
         </div>
       </div>
     </section>
@@ -415,6 +405,6 @@
     <span id="section-next-arrow" aria-hidden="true">&darr;</span>
   </a>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js?v=20261210"></script>
 </body>
 </html>
