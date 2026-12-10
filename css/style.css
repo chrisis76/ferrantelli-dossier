@@ -418,8 +418,8 @@ a:hover {
 .section-kicker {
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: clamp(1.02rem, 2.2vw, 1.32rem);
+  font-weight: 700;
   color: var(--accent);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1594,10 +1594,9 @@ a:hover {
   color: #1D4ED8;
 }
 
-/* Alternanza sezioni Home (Stile Dossier · griglia millimetrata + gradiente leggero su 01 Donut, 03 Laboratorio e 05 Percorso) */
-[data-variant="editorial"] #donut-section,
-[data-variant="editorial"] #laboratorio,
-[data-variant="editorial"] #background {
+/* Alternanza sezioni Home (Stile Chiaro · griglia millimetrata + gradiente leggero su 01 Soluzioni AI e 04 Contatti) */
+[data-variant="editorial"] #soluzioni-ai,
+[data-variant="editorial"] #contatti {
   background-color: #F8FAFC;
   background-image:
     radial-gradient(circle at 86% 22%, rgba(255, 255, 255, 0.92) 0%, transparent 54%),
@@ -1606,6 +1605,28 @@ a:hover {
   background-size: 100% 100%, 28px 28px, 28px 28px;
   border-top: 1px solid #CBD5E1;
   border-bottom: 1px solid #CBD5E1;
+}
+
+#interventi {
+  position: relative;
+  overflow: hidden;
+}
+#interventi .container {
+  position: relative;
+  z-index: 1;
+}
+
+[data-variant="editorial"] #interventi {
+  background: linear-gradient(135deg, #131A26 0%, #0F172A 100%);
+  border-top: 1px solid #1E293B;
+  border-bottom: 1px solid #1E293B;
+}
+[data-variant="editorial"] #interventi .section-kicker {
+  color: #93C5FD;
+}
+[data-variant="editorial"] #interventi .quote-watermark {
+  color: #FFFFFF;
+  opacity: 0.085;
 }
 
 /* ==========================================================================
@@ -1686,10 +1707,9 @@ a:hover {
   filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.3));
 }
 
-/* Alternanza sezioni Home (Stile Futuro · matrice blueprint + bagliore ciano su 01 Donut, 03 Laboratorio e 05 Percorso) */
-[data-variant="tech"] #donut-section,
-[data-variant="tech"] #laboratorio,
-[data-variant="tech"] #background {
+/* Alternanza sezioni Home (Stile Scuro · matrice blueprint + bagliore ciano su 01 Soluzioni AI e 04 Contatti) */
+[data-variant="tech"] #soluzioni-ai,
+[data-variant="tech"] #contatti {
   background-color: #0E1729;
   background-image:
     radial-gradient(circle at 86% 22%, rgba(56, 189, 248, 0.14) 0%, transparent 50%),
@@ -1697,6 +1717,19 @@ a:hover {
   background-size: 100% 100%, 22px 22px;
   border-top: 1px solid var(--border-default);
   border-bottom: 1px solid var(--border-default);
+}
+
+[data-variant="tech"] #interventi {
+  background: linear-gradient(135deg, #070E1C 0%, #0E1B33 100%);
+  border-top: 1px solid rgba(56, 189, 248, 0.24);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.24);
+}
+[data-variant="tech"] #interventi .section-kicker {
+  color: #38BDF8;
+}
+[data-variant="tech"] #interventi .quote-watermark {
+  color: #38BDF8;
+  opacity: 0.12;
 }
 
 .card-kicker {

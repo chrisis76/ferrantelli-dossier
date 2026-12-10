@@ -7,10 +7,10 @@ const STORAGE_KEY = "ferrantelli-dossier-theme";
 
 export function initThemeToggle() {
   const toggleBtn = document.getElementById("theme-toggle");
-  if (!toggleBtn) return;
-
   const savedTheme = readStoredTheme();
   applyTheme(savedTheme || "light", toggleBtn);
+
+  if (!toggleBtn) return;
 
   toggleBtn.addEventListener("click", () => {
     const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -24,15 +24,19 @@ function applyTheme(theme, button) {
   if (theme === "dark") {
     document.documentElement.setAttribute("data-theme", "dark");
     document.documentElement.setAttribute("data-variant", "tech");
-    button.textContent = "Stile Dossier";
-    button.setAttribute("aria-label", "Attiva Stile Dossier (chiaro editoriale)");
-    button.setAttribute("aria-pressed", "true");
+    if (button) {
+      button.textContent = "Stile Chiaro";
+      button.setAttribute("aria-label", "Attiva Stile Chiaro");
+      button.setAttribute("aria-pressed", "true");
+    }
   } else {
     document.documentElement.removeAttribute("data-theme");
     document.documentElement.setAttribute("data-variant", "editorial");
-    button.textContent = "Stile Futuro";
-    button.setAttribute("aria-label", "Attiva Stile Futuro (scuro tech)");
-    button.setAttribute("aria-pressed", "false");
+    if (button) {
+      button.textContent = "Stile Scuro";
+      button.setAttribute("aria-label", "Attiva Stile Scuro");
+      button.setAttribute("aria-pressed", "false");
+    }
   }
   window.dispatchEvent(new CustomEvent("dossier:themechange", { detail: { theme } }));
 }

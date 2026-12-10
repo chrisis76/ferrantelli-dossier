@@ -103,19 +103,15 @@
       <nav class="site-nav" aria-label="Navigazione principale">
         <ul class="nav-links">
           <li><a href="#soluzioni-ai">01 Soluzioni AI</a></li>
-          <li><a href="#aree-banner">02 Panoramica</a></li>
-          <li><a href="#interventi">03 Interventi</a></li>
-          <li><a href="#progetti">04 Progetti</a></li>
+          <li><a href="#interventi">02 Interventi</a></li>
+          <li><a href="#progetti">03 Progetti</a></li>
           <li><a href="chi-sono.html">Chi sono</a></li>
-          <li><a href="#contatti">05 Contatti</a></li>
+          <li><a href="#contatti">04 Contatti</a></li>
         </ul>
 
         <div class="header-actions">
-          <button type="button" id="inspect-trigger" class="btn btn-mono" aria-haspopup="dialog" aria-controls="inspect-modal">
-            <span class="hide-xs">Ispeziona &amp; </span>Privacy
-          </button>
-          <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Attiva Stile Futuro (scuro tech)" aria-pressed="false">
-            Stile Futuro
+          <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Attiva Stile Scuro" aria-pressed="false">
+            Stile Scuro
           </button>
         </div>
       </nav>
@@ -128,11 +124,6 @@
       <img id="hero-visual-img" class="hero-mobile-img" src="assets/img/hero-dossier-mobile.jpg" alt="Christian Ferrantelli — Dossier e soluzioni digitali" width="645" height="515">
       <div class="container hero-stage-inner">
         <div class="hero-copy">
-          <div class="status-badge hero-status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span>DISPONIBILE — TORINO / REMOTO</span>
-          </div>
-
           <h1 id="hero-heading" class="hero-title">Christian Ferrantelli</h1>
           <p class="hero-payoff">
             Siti, App su Misura, Automazione Aziendale &amp; AI Operativa &nbsp;|&nbsp; Dati &amp; Processi
@@ -143,7 +134,7 @@
 
           <div class="hero-cta">
             <a href="#soluzioni-ai" class="btn btn-primary">Soluzioni AI</a>
-            <a href="#aree-banner" class="btn hero-btn-ghost">Aree di Intervento</a>
+            <a href="#interventi" class="btn hero-btn-ghost">Aree di Intervento</a>
           </div>
         </div>
       </div>
@@ -153,11 +144,7 @@
     <section id="soluzioni-ai" class="dossier-section" aria-labelledby="soluzioni-ai-heading">
       <div class="container">
         <header class="section-header">
-          <span class="section-kicker">01 // SOLUZIONI NELL'ERA DELL'AI</span>
-          <h2 id="soluzioni-ai-heading" class="section-title">Metodo, Costruzione da Zero &amp; Ordine in Azienda</h2>
-          <p class="section-lead">
-            Spesso il problema non è la mole di lavoro, ma strumenti usati senza metodo: fogli sparsi, copia-incolla ripetitivi o AI usata &ldquo;a tentativi&rdquo; senza regole. Ecco come intervengo:
-          </p>
+          <span id="soluzioni-ai-heading" class="section-kicker">01 // SOLUZIONI NELL'ERA DELL'AI</span>
         </header>
 
         <div class="cards-grid-2">
@@ -193,62 +180,77 @@
             </p>
           </article>
         </div>
-
-        <p class="form-note" style="margin-top: var(--space-4);">
-          <strong>Percorso in 3 passi:</strong> 1. Analisi pratica dei flussi &rarr; 2. Primo prototipo o Quick Win funzionante &rarr; 3. Affiancamento e autonomia del team.
-        </p>
       </div>
     </section>
 
-    <!-- 02 — BANNER ANIMATO IN SEQUENZA (AREE DI INTERVENTO) -->
-    <section id="aree-banner" class="dossier-section" aria-labelledby="aree-banner-heading">
+    <!-- 02 — AREE DI INTERVENTO (BANNER ANIMATO IN SEQUENZA + FILIGRANA POIROT) -->
+    <section id="interventi" class="dossier-section" aria-labelledby="interventi-heading">
+      <svg class="quote-watermark quote-watermark--left" viewBox="0 0 140 120" aria-hidden="true">
+        <path d="M70 64c-8-14-24-17-38-6-9 7-15 6-19 2 6 15 21 21 36 15 8-3 15-3 21 0 6-3 13-3 21 0 15 6 30 0 36-15-4 4-10 5-19-2-14-11-30-8-38 6z" stroke-width="2.2"/>
+        <circle cx="32" cy="30" r="6"/>
+        <circle cx="70" cy="22" r="6"/>
+        <circle cx="108" cy="30" r="6"/>
+        <path d="M38 29l26-6M76 23l26 6" stroke-dasharray="3 3"/>
+        <path d="M22 95h96" stroke-dasharray="2 5"/>
+      </svg>
       <div class="container">
         <header class="section-header">
-          <span class="section-kicker">02 // PANORAMICA IN SEQUENZA</span>
-          <h2 id="aree-banner-heading" class="section-title">Cosa Possiamo Fare Insieme</h2>
-          <p class="section-lead">
-            Scorrimento rapido delle 5 aree operative (passa il mouse o tocca un indicatore per fermarti su un ambito).
-          </p>
+          <span id="interventi-heading" class="section-kicker">02 // AREE DI INTERVENTO</span>
         </header>
 
         <div class="areas-banner" id="areas-banner">
           <div class="areas-banner-pills" role="tablist" aria-label="Seleziona area di intervento">
-            <button type="button" class="areas-pill is-active" role="tab" aria-selected="true" data-banner-idx="0">01 · Web &amp; App</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="1">02 · AI &amp; Python</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="2">03 · ERP &amp; CRM</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="3">04 · Documenti &amp; Mappe</button>
-            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="4">05 · Operatività</button>
+            <button type="button" class="areas-pill is-active" role="tab" aria-selected="true" data-banner-idx="0">02.1 · Web &amp; App</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="1">02.2 · AI &amp; Python</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="2">02.3 · ERP &amp; CRM</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="3">02.4 · Documenti &amp; Mappe</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="4">02.5 · Operatività</button>
           </div>
 
           <div class="areas-banner-stage" aria-live="polite">
             <article class="areas-slide is-active" data-banner-slide="0">
-              <span class="card-kicker">AREA 01 // WEB, APP &amp; HOSTING</span>
+              <span class="card-kicker">02.1 // WEB, APP &amp; HOSTING</span>
               <h3>Siti Web, Micro-App &amp; Infrastruttura</h3>
-              <p>Siti leggeri su misura o WordPress, micro-app aziendali senza plugin pesanti, gestione domini/hosting e visibilità SEO/GEO.</p>
+              <ul class="ps-list">
+                <li>Siti leggeri su misura e CMS (WordPress), domini, hosting e cloud.</li>
+                <li>Micro-app dedicate, SEO/GEO, statistiche Analytics e grafica operativa.</li>
+              </ul>
             </article>
 
             <article class="areas-slide" data-banner-slide="1" hidden>
-              <span class="card-kicker">AREA 02 // AI &amp; AUTOMAZIONE</span>
+              <span class="card-kicker">02.2 // AI &amp; AUTOMAZIONE</span>
               <h3>Script Python, MCP, Second Brain &amp; Dashboard</h3>
-              <p>Automazioni Python senza spreco continuo di token AI, agenti collegati via MCP ai file aziendali, dashboard e contenuti media.</p>
+              <ul class="ps-list">
+                <li>Script Python su misura senza spreco continuo di token AI.</li>
+                <li>Workflow MCP, Second Brain, report/slide, dashboard e contenuti media AI.</li>
+              </ul>
             </article>
 
             <article class="areas-slide" data-banner-slide="2" hidden>
-              <span class="card-kicker">AREA 03 // GESTIONALI, ERP &amp; CRM</span>
+              <span class="card-kicker">02.3 // GESTIONALI, ERP &amp; CRM</span>
               <h3>Gestionali, ERP &amp; CRM su Misura</h3>
-              <p>Analisi dei flussi reali tra ufficio e magazzino prima dello strumento: soluzioni scalabili da WooCommerce fino a Odoo ERP/CRM.</p>
+              <ul class="ps-list">
+                <li>Analisi flussi prima dello strumento (ordini, magazzino, clienti).</li>
+                <li>Soluzioni scalabili da WooCommerce a ERP/CRM modulari come Odoo.</li>
+              </ul>
             </article>
 
             <article class="areas-slide" data-banner-slide="3" hidden>
-              <span class="card-kicker">AREA 04 // DOCUMENTI, DATI &amp; MAPPE</span>
+              <span class="card-kicker">02.4 // DOCUMENTI, DATI &amp; MAPPE</span>
               <h3>Ordine Documentale, Verifiche &amp; Sicurezza</h3>
-              <p>Riordino archivi PDF, knowledge base Obsidian, verifica metadati EXIF/SHA-256, ambienti isolati (VM/Docker) e cartografia QGIS.</p>
+              <ul class="ps-list">
+                <li>Riordino archivi PDF, knowledge base Obsidian e fogli di controllo.</li>
+                <li>Metadati EXIF/PDF, SHA-256, ambienti isolati (VM/Docker) e mappe QGIS.</li>
+              </ul>
             </article>
 
             <article class="areas-slide" data-banner-slide="4" hidden>
-              <span class="card-kicker">AREA 05 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</span>
+              <span class="card-kicker">02.5 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</span>
               <h3>Gestione Operativa, Manuali &amp; Supporto Pratico</h3>
-              <p>Oltre 20 anni di direzione operativa, docenza ICT, guide SOP e presidio sul territorio (Torino/cintura, patenti A/B, remoto e trasferte).</p>
+              <ul class="ps-list">
+                <li>Oltre 20 anni di direzione operativa, logistica, docenza ICT e guide SOP.</li>
+                <li>Torino e cintura (patenti A/B, automunito), remoto, trasferte e supporto reti/IoT.</li>
+              </ul>
             </article>
           </div>
 
@@ -259,70 +261,6 @@
 
         <div style="margin-top: var(--space-5); display:flex; flex-wrap:wrap; gap:0.75rem;">
           <a href="aree-intervento.html" class="btn btn-primary">Approfondisci &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02 — AREE DI INTERVENTO (SINTESI CON LINK A PAGINA ESPANSA) -->
-    <section id="interventi" class="dossier-section" aria-labelledby="interventi-heading">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-kicker">03 // AREE DI INTERVENTO</span>
-          <h2 id="interventi-heading" class="section-title">Aree di Intervento</h2>
-          <p class="section-lead">
-            Sintesi degli ambiti operativi e digitali. Apri il dettaglio completo per vedere strumenti, metodi ed esempi applicativi.
-          </p>
-        </header>
-
-        <div class="cards-grid-2">
-          <article id="intervento-1" class="card">
-            <p class="card-kicker">03.1 // WEB, APP &amp; HOSTING</p>
-            <h3>Siti Web, Micro-App &amp; Infrastruttura</h3>
-            <ul class="ps-list">
-              <li>Siti leggeri su misura e CMS (WordPress), domini, hosting e cloud.</li>
-              <li>Micro-app dedicate, SEO/GEO, statistiche Analytics e grafica operativa.</li>
-            </ul>
-          </article>
-
-          <article id="intervento-2" class="card">
-            <p class="card-kicker">03.2 // AI &amp; AUTOMAZIONE</p>
-            <h3>Script Python, MCP, Second Brain &amp; Dashboard</h3>
-            <ul class="ps-list">
-              <li>Script Python su misura senza spreco continuo di token AI.</li>
-              <li>Workflow MCP, Second Brain, report/slide, dashboard e contenuti media AI.</li>
-            </ul>
-          </article>
-
-          <article id="intervento-3" class="card">
-            <p class="card-kicker">03.3 // GESTIONALI, ERP &amp; CRM</p>
-            <h3>Gestionali, ERP &amp; CRM su Misura</h3>
-            <ul class="ps-list">
-              <li>Analisi flussi prima dello strumento (ordini, magazzino, clienti).</li>
-              <li>Soluzioni scalabili da WooCommerce a ERP/CRM modulari come Odoo.</li>
-            </ul>
-          </article>
-
-          <article id="intervento-4" class="card">
-            <p class="card-kicker">03.4 // DOCUMENTI, DATI &amp; MAPPE</p>
-            <h3>Ordine Documentale, Verifiche &amp; Sicurezza</h3>
-            <ul class="ps-list">
-              <li>Riordino archivi PDF, knowledge base Obsidian e fogli di controllo.</li>
-              <li>Metadati EXIF/PDF, SHA-256, ambienti isolati (VM/Docker) e mappe QGIS.</li>
-            </ul>
-          </article>
-
-          <article id="intervento-5" class="card card-span-2">
-            <p class="card-kicker">03.5 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</p>
-            <h3>Gestione Operativa, Manuali &amp; Supporto Pratico</h3>
-            <ul class="ps-list">
-              <li>Oltre 20 anni di direzione operativa, logistica, docenza ICT e guide SOP.</li>
-              <li>Torino e cintura (patenti A/B, automunito), remoto, trasferte e supporto reti/IoT.</li>
-            </ul>
-          </article>
-        </div>
-
-        <div style="margin-top: var(--space-5); display:flex; flex-wrap:wrap; gap:0.75rem;">
-          <a href="aree-intervento.html" class="btn btn-primary">Scopri di più &rarr;</a>
         </div>
       </div>
     </section>
@@ -344,21 +282,17 @@
       </div>
     </aside>
 
-    <!-- 03 — PROGETTI REALI (2 CARD COMPATTE CON LINK) -->
+    <!-- 03 — PROGETTI & APPLICATIVI (2 CARD COMPATTE CON LINK) -->
     <section id="progetti" class="dossier-section" aria-labelledby="progetti-heading">
       <div class="container">
         <header class="section-header">
-          <span class="section-kicker">04 // PROGETTI REALI</span>
-          <h2 id="progetti-heading" class="section-title">Progetti &amp; Applicativi</h2>
-          <p class="section-lead">
-            Due progetti chiave accessibili direttamente tramite collegamento.
-          </p>
+          <span id="progetti-heading" class="section-kicker">03 // PROGETTI &amp; APPLICATIVI</span>
         </header>
 
         <div class="cards-grid-2">
           <a href="https://github.com/chrisis76" target="_blank" rel="noopener noreferrer" class="card card-link">
             <div>
-              <p class="card-kicker">PRJ-01 // CARTOGRAFIA &amp; WEB APP</p>
+              <p class="card-kicker">03.1 // CARTOGRAFIA &amp; WEB APP</p>
               <h3>App Nautikos — Carteggio Didattico</h3>
               <p>Simulatore di carteggio grafico nautico a scopo didattico (Web / Flutter), dataset JSON e pipeline Python OCR/AI.</p>
             </div>
@@ -367,7 +301,7 @@
 
           <a href="apps/exif-inspector/index.html" class="card card-link">
             <div>
-              <p class="card-kicker">PRJ-02 // DOSSIER &amp; ARCHITETTURA CLIENT-SIDE</p>
+              <p class="card-kicker">03.2 // DOSSIER &amp; ARCHITETTURA CLIENT-SIDE</p>
               <h3>Ispettore Completo Reperti &amp; Geotagging EXIF</h3>
               <p>Strumento esteso per caricare file locali, scrivere coordinate GPS EXIF nei JPEG, bonificare immagini ed esportare schede sidecar.</p>
             </div>
@@ -377,37 +311,18 @@
       </div>
     </section>
 
-    <!-- CITAZIONE 02 (Filigrana gigante Baffi di Poirot & Nodi Logici) -->
-    <aside id="nota-02" class="quote-band" aria-label="Nota su logica e formazione">
-      <svg class="quote-watermark quote-watermark--left" viewBox="0 0 140 120" aria-hidden="true">
-        <path d="M70 64c-8-14-24-17-38-6-9 7-15 6-19 2 6 15 21 21 36 15 8-3 15-3 21 0 6-3 13-3 21 0 15 6 30 0 36-15-4 4-10 5-19-2-14-11-30-8-38 6z" stroke-width="2.2"/>
-        <circle cx="32" cy="30" r="6"/>
-        <circle cx="70" cy="22" r="6"/>
-        <circle cx="108" cy="30" r="6"/>
-        <path d="M38 29l26-6M76 23l26 6" stroke-dasharray="3 3"/>
-        <path d="M22 95h96" stroke-dasharray="2 5"/>
-      </svg>
-      <div class="container quote-band-inner">
-        <span class="quote-band-mark">LOGICA &amp; FORMAZIONE // NOTA 02</span>
-        <blockquote class="quote-band-text">
-          &laquo;La memoria ha un limite, ma la logica non ha scadenza.&raquo;
-        </blockquote>
-      </div>
-    </aside>
-
-    <!-- 04 — CONTATTI OPSEC -->
+    <!-- 04 — CONTATTI -->
     <section id="contatti" class="dossier-section" aria-labelledby="contatti-heading">
       <div class="container">
         <header class="section-header">
-          <span class="section-kicker">05 // CONTATTI &amp; OPSEC</span>
-          <h2 id="contatti-heading" class="section-title">Contatti</h2>
-          <p class="section-lead">
-            Nessun indirizzo email o numero di telefono esposto in chiaro nel codice pubblico.
-          </p>
+          <span id="contatti-heading" class="section-kicker">04 // CONTATTI</span>
         </header>
 
         <article class="card" style="max-width: 720px;">
-          <p class="card-kicker">CANALE PROTETTO // ZERO EMAIL IN CHIARO</p>
+          <div class="status-badge" style="margin-bottom: 0.85rem;">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>DISPONIBILE - TORINO | PIEMONTE | REMOTO</span>
+          </div>
           <h3>Invia un Messaggio</h3>
           <form name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
             <input type="hidden" name="form-name" value="contatti">
@@ -432,7 +347,7 @@
 
             <button type="submit" class="btn btn-primary">Invia Richiesta</button>
             <p id="form-feedback" class="form-note" role="status" aria-live="polite">
-              Modulo predisposto per Netlify Forms con campo antispam honeypot e zero tracker di terze parti.
+              Informativa privacy: i recapiti e i messaggi inviati tramite questo modulo saranno utilizzati esclusivamente per uso interno di risposta alla richiesta e non verranno ceduti a terzi.
             </p>
           </form>
         </article>

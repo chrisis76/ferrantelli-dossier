@@ -169,12 +169,10 @@ function initSmartHeroAndNextNav() {
   const stops = [
     { id: "profilo", label: "Profilo" },
     { id: "soluzioni-ai", label: "01 Soluzioni AI" },
-    { id: "aree-banner", label: "02 Panoramica" },
-    { id: "interventi", label: "03 Interventi" },
+    { id: "interventi", label: "02 Interventi" },
     { id: "nota-01", label: "Nota 01" },
-    { id: "progetti", label: "04 Progetti" },
-    { id: "nota-02", label: "Nota 02" },
-    { id: "contatti", label: "05 Contatti" },
+    { id: "progetti", label: "03 Progetti" },
+    { id: "contatti", label: "04 Contatti" },
   ]
     .map((s) => ({ ...s, el: getFocusElement(s.id) }))
     .filter((s) => s.el);
