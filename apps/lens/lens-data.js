@@ -259,7 +259,7 @@ export const LENS_PERSPECTIVES = {
               "QGIS, OpenStreetMap e Google Earth Pro per cartografia e coordinate GPS.",
               "OSINT open source (Sherlock, Maigret, Google Dorks) e distro dedicate (CSI Linux, Trace Labs, CAINE, Kali).",
             ],
-            cta: { label: "Apri EXIF & ELA Inspector →", href: "../exif-inspector/index.html#confronto" },
+            cta: { label: "Apri Ispettore File →", href: "../exif-inspector/index.html" },
             leaves: [
               { shortLabel: "Exif/Autopsy", title: "ExifTool, Metadati PDF/Foto & ELA", color: "#1E3A8A", weight: 1.2, status: "upgrading", note: "Analisi metadati foto/PDF (ExifTool, MAT2), controllo date reali, duplicati e impronte SHA-256 (utile anche per studi professionali e archivi), ELA e logica Autopsy." },
               { shortLabel: "QGIS/Mappe", title: "QGIS & Cartografia", color: "#0284C7", weight: 1.2, status: "operativo", note: "Cartografia open source con QGIS, OpenStreetMap, Google Earth Pro e tracciati GPS." },
@@ -960,7 +960,7 @@ export const LENS_PERSPECTIVES = {
           "Second Brain AI & Dashboard per interrogare archivi, confrontare versioni e generare report e slide.",
           "Controllo date reali, duplicati, SHA-256, metadati EXIF/PDF, ELA, ambienti isolati (VM/Docker) e mappe QGIS.",
         ],
-        cta: { label: "Apri EXIF & ELA →", href: "../exif-inspector/index.html#confronto" },
+        cta: { label: "Apri Ispettore File →", href: "../exif-inspector/index.html" },
         leaves: [
           { shortLabel: "Ordine PDF", title: "Riordino Archivi PDF, Studi & Obsidian", color: "#0891B2", weight: 1.35, status: "operativo", note: "Sistemazione di cartelle clienti con decine di PDF/versioni simili e knowledge base ordinate in Obsidian." },
           { shortLabel: "Second Brain", title: "Second Brain, Dashboard & Slide AI", color: "#14B8A6", weight: 1.35, status: "operativo", note: "Usare l'AI (Antigravity, Claude) sugli archivi per estrarre sintesi, report grafici, slide e dashboard." },

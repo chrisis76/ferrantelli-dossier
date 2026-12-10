@@ -1,14 +1,14 @@
 # 08 — Matrice di Allineamento Contenuti (`Cosa vuoi realizzare?` ↔ `Mappa Competenze` ↔ Home)
 
-Documento di controllo (*Docs-as-Code*) per verificare la coerenza tra le due prospettive di **Dossier Donut** (`apps/lens/lens-data.js`), ora integrato direttamente nella Sezione `01 // AREE DI INTERVENTO` di `index.html`, e le altre sezioni del sito:
-- **Vista 01 (`settori` — Default):** `01 // Cosa vuoi realizzare?` (6 obiettivi trasversali a 2 livelli: *Sito Web*, *E-commerce*, *App & Tool*, *Ufficio & AI*, *Gestionale*, *Archivi & Dati*);
-- **Vista 02 (`competenze`):** `02 // Mappa Competenze` (mappa analitica completa a 3–4 livelli: strumenti, titoli, certificazioni, mobilità, cultura).
+Documento di controllo (*Docs-as-Code*) per verificare la coerenza tra le due prospettive di **Dossier Donut** (`apps/lens/lens-data.js`), ora integrato in modalità zero-scroll nella Sezione `01 // DOSSIER DONUT` (`#donut-section`) di `index.html`, e le altre sezioni del sito (`02 // AREE DI INTERVENTO` `#interventi`, `03 // LABORATORIO`, `04 // TITOLI & FORMAZIONE`, `05 // PERCORSO PROFESSIONALE`, `06 // CONTATTI & OPSEC`):
+- **Vista 01.1 (`settori` — Default):** `01.1 Cosa ti serve?` (6 obiettivi trasversali a 2 livelli: *Sito Web*, *E-commerce*, *App & Tool*, *Ufficio & AI*, *Gestionale*, *Archivi & Dati*);
+- **Vista 01.2 (`competenze`):** `01.2 Competenze` (mappa analitica completa a 3–4 livelli: strumenti, titoli, certificazioni, mobilità, cultura).
 
-> **Archivio storico:** i testi delle 5 card statiche precedentemente in `#interventi` sono conservati in `_private/archivio-testi-home.md`.
+> **Archivio storico:** i testi di `#detail-panel` ("Dossier Panoramica", rimosso dalla Home per mantenere il Donut zero-scroll) e gli storici della Home sono conservati in `_private/archivio-testi-home.md`.
 
 ---
 
-## 1. Mappa Trasversale (`01 // Cosa vuoi realizzare?` → `02 // Mappa Competenze`)
+## 1. Mappa Trasversale (`01.1 Cosa ti serve?` → `01.2 Competenze`)
 
 | Obiettivo (`settori`, Livello 1) | Pilastri trasversali (Livello 2) | Aree coperte in `Mappa Competenze` (`competenze`) |
 | :--- | :--- | :--- |
@@ -25,6 +25,6 @@ Documento di controllo (*Docs-as-Code*) per verificare la coerenza tra le due pr
 
 - **Gap sentinella intenzionale (per demo live di `dossier-sync-audit`):**
   - **LLM Locali (`Ollama` / `Google Colab`)** — presente in `competenze` (`llm-locali-colab`), lasciato volutamente fuori da `settori`.
-- **Omissioni intenzionali in `01 // Cosa vuoi realizzare?`:**
-  - *Cultura, Autori, Film, Serie TV, YouTube, Hobby* (restano solo in `02 // Mappa Competenze`);
-  - *Direzione operativa 20+ anni, Mobilità Torino/Trasferte/Patenti A-B e Reti/IoT* (restano in `02 // Mappa Competenze`, nella Scheda Identità Avatar e in `percorso.html`).
+- **Omissioni intenzionali in `01.1 Cosa ti serve?`:**
+  - *Cultura, Autori, Film, Serie TV, YouTube, Hobby* (restano solo in `01.2 Competenze`);
+  - *Direzione operativa 20+ anni, Mobilità Torino/Trasferte/Patenti A-B e Reti/IoT* (restano in `01.2 Competenze`, nella Scheda Identità Avatar, in `02.5` e in `percorso.html`).

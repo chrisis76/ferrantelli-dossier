@@ -359,7 +359,14 @@ function renderQuickNote() {
   if (!box) return;
   const persp = getCurrentPerspective();
   const node = getCurrentNode();
-  const jumpLink = `<a href="#detail-panel" class="jump-dossier-link">Leggi scheda Dossier completa &darr;</a>`;
+
+  const resolveAppHref = (href) => {
+    if (!href) return "#";
+    if (href.startsWith("../") && document.body?.dataset.lensStandalone !== "true") {
+      return `apps/${href.slice(3)}`;
+    }
+    return href;
+  };
 
   if (isLeafLevel()) {
     const activeLeaves = isFlatGroupMode() ? getFlatLeaves() : node.leaves;
@@ -394,7 +401,6 @@ function renderQuickNote() {
       ${mediaHtml}
       <p class="quick-note-text">${escapeHtml(leaf.note)}</p>
       ${extLink}
-      ${jumpLink}
     `;
     const avatarImg = box.querySelector(".leaf-avatar img");
     if (avatarImg) {
@@ -410,13 +416,17 @@ function renderQuickNote() {
 
   if (node) {
     box.style.borderLeftColor = node.color;
+    const fullText = node.description || node.summary || "";
+    const ctaHtml = node.cta
+      ? `<div style="margin-top:0.65rem;"><a href="${resolveAppHref(node.cta.href)}" class="btn btn-primary btn-mono" style="padding:0.35rem 0.7rem; font-size:0.75rem;">${escapeHtml(node.cta.label)}</a></div>`
+      : "";
     box.innerHTML = `
       <div class="quick-note-head">
         <span class="quick-note-title">${escapeHtml(node.title)}</span>
         ${renderStatusPill(node.status)}
       </div>
-      <p class="quick-note-text">${escapeHtml(node.summary || node.description || "")}</p>
-      ${jumpLink}
+      <p class="quick-note-text">${escapeHtml(fullText)}</p>
+      ${ctaHtml}
     `;
     return;
   }

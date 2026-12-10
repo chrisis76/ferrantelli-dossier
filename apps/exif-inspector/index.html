@@ -3,37 +3,137 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ispettore Metadati EXIF, SHA-256 &amp; Confronto ELA — Christian Ferrantelli</title>
-  <meta name="description" content="Micro-app client-side privacy-first per calcolare impronte SHA-256, leggere metadati EXIF JPEG, generare mappe ELA (Error Level Analysis) e confrontare due foto (originale vs modificata) nel browser.">
+  <title>Verifica Allegati del Dossier &amp; Fascicolazione — Christian Ferrantelli</title>
+  <meta name="description" content="Strumento client-side applicato ai veri allegati del Dossier Ferrantelli: verifica SHA-256, analisi ELA su documento con oscuramenti OPSEC, estrazione competenze da CV e attestati PDF, e regole di fascicolazione automatica.">
   <meta name="robots" content="index, follow">
   <link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
   <link rel="stylesheet" href="../../css/tokens.css">
   <link rel="stylesheet" href="../../css/style.css">
   <style>
-    .mode-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2);
+    .exhibits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
       margin-bottom: var(--space-5);
     }
-    .mode-tab.is-active {
-      background: var(--accent);
+    @media (min-width: 768px) {
+      .exhibits-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (min-width: 1024px) {
+      .exhibits-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    .exhibit-card {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-4);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .exhibit-card:hover,
+    .exhibit-card.is-active {
       border-color: var(--accent);
-      color: #FFFFFF;
+      background: var(--accent-soft);
+      transform: translateY(-1px);
+    }
+    .exhibit-code {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .exhibit-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text-primary);
+    }
+    .exhibit-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
     }
     .drop-zone {
       border: 2px dashed var(--border-strong);
       border-radius: var(--radius-lg);
       background: var(--bg-surface);
-      padding: var(--space-8) var(--space-5);
+      padding: var(--space-5);
       text-align: center;
       cursor: pointer;
       transition: border-color var(--transition-fast), background-color var(--transition-fast);
+      margin-bottom: var(--space-5);
     }
     .drop-zone.is-dragover,
     .drop-zone:hover {
       border-color: var(--accent);
       background: var(--accent-soft);
+    }
+    .skills-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+    }
+    .skill-chip {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+    }
+    .filing-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5);
+      margin-top: var(--space-5);
+    }
+    .filing-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-4);
+    }
+    @media (min-width: 768px) {
+      .filing-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .filing-field {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: var(--space-3) var(--space-4);
+    }
+    .filing-field-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 0.35rem;
+    }
+    .filing-field-value {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+    .filing-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: var(--space-4);
     }
     .hash-box {
       display: flex;
@@ -48,21 +148,23 @@
       font-family: var(--font-mono);
       font-size: 0.8rem;
       word-break: break-all;
+      margin-top: var(--space-4);
     }
     .meta-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     .meta-table th,
     .meta-table td {
       text-align: left;
-      padding: 0.6rem 0.7rem;
+      padding: 0.55rem 0.65rem;
       border-bottom: 1px solid var(--border-default);
       vertical-align: top;
+      word-break: break-word;
     }
     .meta-table th {
-      width: 34%;
+      width: 38%;
       color: var(--text-secondary);
       font-weight: 600;
     }
@@ -70,7 +172,7 @@
       padding: var(--space-4);
       border-radius: var(--radius-md);
       border: 1px solid var(--border-default);
-      margin-bottom: var(--space-5);
+      margin-top: var(--space-4);
       font-size: 0.92rem;
     }
     .alert-warn {
@@ -83,7 +185,6 @@
       border-color: var(--status-ok);
       color: var(--text-primary);
     }
-    .ela-grid,
     .result-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -91,30 +192,45 @@
       margin-top: var(--space-5);
     }
     @media (min-width: 768px) {
-      .ela-grid,
       .result-grid {
         grid-template-columns: 1fr 1fr;
       }
     }
     .img-frame {
       width: 100%;
-      max-height: 300px;
+      max-height: 280px;
       object-fit: contain;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-default);
       background: #0B1220;
       display: block;
     }
-    .compare-inputs {
+    .geotag-form {
       display: grid;
       grid-template-columns: 1fr;
-      gap: var(--space-4);
-      margin-bottom: var(--space-5);
+      gap: 0.75rem;
+      margin-top: 0.85rem;
     }
-    @media (min-width: 768px) {
-      .compare-inputs {
-        grid-template-columns: 1fr 1fr;
+    @media (min-width: 640px) {
+      .geotag-form {
+        grid-template-columns: repeat(3, 1fr);
       }
+    }
+    .geotag-input {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+    .geotag-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
     }
   </style>
 </head>
@@ -125,153 +241,205 @@
     <div class="container header-inner">
       <a href="../../index.html" class="brand">
         <span class="brand-code">TOOL 01</span>
-        <span>EXIF · SHA-256 · ELA Forensics</span>
+        <span>Allegati &amp; Verifica Dossier</span>
       </a>
       <div class="header-actions">
         <a href="../../index.html#laboratorio" class="btn btn-mono">&larr; Torna al Dossier</a>
-        <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Attiva tema scuro" aria-pressed="false">Tema scuro</button>
+        <button type="button" id="theme-toggle" class="btn btn-mono" aria-label="Attiva Stile Futuro" aria-pressed="false">Stile Futuro</button>
       </div>
     </div>
   </header>
 
   <main id="main-content" class="container dossier-section">
     <header class="section-header">
-      <span class="section-kicker">MICRO-APP CLIENT-SIDE // 0 UPLOAD · ZERO LIBRERIE ESTERNE</span>
-      <h1 class="section-title">Ispettore Metadati EXIF, Hash SHA-256 &amp; Confronto ELA</h1>
+      <span class="section-kicker">DOSSIER FERRANTELLI // VERIFICA REPERTI &amp; ESTRAZIONE CLIENT-SIDE</span>
+      <h1 class="section-title">Verifica Allegati del Dossier &amp; Fascicolazione</h1>
       <p class="section-lead">
-        Analizza un singolo file oppure <strong>confronta due foto (originale vs ritoccata/AI)</strong> tramite metadati EXIF, impronta <strong>SHA-256</strong> e mappa visiva <strong>ELA (Error Level Analysis)</strong>. Elaborazione 100% locale nel browser.
-      </p>
-      <p class="form-note" style="margin-top:0.4rem;">
-        <strong>Nota metodologica:</strong> strumento a scopo dimostrativo. L'ELA e i metadati EXIF forniscono indicatori tecnici preliminari e non sostituiscono perizie o software forensi professionali.
+        Seleziona un <strong>allegato reale del mio Dossier</strong> (CV, attestati ufficiali, documento oscurato o foto d'archivio) per verificarne integrità <strong>SHA-256</strong>, analisi visiva <strong>ELA</strong>, estrazione automatica di <strong>competenze dai PDF</strong> e regola di archiviazione. Tutto elaborato al 100% nel browser.
       </p>
     </header>
 
-    <div class="mode-tabs" role="tablist" aria-label="Modalità di analisi">
-      <button type="button" id="tab-single" class="btn btn-mono mode-tab is-active" role="tab" aria-selected="true">
-        01 // Analisi File Singolo + ELA
-      </button>
-      <button type="button" id="tab-compare" class="btn btn-mono mode-tab" role="tab" aria-selected="false">
-        02 // Confronto 2 Foto (Originale vs Alterata)
-      </button>
-    </div>
+    <section aria-label="Allegati reali del Dossier Ferrantelli">
+      <div class="exhibits-grid" id="exhibits-grid">
+        <button type="button" class="exhibit-card" data-exhibit="cv">
+          <span class="exhibit-code">REPERTO A // PDF TESTUALE</span>
+          <span class="exhibit-title">CV Christian Ferrantelli (Tech)</span>
+          <span class="exhibit-desc">Estrae in diretta le competenze dal testo PDF compresso, calcola SHA-256 e propone la fascicolazione.</span>
+        </button>
 
-    <!-- PANNELLO 1: ANALISI SINGOLA -->
-    <section id="panel-single" role="tabpanel">
-      <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Seleziona o trascina un file da analizzare">
-        <p class="mono" style="margin:0 0 0.5rem 0; color:var(--accent); font-weight:600;">[ TRASCINA UN FILE QUI OPPURE CLICCA PER SELEZIONARE ]</p>
-        <p style="margin:0; color:var(--text-secondary); font-size:0.9rem;">
-          SHA-256 su qualsiasi file + parser EXIF JPEG + analisi ELA locale · Zero invio dati in rete
-        </p>
-        <input type="file" id="file-input" class="sr-only">
+        <button type="button" class="exhibit-card" data-exhibit="id-redacted">
+          <span class="exhibit-code">REPERTO B // IMMAGINE + ELA</span>
+          <span class="exhibit-title">Documento con Oscuramenti OPSEC</span>
+          <span class="exhibit-desc">La mappa ELA evidenzia le aree oscurate come intervento grafico intenzionale di tutela dati.</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="tsm">
+          <span class="exhibit-code">REPERTO C // ATTESTATO IFTS (2 PAG.)</span>
+          <span class="exhibit-title">Attestato TSM (Sistemi Multimediali)</span>
+          <span class="exhibit-desc">Verifica integrità PDF e indice materie (C, Reti, Elettronica, Web/E-Commerce).</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="cambridge">
+          <span class="exhibit-code">REPERTO D // LINGUA INGLESE (1 PAG.)</span>
+          <span class="exhibit-title">Cambridge Level 2 (PET · B1)</span>
+          <span class="exhibit-desc">Certificazione linguistica internazionale, struttura PDF e SHA-256.</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="diploma">
+          <span class="exhibit-code">REPERTO E // TITOLO DI STUDIO</span>
+          <span class="exhibit-title">Diploma Maturità Scientifica</span>
+          <span class="exhibit-desc">Controllo hash SHA-256 e classificazione in archivio titoli nazionali.</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="foto-cesana">
+          <span class="exhibit-code">REPERTO F // GPS · CESANA (PIEMONTE)</span>
+          <span class="exhibit-title">Montagna &amp; Fiume con Cane</span>
+          <span class="exhibit-desc">Coordinate GPS su Cesana Torinese e data reale 2019.</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="foto-calvi">
+          <span class="exhibit-code">REPERTO G // GPS · CALVI (CORSICA)</span>
+          <span class="exhibit-title">Cascata · Calvi (Corsica)</span>
+          <span class="exhibit-desc">Coordinate GPS su Calvi (Corsica) e data agosto 2015.</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="foto-cane-riva">
+          <span class="exhibit-code">REPERTO H // GPS · RIVA P. CHIERI (A)</span>
+          <span class="exhibit-title">Cane su Muro · Riva p. Chieri</span>
+          <span class="exhibit-desc">Coordinate GPS su Riva presso Chieri (punto A) e data 2026.</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="foto-camicia-riva">
+          <span class="exhibit-code">REPERTO I // GPS · RIVA P. CHIERI (B)</span>
+          <span class="exhibit-title">Ritratto Camicia Bianca · Riva p. Chieri</span>
+          <span class="exhibit-desc">Coordinate GPS distinte su Riva presso Chieri (punto B).</span>
+        </button>
+
+        <button type="button" class="exhibit-card" data-exhibit="foto-hero-nogps">
+          <span class="exhibit-code">REPERTO L // SENZA GPS (DA GEOTAGGARE)</span>
+          <span class="exhibit-title">Banner Dossier · Senza GPS</span>
+          <span class="exhibit-desc">Priva di GPS: aggiungi o testa le coordinate direttamente dall'app.</span>
+        </button>
       </div>
-
-      <section id="results" hidden aria-live="polite" style="margin-top:1.75rem;">
-        <div id="privacy-alert" class="alert-box alert-ok"></div>
-
-        <article class="card">
-          <p class="card-kicker">IMPRONTA CRITTOGRAFICA DI INTEGRITÀ</p>
-          <h3>SHA-256 (Web Crypto API)</h3>
-          <div class="hash-box">
-            <code id="sha256-value">Calcolo in corso...</code>
-            <button type="button" id="copy-hash-btn" class="btn btn-mono">Copia SHA-256</button>
-          </div>
-        </article>
-
-        <div class="result-grid">
-          <article class="card">
-            <p class="card-kicker">PROPRIETÀ FILE</p>
-            <h3>Metadati Base</h3>
-            <table class="meta-table">
-              <tbody id="file-meta-body"></tbody>
-            </table>
-          </article>
-
-          <article class="card">
-            <p class="card-kicker">PARSER LEGGERO VANILLA JS</p>
-            <h3>Metadati EXIF (JPEG)</h3>
-            <table class="meta-table">
-              <tbody id="exif-meta-body"></tbody>
-            </table>
-          </article>
-        </div>
-
-        <article id="single-ela-card" class="card" hidden style="margin-top:1.5rem;">
-          <p class="card-kicker">FORENSICS VISIVA // CANVAS LOCALE</p>
-          <h3>Originale vs Mappa ELA (Error Level Analysis)</h3>
-          <p style="font-size:0.88rem;">
-            La mappa ELA amplifica le differenze di compressione JPEG (qualità 90%, scala &times;15). Zone ritoccate o rigenerate spesso mostrano un livello di rumore diverso dal resto dell'immagine.
-          </p>
-          <div class="ela-grid">
-            <div>
-              <p class="card-kicker">IMMAGINE ORIGINALE</p>
-              <img id="preview-img" class="img-frame" alt="Anteprima immagine selezionata">
-            </div>
-            <div>
-              <p class="card-kicker">MAPPA ELA (ELABORATA NEL BROWSER)</p>
-              <img id="single-ela-img" class="img-frame" alt="Mappa Error Level Analysis">
-            </div>
-          </div>
-        </article>
-      </section>
     </section>
 
-    <!-- PANNELLO 2: CONFRONTO 2 FOTO (A vs B) -->
-    <section id="panel-compare" role="tabpanel" hidden>
-      <div class="card" style="margin-bottom:1.5rem;">
-        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1rem;">
-          <div>
-            <p class="card-kicker" style="margin:0;">VERIFICA INTEGRITÀ &amp; CRONOLOGIA</p>
-            <h2 style="margin:0.2rem 0 0 0; font-size:1.15rem;">Confronto Affiancato: Foto A vs Foto B</h2>
+    <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Oppure seleziona un file dal tuo dispositivo">
+      <p style="font-weight:600; margin-bottom:0.25rem;">Oppure verifica un tuo file locale (JPG, PNG, WebP, PDF, TXT)</p>
+      <p class="form-note">Nessun upload su server: l'analisi avviene esclusivamente nella memoria del tuo browser.</p>
+      <input type="file" id="file-input" accept="image/*,.pdf,.txt,.md,.csv,.json" hidden>
+    </div>
+
+    <section id="results" aria-live="polite" hidden>
+      <div id="privacy-alert" class="alert-box"></div>
+
+      <article id="extracted-skills-card" class="filing-box" hidden>
+        <span class="card-kicker">ESTRAZIONE CONTENUTI // COMPETENZE &amp; MATERIE RILEVATE</span>
+        <h2 style="margin-top:0.25rem;">Competenze / Voci Estratte dal Documento</h2>
+        <p id="extracted-skills-note" class="form-note" style="margin-top:0.35rem;"></p>
+        <div id="skills-chips" class="skills-chips"></div>
+      </article>
+
+      <article class="filing-box">
+        <span class="card-kicker">AUTOMAZIONE DOCUMENTALE // PROPOSTA DI ARCHIVIAZIONE</span>
+        <h2 style="margin-top:0.25rem;">Regola di Fascicolazione Suggerita</h2>
+
+        <div class="filing-grid">
+          <div class="filing-field">
+            <span class="filing-field-label">Categoria Rilevata</span>
+            <span id="filing-category" class="filing-field-value">—</span>
           </div>
-          <button type="button" id="load-demo-pair-btn" class="btn btn-primary btn-mono">
-            Carica Demo: Foto 3 (Originale) vs Foto 4 (Alterata AI)
-          </button>
+          <div class="filing-field">
+            <span class="filing-field-label">Cartella di Destinazione</span>
+            <span id="filing-folder" class="filing-field-value">—</span>
+          </div>
+          <div class="filing-field" style="grid-column: 1 / -1;">
+            <span class="filing-field-label">Nome File Standardizzato</span>
+            <span id="filing-filename" class="filing-field-value">—</span>
+          </div>
         </div>
 
-        <div class="compare-inputs">
+        <div class="hash-box">
+          <span><strong>SHA-256:</strong> <span id="sha256-value">—</span></span>
+          <button type="button" id="copy-hash-btn" class="btn btn-mono" style="padding:0.3rem 0.6rem; font-size:0.75rem;">Copia SHA-256</button>
+        </div>
+
+        <div class="filing-actions">
+          <button type="button" id="copy-name-btn" class="btn btn-primary btn-mono">Copia Nome Standard</button>
+          <button type="button" id="download-sidecar-btn" class="btn btn-mono">Scarica Scheda Sidecar (.txt)</button>
+          <button type="button" id="download-clean-btn" class="btn btn-mono" hidden>Scarica Immagine Bonificata (0 EXIF)</button>
+          <a id="open-original-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-mono" hidden>Apri Allegato &nearr;</a>
+        </div>
+      </article>
+
+      <article id="geotag-card" class="filing-box" hidden>
+        <span class="card-kicker">SCRITTURA METADATI // GEOTAGGING EXIF CLIENT-SIDE</span>
+        <h2 style="margin-top:0.25rem;">Aggiungi o Aggiorna Coordinate GPS nel JPEG</h2>
+        <p id="geotag-note" class="form-note" style="margin-top:0.35rem;">
+          Utile quando il GPS non prende (es. in grotta o al chiuso): scrive un vero blocco binario <strong>APP1 / EXIF GPS</strong> nel file JPEG senza alterare i pixel.
+        </p>
+
+        <div class="geotag-presets" role="group" aria-label="Preset località">
+          <button type="button" class="btn btn-mono" data-preset-lat="42.2833" data-preset-lon="9.1500" data-preset-label="Grotte / Restonica (Corsica)">Grotte Corsica</button>
+          <button type="button" class="btn btn-mono" data-preset-lat="44.9539" data-preset-lon="6.7942" data-preset-label="Cesana Torinese">Cesana</button>
+          <button type="button" class="btn btn-mono" data-preset-lat="45.0703" data-preset-lon="7.6869" data-preset-label="Torino Centro">Torino</button>
+          <button type="button" class="btn btn-mono" data-preset-lat="44.9875" data-preset-lon="7.8719" data-preset-label="Riva presso Chieri">Riva p. Chieri</button>
+        </div>
+
+        <div class="geotag-form">
           <div>
-            <label class="form-label" for="compare-file-a">Foto A (es. Originale di riferimento)</label>
-            <input type="file" id="compare-file-a" accept="image/*" class="form-control">
+            <label for="geo-lat" class="filing-field-label">Latitudine</label>
+            <input id="geo-lat" type="number" step="0.0001" class="geotag-input" value="42.2833">
           </div>
           <div>
-            <label class="form-label" for="compare-file-b">Foto B (es. Reperto reperito da terzi)</label>
-            <input type="file" id="compare-file-b" accept="image/*" class="form-control">
+            <label for="geo-lon" class="filing-field-label">Longitudine</label>
+            <input id="geo-lon" type="number" step="0.0001" class="geotag-input" value="9.1500">
+          </div>
+          <div>
+            <label for="geo-place" class="filing-field-label">Luogo / Etichetta EXIF</label>
+            <input id="geo-place" type="text" class="geotag-input" value="Grotte / Corsica">
           </div>
         </div>
-      </div>
 
-      <section id="compare-results" hidden aria-live="polite">
-        <div id="compare-verdict" class="alert-box alert-warn"></div>
+        <div class="filing-actions">
+          <button type="button" id="apply-geotag-btn" class="btn btn-primary btn-mono">Applica GPS al JPEG &amp; Rianalizza</button>
+          <button type="button" id="download-geotagged-btn" class="btn btn-mono" hidden>Scarica JPEG Geotaggato</button>
+        </div>
+      </article>
 
+      <div class="result-grid">
         <article class="card">
-          <p class="card-kicker">TABELLA COMPARATIVA METADATI &amp; INTEGRITÀ</p>
-          <h3>Riscontro Tecnico Foto A vs Foto B</h3>
+          <span class="card-kicker">01 // PROPRIETÀ FILE</span>
+          <h3>Identità &amp; Stato Tecnico</h3>
           <table class="meta-table">
-            <thead>
-              <tr>
-                <th>Parametro</th>
-                <th id="th-name-a">Foto A</th>
-                <th id="th-name-b">Foto B</th>
-              </tr>
-            </thead>
-            <tbody id="compare-table-body"></tbody>
+            <tbody id="file-meta-body"></tbody>
           </table>
         </article>
 
-        <div class="ela-grid">
-          <article class="card">
-            <p class="card-kicker">FOTO A — ORIGINALE &amp; MAPPA ELA</p>
-            <img id="cmp-img-a" class="img-frame" alt="Foto A" style="margin-bottom:0.75rem;">
-            <img id="cmp-ela-a" class="img-frame" alt="Mappa ELA Foto A">
-          </article>
+        <article class="card">
+          <span class="card-kicker">02 // METADATI INTERNI</span>
+          <h3 id="internal-meta-title">EXIF / Struttura Documento</h3>
+          <table class="meta-table">
+            <tbody id="exif-meta-body"></tbody>
+          </table>
+        </article>
+      </div>
 
-          <article class="card">
-            <p class="card-kicker">FOTO B — ORIGINALE &amp; MAPPA ELA</p>
-            <img id="cmp-img-b" class="img-frame" alt="Foto B" style="margin-bottom:0.75rem;">
-            <img id="cmp-ela-b" class="img-frame" alt="Mappa ELA Foto B">
-          </article>
-        </div>
-      </section>
+      <div id="visual-section" class="result-grid" hidden>
+        <article class="card">
+          <span class="card-kicker">03 // ANTEPRIMA REPERTO</span>
+          <h3>Immagine Analizzata</h3>
+          <img id="preview-img" class="img-frame" alt="Anteprima reperto analizzato">
+        </article>
+
+        <article id="single-ela-card" class="card">
+          <span class="card-kicker">04 // VERIFICA VISIVA ELA</span>
+          <h3>Mappa Error Level Analysis</h3>
+          <p class="form-note" style="margin-bottom:0.75rem;">
+            Evidenzia differenze di compressione o aree ritoccate/oscurate rispetto allo sfondo originale.
+          </p>
+          <img id="single-ela-img" class="img-frame" alt="Mappa Error Level Analysis">
+        </article>
+      </div>
     </section>
   </main>
 

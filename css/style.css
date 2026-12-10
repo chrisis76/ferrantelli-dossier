@@ -1056,13 +1056,16 @@ a:hover {
   grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
   width: 100%;
-  max-width: 400px;
+  max-width: 420px;
 }
 
 .lens-tab {
   white-space: nowrap;
-  padding: 0.45rem 0.5rem;
-  font-size: 0.74rem;
+  padding: 0.45rem 0.55rem;
+  font-size: 0.72rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .lens-tab.is-active {
@@ -1107,10 +1110,9 @@ a:hover {
   align-items: start;
 }
 
-@media (min-width: 900px) {
-  .lens-grid {
-    grid-template-columns: 400px 1fr;
-  }
+.donut-stage--centered {
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .donut-stage {
@@ -1477,12 +1479,15 @@ a:hover {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 640px) {
   .floating-next-btn {
     right: 0.75rem;
     bottom: 0.75rem;
-    padding: 0.45rem 0.72rem;
-    font-size: 0.7rem;
+    padding: 0.5rem 0.72rem;
+    font-size: 0.85rem;
+  }
+  #section-next-label {
+    display: none;
   }
 }
 
@@ -1589,8 +1594,8 @@ a:hover {
   color: #1D4ED8;
 }
 
-/* Alternanza sezioni Home (Stile Dossier · griglia millimetrata + gradiente leggero su 01 Donut, 02 Laboratorio e 04 Percorso) */
-[data-variant="editorial"] #interventi,
+/* Alternanza sezioni Home (Stile Dossier · griglia millimetrata + gradiente leggero su 01 Donut, 03 Laboratorio e 05 Percorso) */
+[data-variant="editorial"] #donut-section,
 [data-variant="editorial"] #laboratorio,
 [data-variant="editorial"] #background {
   background-color: #F8FAFC;
@@ -1681,8 +1686,8 @@ a:hover {
   filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.3));
 }
 
-/* Alternanza sezioni Home (Stile Futuro · matrice blueprint + bagliore ciano su 01 Donut, 02 Laboratorio e 04 Percorso) */
-[data-variant="tech"] #interventi,
+/* Alternanza sezioni Home (Stile Futuro · matrice blueprint + bagliore ciano su 01 Donut, 03 Laboratorio e 05 Percorso) */
+[data-variant="tech"] #donut-section,
 [data-variant="tech"] #laboratorio,
 [data-variant="tech"] #background {
   background-color: #0E1729;
@@ -2038,4 +2043,235 @@ textarea.form-control {
     box-shadow: none;
     break-inside: avoid;
   }
+}
+
+
+/* === FASCICOLO GREZZO & ESTRATTORE DOSSIER (HOME) === */
+.dossier-extract-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: var(--space-4);
+}
+
+.dossier-scanner {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-5);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.dossier-scanner-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.dossier-scanner-log {
+  max-height: 150px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.scanner-line {
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+.scanner-line--ok { color: var(--status-ok); }
+.scanner-line--warn { color: var(--status-warn); }
+
+.fascicolo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+@media (min-width: 640px) {
+  .fascicolo-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .fascicolo-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.fascicolo-card {
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+}
+.fascicolo-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+.fascicolo-code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+}
+.fascicolo-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+.fascicolo-meta {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Sezioni rivelabili: restano sempre nel DOM per SEO/GEO, collassate visivamente prima dell'estrazione */
+.dossier-revealable {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  border-top-width: 0 !important;
+  transition: opacity 0.45s ease;
+}
+.dossier-revealable.is-revealed {
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
+  padding-top: var(--space-8) !important;
+  padding-bottom: var(--space-8) !important;
+  border-top-width: 1px !important;
+}
+
+.exhibit-modal-row {
+  margin-bottom: 0.45rem;
+  font-size: 0.86rem;
+}
+.exhibit-modal-imgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+.exhibit-modal-imgs img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: #0B1220;
+  display: block;
+}
+.exhibit-modal-pre {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem;
+  font-size: 0.76rem;
+  max-height: 190px;
+  overflow: auto;
+  white-space: pre-wrap;
+  margin-top: 0.6rem;
+}
+
+
+/* === BANNER ANIMATO IN SEQUENZA (AREE DI INTERVENTO) === */
+.areas-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-sm);
+}
+
+.areas-banner-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: var(--space-4);
+}
+
+.areas-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.areas-pill:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+
+.areas-pill.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.areas-banner-stage {
+  min-height: 118px;
+  display: flex;
+  align-items: center;
+}
+
+.areas-slide {
+  width: 100%;
+  animation: areasSlideIn 0.35s ease;
+}
+
+.areas-slide h3 {
+  margin: 0.2rem 0 0.45rem;
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+}
+
+.areas-slide p {
+  margin: 0;
+  color: var(--text-secondary);
+  max-width: 72ch;
+}
+
+@keyframes areasSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.areas-banner-progress {
+  margin-top: var(--space-4);
+  height: 3px;
+  background: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.areas-banner-bar {
+  height: 100%;
+  width: 20%;
+  background: var(--accent);
+  transition: width 0.35s ease;
 }

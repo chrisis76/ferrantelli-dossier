@@ -26,7 +26,8 @@ Ogni documento ha una responsabilità precisa per mantenere il progetto leggibil
 | `05` | [`05-seo-geo-ottimizzazione.md`](05-seo-geo-ottimizzazione.md) | Ottimizzazione motori di ricerca (SEO) e ricerca AI (GEO): JSON-LD, `llms.txt`, Core Web Vitals | Attivo |
 | `06` | [`06-ai-workflow-guida.md`](06-ai-workflow-guida.md) | Metodologia di sviluppo AI-assisted, uso delle skill locali e convenzioni Git | Attivo |
 | `07` | [`07-mappa-contenuti-lens.md`](07-mappa-contenuti-lens.md) | Studio e Matrice Master interconnessa dei contenuti di `Dossier Lens` (6 spicchi) | Attivo |
-| `08` | [`08-matrice-allineamento-contenuti.md`](08-matrice-allineamento-contenuti.md) | Matrice granulare di allineamento tra Home (`#interventi`), Lens 01 e Lens 02 | Attivo |
+| `08` | [`08-matrice-allineamento-contenuti.md`](08-matrice-allineamento-contenuti.md) | Matrice granulare di allineamento tra `01 // DOSSIER DONUT` (`#donut-section`), `02 // AREE DI INTERVENTO` (`#interventi`) e le viste `01.1`/`01.2` | Attivo |
+| `09` | [`09-riconcettualizzazione-ai-soluzioni.md`](09-riconcettualizzazione-ai-soluzioni.md) | Piano strategico: nuova Hero orientata al cliente, 5 dimensioni AI (inclusi sviluppo da zero ed editoria/e-book) e formato micro-blog/archivio | Bozza di lavoro |
 
 ---
 

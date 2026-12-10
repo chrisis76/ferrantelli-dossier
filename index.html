@@ -91,9 +91,9 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-wrap">
-        <button type="button" id="avatar-trigger" class="avatar-btn" aria-label="Apri Scheda Identità Dossier di Christian Ferrantelli" aria-haspopup="dialog" aria-controls="photo-modal" title="Apri Scheda Identità Dossier">
+        <a id="avatar-trigger" href="chi-sono.html" class="avatar-btn" aria-label="Apri scheda Chi sono di Christian Ferrantelli" title="Chi sono — Scheda Identità">
           <img src="assets/img/CF_Informale.png" alt="Christian Ferrantelli" width="50" height="50">
-        </button>
+        </a>
         <a href="#profilo" class="brand" aria-label="Christian Ferrantelli — Torna in cima">
           <span>Christian Ferrantelli</span>
           <span class="brand-sub">Dossier</span>
@@ -102,10 +102,11 @@
 
       <nav class="site-nav" aria-label="Navigazione principale">
         <ul class="nav-links">
-          <li><a href="#interventi">01 Interventi</a></li>
-          <li><a href="#laboratorio">02 Laboratorio</a></li>
-          <li><a href="#normativa">03 Formazione</a></li>
-          <li><a href="#background">04 Percorso</a></li>
+          <li><a href="#soluzioni-ai">01 Soluzioni AI</a></li>
+          <li><a href="#aree-banner">02 Panoramica</a></li>
+          <li><a href="#interventi">03 Interventi</a></li>
+          <li><a href="#progetti">04 Progetti</a></li>
+          <li><a href="chi-sono.html">Chi sono</a></li>
           <li><a href="#contatti">05 Contatti</a></li>
         </ul>
 
@@ -134,66 +135,194 @@
 
           <h1 id="hero-heading" class="hero-title">Christian Ferrantelli</h1>
           <p class="hero-payoff">
-            Soluzioni Web, Automazione AI &amp; Sistemi d'Ufficio &nbsp;|&nbsp; Dati &amp; Operatività
+            Siti, App su Misura, Automazione Aziendale &amp; AI Operativa &nbsp;|&nbsp; Dati &amp; Processi
           </p>
           <p class="hero-bio">
-            Unisco esperienza pratica nello sviluppo web, nella gestione di sistemi, CMS e flussi di lavoro automatizzati con AI
-            a oltre vent'anni di direzione operativa. Affronto problemi concreti d'ufficio e digitali — dai siti e gestionali fino a reportistica e supporto sul territorio.
+            Dall'analisi dei flussi d'ufficio alla creazione da zero di siti, app, automazioni e contenuti editoriali con l'AI: soluzioni pratiche per risparmiare tempo, evitare l'uso &ldquo;a tentativi&rdquo; e lavorare con metodo.
           </p>
 
           <div class="hero-cta">
-            <a href="#interventi" class="btn btn-primary">Aree di Intervento</a>
-            <a href="#contatti" class="btn hero-btn-ghost">Contattami &amp; CV</a>
+            <a href="#soluzioni-ai" class="btn btn-primary">Soluzioni AI</a>
+            <a href="#aree-banner" class="btn hero-btn-ghost">Aree di Intervento</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 01 — AREE DI INTERVENTO (VISTA SCHEDE | VISTA DONUT) -->
-    <section id="interventi" class="dossier-section" aria-labelledby="interventi-heading">
+    <!-- 01 — SOLUZIONI & METODO NELL'ERA DELL'AI -->
+    <section id="soluzioni-ai" class="dossier-section" aria-labelledby="soluzioni-ai-heading">
       <div class="container">
         <header class="section-header">
-          <span class="section-kicker">01 // AREE DI INTERVENTO</span>
-          <h2 id="interventi-heading" class="section-title">Cosa Vuoi Realizzare &amp; Mappa Competenze</h2>
+          <span class="section-kicker">01 // SOLUZIONI NELL'ERA DELL'AI</span>
+          <h2 id="soluzioni-ai-heading" class="section-title">Metodo, Costruzione da Zero &amp; Ordine in Azienda</h2>
           <p class="section-lead">
-            Esplora il grafico interattivo a ciambella: scegli un obiettivo concreto in <strong>Cosa vuoi realizzare?</strong> oppure esplora strumenti, titoli e interessi nella <strong>Mappa Competenze</strong>.
+            Spesso il problema non è la mole di lavoro, ma strumenti usati senza metodo: fogli sparsi, copia-incolla ripetitivi o AI usata &ldquo;a tentativi&rdquo; senza regole. Ecco come intervengo:
           </p>
         </header>
 
-        <!-- Vista Donut (direttamente visibile, default su Cosa vuoi realizzare?) -->
-        <div id="interventi-donut-wrap">
-          <div class="lens-top-bar" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
-            <div class="lens-tabs" role="tablist" aria-label="Prospettive Dossier Donut">
-              <button type="button" id="persp-settori" class="btn btn-mono lens-tab is-active" role="tab" aria-selected="true">
-                01 // Cosa vuoi realizzare?
-              </button>
-              <button type="button" id="persp-competenze" class="btn btn-mono lens-tab" role="tab" aria-selected="false">
-                02 // Mappa Competenze
-              </button>
-            </div>
-            <a href="apps/lens/index.html" class="donut-fullscreen-link">Apri Donut a schermo intero &nearr;</a>
+        <div class="cards-grid-2">
+          <article class="card">
+            <p class="card-kicker">01.1 // ANALISI &amp; MAPPATURA OPERATIVA</p>
+            <h3>Capire Prima di Automatizzare</h3>
+            <p>
+              Individuiamo dove si perde tempo tra email, preventivi, PDF e fogli Excel, distinguendo ciò che va risolto con <strong>script Python (0 costi token)</strong> da ciò che richiede davvero l'AI.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">01.2 // COSTRUZIONE DA ZERO (WEB, APP &amp; TOOL)</p>
+            <h3>Siti, Web App &amp; Prototipi su Misura</h3>
+            <p>
+              Progettazione AI-assisted di siti leggeri, micro-app aziendali, dashboard interne e strumenti collegati ai tuoi archivi (anche via MCP), senza software sovradimensionati.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">01.3 // AI IN AZIENDA &amp; AFFIANCAMENTO</p>
+            <h3>Coaching 1-to-1, Second Brain &amp; Privacy</h3>
+            <p>
+              Affiancamento pratico sui file e flussi reali dell'azienda (ufficio, magazzino, CRM), prompt ripetibili, guide operative (SOP) e regole di <strong>Privacy/GDPR</strong> su cosa non caricare sui modelli pubblici.
+            </p>
+          </article>
+
+          <article class="card">
+            <p class="card-kicker">01.4 // EDITORIA, E-BOOK &amp; MEDIA</p>
+            <h3>Contenuti Editoriali &amp; Materiali Digitali</h3>
+            <p>
+              Progettazione e stesura strutturata di <strong>e-book, manuali tecnici, dispense, slide</strong> e generazione di immagini, audio e video curati con supervisione editoriale umana.
+            </p>
+          </article>
+        </div>
+
+        <p class="form-note" style="margin-top: var(--space-4);">
+          <strong>Percorso in 3 passi:</strong> 1. Analisi pratica dei flussi &rarr; 2. Primo prototipo o Quick Win funzionante &rarr; 3. Affiancamento e autonomia del team.
+        </p>
+      </div>
+    </section>
+
+    <!-- 02 — BANNER ANIMATO IN SEQUENZA (AREE DI INTERVENTO) -->
+    <section id="aree-banner" class="dossier-section" aria-labelledby="aree-banner-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">02 // PANORAMICA IN SEQUENZA</span>
+          <h2 id="aree-banner-heading" class="section-title">Cosa Possiamo Fare Insieme</h2>
+          <p class="section-lead">
+            Scorrimento rapido delle 5 aree operative (passa il mouse o tocca un indicatore per fermarti su un ambito).
+          </p>
+        </header>
+
+        <div class="areas-banner" id="areas-banner">
+          <div class="areas-banner-pills" role="tablist" aria-label="Seleziona area di intervento">
+            <button type="button" class="areas-pill is-active" role="tab" aria-selected="true" data-banner-idx="0">01 · Web &amp; App</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="1">02 · AI &amp; Python</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="2">03 · ERP &amp; CRM</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="3">04 · Documenti &amp; Mappe</button>
+            <button type="button" class="areas-pill" role="tab" aria-selected="false" data-banner-idx="4">05 · Operatività</button>
           </div>
 
-          <nav id="lens-breadcrumb" class="lens-breadcrumb" aria-label="Livello corrente"></nav>
+          <div class="areas-banner-stage" aria-live="polite">
+            <article class="areas-slide is-active" data-banner-slide="0">
+              <span class="card-kicker">AREA 01 // WEB, APP &amp; HOSTING</span>
+              <h3>Siti Web, Micro-App &amp; Infrastruttura</h3>
+              <p>Siti leggeri su misura o WordPress, micro-app aziendali senza plugin pesanti, gestione domini/hosting e visibilità SEO/GEO.</p>
+            </article>
 
-          <div class="lens-grid">
-            <section class="donut-stage" aria-label="Grafico Donut interattivo">
-              <div class="donut-svg-wrap">
-                <svg id="donut-svg" class="donut-svg" viewBox="0 0 360 360" role="img" aria-label="Grafico Donut interattivo del profilo"></svg>
-                <div id="donut-center" class="donut-center">
-                  <span id="center-kicker" class="center-kicker">LIVELLO 1</span>
-                  <div id="center-title" class="center-title">Profilo 360°</div>
-                  <button type="button" id="center-back-btn" class="btn btn-mono" style="padding:0.2rem 0.5rem; font-size:0.7rem;" hidden>
-                    &larr; Indietro
-                  </button>
-                </div>
-              </div>
+            <article class="areas-slide" data-banner-slide="1" hidden>
+              <span class="card-kicker">AREA 02 // AI &amp; AUTOMAZIONE</span>
+              <h3>Script Python, MCP, Second Brain &amp; Dashboard</h3>
+              <p>Automazioni Python senza spreco continuo di token AI, agenti collegati via MCP ai file aziendali, dashboard e contenuti media.</p>
+            </article>
 
-              <div id="quick-note-box" class="quick-note-box" aria-live="polite"></div>
-            </section>
+            <article class="areas-slide" data-banner-slide="2" hidden>
+              <span class="card-kicker">AREA 03 // GESTIONALI, ERP &amp; CRM</span>
+              <h3>Gestionali, ERP &amp; CRM su Misura</h3>
+              <p>Analisi dei flussi reali tra ufficio e magazzino prima dello strumento: soluzioni scalabili da WooCommerce fino a Odoo ERP/CRM.</p>
+            </article>
 
-            <section id="detail-panel" class="card detail-panel" aria-live="polite"></section>
+            <article class="areas-slide" data-banner-slide="3" hidden>
+              <span class="card-kicker">AREA 04 // DOCUMENTI, DATI &amp; MAPPE</span>
+              <h3>Ordine Documentale, Verifiche &amp; Sicurezza</h3>
+              <p>Riordino archivi PDF, knowledge base Obsidian, verifica metadati EXIF/SHA-256, ambienti isolati (VM/Docker) e cartografia QGIS.</p>
+            </article>
+
+            <article class="areas-slide" data-banner-slide="4" hidden>
+              <span class="card-kicker">AREA 05 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</span>
+              <h3>Gestione Operativa, Manuali &amp; Supporto Pratico</h3>
+              <p>Oltre 20 anni di direzione operativa, docenza ICT, guide SOP e presidio sul territorio (Torino/cintura, patenti A/B, remoto e trasferte).</p>
+            </article>
           </div>
+
+          <div class="areas-banner-progress" aria-hidden="true">
+            <div id="areas-banner-bar" class="areas-banner-bar"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-5); display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <a href="aree-intervento.html" class="btn btn-primary">Approfondisci &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — AREE DI INTERVENTO (SINTESI CON LINK A PAGINA ESPANSA) -->
+    <section id="interventi" class="dossier-section" aria-labelledby="interventi-heading">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-kicker">03 // AREE DI INTERVENTO</span>
+          <h2 id="interventi-heading" class="section-title">Aree di Intervento</h2>
+          <p class="section-lead">
+            Sintesi degli ambiti operativi e digitali. Apri il dettaglio completo per vedere strumenti, metodi ed esempi applicativi.
+          </p>
+        </header>
+
+        <div class="cards-grid-2">
+          <article id="intervento-1" class="card">
+            <p class="card-kicker">03.1 // WEB, APP &amp; HOSTING</p>
+            <h3>Siti Web, Micro-App &amp; Infrastruttura</h3>
+            <ul class="ps-list">
+              <li>Siti leggeri su misura e CMS (WordPress), domini, hosting e cloud.</li>
+              <li>Micro-app dedicate, SEO/GEO, statistiche Analytics e grafica operativa.</li>
+            </ul>
+          </article>
+
+          <article id="intervento-2" class="card">
+            <p class="card-kicker">03.2 // AI &amp; AUTOMAZIONE</p>
+            <h3>Script Python, MCP, Second Brain &amp; Dashboard</h3>
+            <ul class="ps-list">
+              <li>Script Python su misura senza spreco continuo di token AI.</li>
+              <li>Workflow MCP, Second Brain, report/slide, dashboard e contenuti media AI.</li>
+            </ul>
+          </article>
+
+          <article id="intervento-3" class="card">
+            <p class="card-kicker">03.3 // GESTIONALI, ERP &amp; CRM</p>
+            <h3>Gestionali, ERP &amp; CRM su Misura</h3>
+            <ul class="ps-list">
+              <li>Analisi flussi prima dello strumento (ordini, magazzino, clienti).</li>
+              <li>Soluzioni scalabili da WooCommerce a ERP/CRM modulari come Odoo.</li>
+            </ul>
+          </article>
+
+          <article id="intervento-4" class="card">
+            <p class="card-kicker">03.4 // DOCUMENTI, DATI &amp; MAPPE</p>
+            <h3>Ordine Documentale, Verifiche &amp; Sicurezza</h3>
+            <ul class="ps-list">
+              <li>Riordino archivi PDF, knowledge base Obsidian e fogli di controllo.</li>
+              <li>Metadati EXIF/PDF, SHA-256, ambienti isolati (VM/Docker) e mappe QGIS.</li>
+            </ul>
+          </article>
+
+          <article id="intervento-5" class="card card-span-2">
+            <p class="card-kicker">03.5 // OPERATIVITÀ, FORMAZIONE &amp; TERRITORIO</p>
+            <h3>Gestione Operativa, Manuali &amp; Supporto Pratico</h3>
+            <ul class="ps-list">
+              <li>Oltre 20 anni di direzione operativa, logistica, docenza ICT e guide SOP.</li>
+              <li>Torino e cintura (patenti A/B, automunito), remoto, trasferte e supporto reti/IoT.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div style="margin-top: var(--space-5); display:flex; flex-wrap:wrap; gap:0.75rem;">
+          <a href="aree-intervento.html" class="btn btn-primary">Scopri di più &rarr;</a>
         </div>
       </div>
     </section>
@@ -215,143 +344,35 @@
       </div>
     </aside>
 
-    <!-- 03 — LABORATORIO, MICRO-APP & PROGETTI -->
-    <section id="laboratorio" class="dossier-section" aria-labelledby="laboratorio-heading">
+    <!-- 03 — PROGETTI REALI (2 CARD COMPATTE CON LINK) -->
+    <section id="progetti" class="dossier-section" aria-labelledby="progetti-heading">
       <div class="container">
         <header class="section-header">
-          <span class="section-kicker">02 // LABORATORIO &amp; FASCICOLI PROGETTO</span>
-          <h2 id="laboratorio-heading" class="section-title">Micro-App Client-Side &amp; Progetti Reali</h2>
+          <span class="section-kicker">04 // PROGETTI REALI</span>
+          <h2 id="progetti-heading" class="section-title">Progetti &amp; Applicativi</h2>
           <p class="section-lead">
-            Strumenti funzionanti al 100% nel browser (zero upload su server esterni) affiancati ai miei progetti software e di automazione.
+            Due progetti chiave accessibili direttamente tramite collegamento.
           </p>
         </header>
 
-        <div class="lab-carousel-nav" aria-label="Seleziona app o progetto">
-          <div class="lab-tabs" role="tablist" aria-label="App e progetti del laboratorio">
-            <button type="button" class="lab-tab is-active" role="tab" aria-selected="true" data-lab-idx="0">01 · EXIF &amp; ELA</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-idx="1">02 · Report Builder</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-idx="2">03 · App Nautikos</button>
-            <button type="button" class="lab-tab" role="tab" aria-selected="false" data-lab-idx="3">04 · Dossier &amp; CLI</button>
-          </div>
-          <div class="lab-arrows">
-            <button type="button" id="lab-prev" class="btn btn-mono" aria-label="Progetto precedente" style="padding:0.35rem 0.65rem;">&larr;</button>
-            <span id="lab-counter" class="lab-counter" aria-live="polite">1 / 4</span>
-            <button type="button" id="lab-next" class="btn btn-mono" aria-label="Progetto successivo" style="padding:0.35rem 0.65rem;">&rarr;</button>
-          </div>
-        </div>
-
-        <div id="lab-track" class="lab-track" aria-label="Carosello micro-app e progetti">
-          <!-- Slide 1: EXIF & ELA -->
-          <article class="card lab-card lab-slide" data-lab-slide="0">
-            <div class="lab-slide-header">
-              <div class="lab-meta">
-                <span class="card-kicker">TOOL 01 // INTEGRITÀ &amp; METADATI</span>
-                <span class="badge-phase badge-live">LIVE · CLIENT-SIDE</span>
-              </div>
-              <h3>Ispettore Metadati EXIF, SHA-256 &amp; Confronto ELA</h3>
-            </div>
-            <div class="lab-slide-body">
-              <div class="lab-emblem" aria-hidden="true">
-                <svg viewBox="0 0 48 48">
-                  <rect x="6" y="11" width="36" height="26" rx="4"/>
-                  <path d="M16 11l2.5-4h11L32 11"/>
-                  <circle cx="24" cy="24" r="7.5"/>
-                  <circle cx="24" cy="24" r="3"/>
-                  <path d="M35 17h2M11 31h6M31 31h6"/>
-                </svg>
-              </div>
-              <p>
-                Mini-app locale in Vanilla JS per ispezionare immagini e file: calcola l'impronta <strong>SHA-256</strong>, estrae i metadati <strong>EXIF/GPS</strong>, genera la mappa visiva <strong>ELA (Error Level Analysis)</strong> e confronta due foto (originale vs ritoccata AI) senza inviare nulla in rete.
-              </p>
-            </div>
-            <div class="lab-slide-actions">
-              <a href="apps/exif-inspector/index.html" class="btn btn-primary btn-mono">Apri EXIF &amp; ELA &rarr;</a>
-              <a href="apps/exif-inspector/index.html#confronto" class="btn btn-mono">Confronto 2 Foto &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Slide 2: Report Builder (Sherlock Hat & Pipe SVG) -->
-          <article class="card lab-card lab-slide" data-lab-slide="1">
-            <div class="lab-slide-header">
-              <div class="lab-meta">
-                <span class="card-kicker">TOOL 02 // REPORTISTICA MULTI-FORMATO</span>
-                <span class="badge-phase badge-live">LIVE · CLIENT-SIDE</span>
-              </div>
-              <h3>Generatore di Report Standardizzato</h3>
-            </div>
-            <div class="lab-slide-body">
-              <div class="lab-emblem" aria-hidden="true">
-                <svg viewBox="0 0 48 48">
-                  <!-- Cappello Deerstalker -->
-                  <path d="M11 22c1.5-8 7-13 13-13s11.5 5 13 13"/>
-                  <path d="M7 23c5-2 11-3 17-3s12 1 17 3c-3 2-7 3-17 3s-14-1-17-3z"/>
-                  <path d="M24 9v11"/>
-                  <!-- Pipa curva classica -->
-                  <path d="M12 35c5 0 9 3 14 3 4 0 6-2.5 6-5.5v-2.5h6v3c0 5.5-4.5 9-12 9-6 0-10-3-14-3v-4z"/>
-                  <path d="M35 27c0-2 1.5-2.5 1.5-4.5M38.5 26.5c0-1.5 1-2 1-3.5"/>
-                </svg>
-              </div>
-              <p>
-                Interfaccia dimostrativa per redigere <strong>Relazioni Operative</strong>, <strong>Verifiche Documentali/OSINT</strong> o <strong>Verbali IT</strong> con <strong>più foto per singola osservazione</strong> (da file, smartphone o <strong>webcam PC</strong>), impronte <strong>SHA-256</strong>, stampa PDF impaginata ed export <strong>pacchetto .ZIP</strong>. <em>(Strumento a scopo dimostrativo: non sostituisce software professionali dedicati.)</em>
-              </p>
-            </div>
-            <div class="lab-slide-actions">
-              <a href="apps/report-builder/index.html" class="btn btn-primary btn-mono">Apri Report Builder &rarr;</a>
-            </div>
-          </article>
-
-          <!-- Slide 3: App Nautikos (Logo Ufficiale) -->
-          <article class="card lab-card lab-slide" data-lab-slide="2">
-            <div class="lab-slide-header">
-              <div class="lab-meta">
-                <span class="card-kicker">FASCICOLO PRJ-001 // PROGETTO REALE (2020–OGGI)</span>
-                <span class="badge-phase badge-live">ATTIVO</span>
-              </div>
+        <div class="cards-grid-2">
+          <a href="https://github.com/chrisis76" target="_blank" rel="noopener noreferrer" class="card card-link">
+            <div>
+              <p class="card-kicker">PRJ-01 // CARTOGRAFIA &amp; WEB APP</p>
               <h3>App Nautikos — Carteggio Didattico</h3>
+              <p>Simulatore di carteggio grafico nautico a scopo didattico (Web / Flutter), dataset JSON e pipeline Python OCR/AI.</p>
             </div>
-            <div class="lab-slide-body">
-              <div class="lab-emblem" style="padding:0.3rem;">
-                <img src="assets/img/nautikos-logo-web.png" alt="Logo ufficiale App Nautikos" width="96" height="96" loading="lazy">
-              </div>
-              <p>
-                Applicativo complesso di <strong>simulazione di carteggio grafico nautico a scopo didattico</strong>, realizzato combinando interfacce interattive (<strong>Web / Flutter</strong>), script <strong>Python AI-assisted</strong> per dataset <strong>JSON</strong> e pipeline <strong>OCR</strong>.
-              </p>
-            </div>
-            <div class="lab-slide-actions">
-              <span class="tag">Cartografia / GPS</span>
-              <span class="tag">Dart / Flutter</span>
-              <span class="tag">Python / JSON</span>
-              <span class="tag">OCR + AI</span>
-            </div>
-          </article>
+            <span class="card-link-cta">Vai ai progetti / repository &nearr;</span>
+          </a>
 
-          <!-- Slide 4: Ferrantelli Dossier & Audit CLI -->
-          <article class="card lab-card lab-slide" data-lab-slide="3">
-            <div class="lab-slide-header">
-              <div class="lab-meta">
-                <span class="card-kicker">FASCICOLO PRJ-002 // ARCHITETTURA &amp; PYTHON CLI</span>
-                <span class="badge-phase badge-live">LIVE IN REPO</span>
-              </div>
-              <h3><code>ferrantelli-dossier</code> &amp; Audit Automatico Python</h3>
+          <a href="apps/exif-inspector/index.html" class="card card-link">
+            <div>
+              <p class="card-kicker">PRJ-02 // DOSSIER &amp; ARCHITETTURA CLIENT-SIDE</p>
+              <h3>Ispettore Completo Reperti &amp; Geotagging EXIF</h3>
+              <p>Strumento esteso per caricare file locali, scrivere coordinate GPS EXIF nei JPEG, bonificare immagini ed esportare schede sidecar.</p>
             </div>
-            <div class="lab-slide-body">
-              <div class="lab-emblem" aria-hidden="true">
-                <svg viewBox="0 0 48 48">
-                  <path d="M7 13a3 3 0 0 1 3-3h10l3.5 4H38a3 3 0 0 1 3 3v20a3 3 0 0 1-3 3H10a3 3 0 0 1-3-3V13z"/>
-                  <path d="M16 25l4 3.5-4 3.5"/>
-                  <path d="M23 32h9"/>
-                  <circle cx="34" cy="21" r="2.2"/>
-                </svg>
-              </div>
-              <p>
-                Questo stesso repository dimostra <em>Docs-as-Code</em> (<code>docs/INDEX.md</code>, <code>docs/adr/</code>), skill AI versionate (<code>.agents/skills/</code>), SEO/GEO (<code>llms.txt</code>) e lo script CLI <code>scripts/python/audit_site.py</code> che verifica automaticamente privacy, OPSEC, JSON-LD e impronte SHA-256.
-              </p>
-            </div>
-            <div class="lab-slide-actions">
-              <a href="apps/lens/index.html" class="btn btn-primary btn-mono">Apri Dossier Donut &rarr;</a>
-              <button type="button" class="btn btn-mono" data-open-inspect>Ispeziona Stack &amp; Privacy</button>
-            </div>
-          </article>
+            <span class="card-link-cta">Apri strumento esteso &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -374,138 +395,47 @@
       </div>
     </aside>
 
-    <!-- 03 — TITOLI & FORMAZIONE -->
-    <section id="normativa" class="dossier-section" aria-labelledby="normativa-heading">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-kicker">03 // TITOLI &amp; FORMAZIONE</span>
-          <h2 id="normativa-heading" class="section-title">Titoli di Studio, Lingue &amp; Aggiornamento</h2>
-          <p class="section-lead">
-            Formazione tecnica superiore strutturata, certificazione linguistica internazionale e aggiornamento continuo.
-          </p>
-        </header>
-
-        <article class="card">
-          <p class="card-kicker">PERCORSO FORMATIVO</p>
-          <h3>Qualifiche, Certificazioni &amp; E-Learning</h3>
-          <ul class="timeline-list">
-            <li class="timeline-item">
-              <span class="timeline-label">Titoli di Studio &amp; Qualifiche // 2000–2001 &middot; 1996</span>
-              <p>
-                <strong>Specializzazione Tecnica Superiore (IFTS — Livello Europeo IV) in Operatore Telecomunicazioni, indirizzo Tecnico di Sistemi Multimediali</strong> — <em>conseguita con lode</em> (1.800 ore · Regione Piemonte · ITIS Pininfarina, Politecnico di Torino, CSEA, AMMA) &middot; <strong>Diploma di Maturità Scientifica</strong> — Liceo Scientifico Statale "Augusto Monti".
-              </p>
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-label">Lingua Inglese — Certificazione Internazionale</span>
-              <p><strong>University of Cambridge — Preliminary English Test (PET, Level 2 — Pass with Merit)</strong> con alto livello di performance in <em>Listening</em>: livello B1+ consolidato, lettura fluida di documentazione IT, AI e tecnica.</p>
-            </li>
-            <li class="timeline-item">
-              <span class="timeline-label">Formazione Continua &amp; Certificazioni E-Learning</span>
-              <p><strong>IT Service Desk: Service Management</strong> &middot; <strong>AI Tools per il Marketing</strong> &middot; <strong>Marketing Communications</strong> &middot; <strong>Supply Chain Information Systems</strong> &middot; <strong>Understanding Logistics</strong> &middot; <strong>Assistenza Clienti &amp; Problem Solving</strong> &middot; <strong>Hospitality Management Studies</strong>.</p>
-            </li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <!-- 04 — PERCORSO PROFESSIONALE (SINTESI CLICCABILE → percorso.html) -->
-    <section id="background" class="dossier-section" aria-labelledby="background-heading">
-      <div class="container">
-        <header class="section-header">
-          <span class="section-kicker">04 // PERCORSO PROFESSIONALE</span>
-          <h2 id="background-heading" class="section-title">Esperienze Tecniche, Didattiche &amp; Operative</h2>
-          <p class="section-lead">
-            Scegli una delle due tracce per aprire la cronologia completa (1995–2026) in una pagina dedicata.
-          </p>
-        </header>
-
-        <div class="cards-grid-2">
-          <a href="percorso.html#tecnologico" class="card card-link">
-            <div>
-              <p class="card-kicker">04.1 // PERCORSO TECNOLOGICO &amp; DIDATTICO</p>
-              <h3>Web, Sistemi, QA &amp; Formazione</h3>
-              <p>Sviluppo web e cartografia digitale (Nautikos), freelance sistemista/hosting, docenza ICT per Regione Piemonte e ITC ILO ONU, QA testing.</p>
-            </div>
-            <span class="card-link-cta">Apri cronologia completa &rarr;</span>
-          </a>
-
-          <a href="percorso.html#operativo" class="card card-link">
-            <div>
-              <p class="card-kicker">04.2 // PERCORSO OPERATIVO &amp; AMMINISTRATIVO</p>
-              <h3>Gestione, Controllo &amp; Amministrazione</h3>
-              <p>Direzione operativa di strutture commerciali fino a 600 mq, segreteria amministrativa enti/Pro Loco e servizio militare presso base AVES Venaria Reale.</p>
-            </div>
-            <span class="card-link-cta">Apri cronologia completa &rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06 — CONTATTI OPSEC & SCHEDA RIEPILOGATIVA -->
+    <!-- 04 — CONTATTI OPSEC -->
     <section id="contatti" class="dossier-section" aria-labelledby="contatti-heading">
       <div class="container">
         <header class="section-header">
           <span class="section-kicker">05 // CONTATTI &amp; OPSEC</span>
-          <h2 id="contatti-heading" class="section-title">Contatti &amp; Scheda Riepilogativa</h2>
+          <h2 id="contatti-heading" class="section-title">Contatti</h2>
           <p class="section-lead">
-            Per coerenza con le regole OPSEC e antispam, nessun indirizzo email o numero di telefono è esposto in chiaro nel codice pubblico.
+            Nessun indirizzo email o numero di telefono esposto in chiaro nel codice pubblico.
           </p>
         </header>
 
-        <div class="contact-grid">
-          <article class="card">
-            <p class="card-kicker">PROFILO &amp; DOCUMENTO RIEPILOGATIVO</p>
-            <h3>CV (PDF) &amp; LinkedIn</h3>
-            <p>
-              I recapiti diretti completi sono riservati al CV in formato PDF (oppure forniti in risposta tramite il modulo a fianco).
+        <article class="card" style="max-width: 720px;">
+          <p class="card-kicker">CANALE PROTETTO // ZERO EMAIL IN CHIARO</p>
+          <h3>Invia un Messaggio</h3>
+          <form name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
+            <input type="hidden" name="form-name" value="contatti">
+            <p class="hp-field" aria-hidden="true">
+              <label>Non compilare questo campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
             </p>
-            <p>
-              <strong>Area operativa:</strong> Area Metropolitana di Torino (in presenza / field, patente B, automunito) &middot; Italia (remoto IT / back-office).
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:1rem;">
-              <a href="assets/docs/cv-profilo.pdf" class="btn btn-primary" download>
-                Scarica CV (PDF)
-              </a>
-              <a href="https://www.linkedin.com/in/christian-ferrantelli-905b45120" class="btn" target="_blank" rel="noopener noreferrer">
-                Profilo LinkedIn &nearr;
-              </a>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Nome / Azienda</label>
+              <input class="form-control" id="contact-name" name="nome" type="text" required autocomplete="name" placeholder="Es. Studio / Azienda / Referente">
             </div>
-            <p class="form-note">
-              Nota: carica il tuo CV finale in <code>assets/docs/cv-profilo.pdf</code> prima del deploy definitivo.
+
+            <div class="form-group">
+              <label class="form-label" for="contact-reply">Recapito per la risposta (Email o Telefono)</label>
+              <input class="form-control" id="contact-reply" name="recapito" type="text" required placeholder="Come preferisci essere ricontattato">
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Messaggio</label>
+              <textarea class="form-control" id="contact-message" name="messaggio" required placeholder="Indica brevemente il motivo del contatto o l'opportunità..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Invia Richiesta</button>
+            <p id="form-feedback" class="form-note" role="status" aria-live="polite">
+              Modulo predisposto per Netlify Forms con campo antispam honeypot e zero tracker di terze parti.
             </p>
-          </article>
-
-          <article class="card">
-            <p class="card-kicker">CANALE PROTETTO // ZERO EMAIL IN CHIARO</p>
-            <h3>Invia un Messaggio</h3>
-            <form name="contatti" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
-              <input type="hidden" name="form-name" value="contatti">
-              <p class="hp-field" aria-hidden="true">
-                <label>Non compilare questo campo: <input name="bot-field" tabindex="-1" autocomplete="off"></label>
-              </p>
-
-              <div class="form-group">
-                <label class="form-label" for="contact-name">Nome / Azienda</label>
-                <input class="form-control" id="contact-name" name="nome" type="text" required autocomplete="name" placeholder="Es. Studio / Azienda / Referente">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contact-reply">Recapito per la risposta (Email o Telefono)</label>
-                <input class="form-control" id="contact-reply" name="recapito" type="text" required placeholder="Come preferisci essere ricontattato">
-              </div>
-
-              <div class="form-group">
-                <label class="form-label" for="contact-message">Messaggio</label>
-                <textarea class="form-control" id="contact-message" name="messaggio" required placeholder="Indica brevemente il motivo del contatto o l'opportunità..."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary">Invia Richiesta</button>
-              <p id="form-feedback" class="form-note" role="status" aria-live="polite">
-                Modulo predisposto per Netlify Forms con campo antispam honeypot e zero tracker di terze parti.
-              </p>
-            </form>
-          </article>
-        </div>
+          </form>
+        </article>
       </div>
     </section>
   </main>
@@ -519,60 +449,14 @@
           HTML5 · CSS3 · Vanilla JS · Font Self-Hosted · 0 Cookie di Profilazione · 0 Tracker
         </div>
       </div>
-      <div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+        <a href="https://www.linkedin.com/in/christian-ferrantelli-905b45120" class="btn btn-primary btn-mono" target="_blank" rel="noopener noreferrer">
+          Mettiti in contatto con LinkedIn &nearr;
+        </a>
         <button type="button" class="btn btn-mono" data-open-inspect>[ Ispeziona Sorgente &amp; Privacy ]</button>
       </div>
     </div>
   </footer>
-
-  <!-- Modale Scheda Identità Dossier (Floating Card su clic Avatar) -->
-  <div id="photo-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="photo-modal-title" hidden>
-    <div class="photo-modal">
-      <div class="photo-modal-bar">
-        <span id="photo-modal-title">FASCICOLO IDENTITÀ // ID-CF-TO</span>
-        <button type="button" id="photo-modal-close" class="btn btn-mono" style="padding:0.2rem 0.55rem;" aria-label="Chiudi scheda identità">Chiudi</button>
-      </div>
-
-      <div class="id-card-grid">
-        <div class="id-card-photo-wrap">
-          <img id="id-card-photo" src="assets/img/preview-foto-1.jpg" alt="Ritratto ambientato di Christian Ferrantelli" width="176" height="176">
-          <div id="id-card-mode" class="id-card-mode">DOSSIER // STUDIO</div>
-        </div>
-
-        <ul class="id-card-list">
-          <li class="id-card-row">
-            <span class="id-card-key">Soggetto</span>
-            <strong>Christian Ferrantelli</strong>
-          </li>
-          <li class="id-card-row">
-            <span class="id-card-key">Stato Operativo</span>
-            <span style="color:var(--status-ok); font-weight:600;">&#9679; Operativo / Disponibile</span>
-          </li>
-          <li class="id-card-row">
-            <span class="id-card-key">Base &amp; Area Operativa</span>
-            <span>Area Metropolitana di Torino &middot; Remoto &middot; Trasferte IT/Estero</span>
-          </li>
-          <li class="id-card-row">
-            <span class="id-card-key">Mobilità &amp; Flessibilità</span>
-            <span>Patenti A e B &middot; Automunito &middot; Orari molto flessibili</span>
-          </li>
-          <li class="id-card-row">
-            <span class="id-card-key">Lingue</span>
-            <span>Italiano (Madrelingua) &middot; Inglese (Cambridge PET — Merit)</span>
-          </li>
-          <li class="id-card-row">
-            <span class="id-card-key">Anagrafica &amp; Recapiti Privati</span>
-            <span class="id-classified">CLASSIFIED // SU CV PDF O FORM OPSEC</span>
-          </li>
-        </ul>
-      </div>
-
-      <div class="id-card-actions">
-        <a href="#contatti" id="id-card-contact-link" class="btn btn-mono">Contattami (OPSEC)</a>
-        <a href="apps/lens/index.html" class="btn btn-primary btn-mono">Apri Dossier Donut &rarr;</a>
-      </div>
-    </div>
-  </div>
 
   <!-- Modale Terminale "[ Ispeziona Sorgente & Privacy ]" -->
   <div id="inspect-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inspect-title" hidden>

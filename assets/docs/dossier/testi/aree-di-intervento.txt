@@ -1,0 +1,49 @@
+============================================================
+02 // AREE DI INTERVENTO — CHRISTIAN FERRANTELLI DOSSIER
+============================================================
+
+02.1 // WEB, APP & HOSTING
+Siti Web, Micro-App & Infrastruttura
+Dalla creazione del sito fino a micro-app dedicate e gestione dell'hosting, senza sovrastrutture inutili.
+- Siti Web, CMS & Hosting: realizzazione o restyling di siti leggeri su misura, oppure su CMS come WordPress (per molti contenuti o e-commerce), inclusa gestione di domini, hosting e cloud (Aruba, Google Cloud, Drive).
+- Micro-App & Funzioni Web: sviluppo di piccoli tool e funzioni interattive dedicate sul sito senza installare piattaforme pesanti o pagare plugin per una singola esigenza.
+- Visibilità & Supporto Digitale (SEO/GEO): ottimizzazione per Google e motori AI (GEO), lettura statistiche (Analytics/Ads) e supporto tecnico legato al sito (grafica operativa Photoshop/Canva, blog o mailing list).
+
+------------------------------------------------------------
+
+02.2 // INTELLIGENZA ARTIFICIALE & AUTOMAZIONE
+Script Python, MCP, Second Brain & Dashboard
+Portare l'Intelligenza Artificiale dentro i flussi reali dell'ufficio, sempre con logica e verifica umana al centro.
+- Automazione & Script Python: uso consapevole dell'AI per creare script Python su misura che velocizzano controlli, estrazioni dati e attività ripetitive d'ufficio senza spreco continuo di token AI.
+- Workflow AI & Connettori (MCP): agenti AI collegati tramite protocollo MCP agli strumenti quotidiani (email, calendario, Outlook, fogli e archivi), sempre con logica e verifica umana.
+- Second Brain, Dashboard, Report & App AI: archivi interrogabili e applicativi personalizzati (fino a progetti applicativi complessi accelerati con AI) per generare report testuali o grafici, slide e dashboard su misura per i diversi utenti dell'ufficio.
+- Contenuti Media AI: generazione di immagini, audio e video a supporto di siti web, presentazioni e materiali di comunicazione.
+
+------------------------------------------------------------
+
+02.3 // GESTIONALI, ERP & CRM
+Gestionali, ERP & CRM su Misura
+Scegliere e usare il gestionale (ERP o CRM — Customer Relationship Management) giusto per la dimensione reale dell'azienda — né troppo stretto né sovradimensionato.
+- Analisi prima dello strumento: mappatura dei flussi reali (ordini, magazzino, clienti, scadenze) per evitare sia soluzioni improvvisate sia software costosi e pieni di funzioni inutili.
+- Approccio modulare & scalabile: dal gestionale leggero o e-commerce (es. WordPress / WooCommerce o CMS dedicati) fino a piattaforme ERP e CRM modulari come Odoo, partendo dai moduli essenziali per crescere senza cambiare sistema.
+- Operatività & Supporto d'Ufficio: gestione quotidiana, ordine degli archivi, importazione dati e affiancamento pratico del team sul gestionale o CRM già in uso o appena adottato.
+
+------------------------------------------------------------
+
+02.4 // DOCUMENTI, DATI, SICUREZZA & MAPPE
+Ordine Documentale, Verifiche & Ambienti Isolati
+Trasformare archivi disordinati di PDF, foto e note in documentazione chiara, protetta e verificabile.
+- Archivi d'Ufficio & Knowledge Base: riordino di cartelle complesse (es. PDF di clienti in studi professionali o archivi fotografici), fogli di controllo (Office, Workspace) e basi strutturate in Obsidian.
+- Metadati, Verifiche & Sicurezza: controllo di date reali, versioni, duplicati, impronte (SHA-256) e metadati (EXIF/PDF, OSINT su richiesta), uniti ad ambienti isolati (VirtualBox, VMware, Docker) e cifratura credenziali.
+- Report & Cartografia: relazioni cronologiche chiare e mappatura di luoghi, percorsi o coordinate su cartografia digitale (QGIS, OpenStreetMap).
+
+------------------------------------------------------------
+
+02.5 // OPERATIVITÀ, FORMAZIONE & TERRITORIO
+Gestione Operativa, Manuali & Supporto Pratico
+Affidabilità concreta nella gestione quotidiana, nella formazione del team e nella presenza sul territorio.
+- Gestione & Logistica: oltre vent'anni di direzione operativa a contatto con il pubblico, coordinamento flussi, fornitori e problem solving sotto pressione.
+- Docenza & Guide Operative (SOP): esperienza di formazione ICT e stesura di manuali chiari per rendere autonomo chi lavora in ufficio.
+- Territorio, Flessibilità & Supporto Reti/IoT: base su Torino e cintura, automunito (patenti A e B), disponibilità a lavoro remoto, trasferte e orari molto flessibili — con supporto pratico su reti locali, periferiche e dispositivi smart/IoT (Shelly, sensori) quando serve.
+
+------------------------------------------------------------

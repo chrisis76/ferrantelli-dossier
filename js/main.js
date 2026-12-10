@@ -4,7 +4,6 @@
 
 import { initThemeToggle } from "./components/theme.js";
 import { initInspectModal } from "./components/inspect-modal.js";
-import { initDonut } from "../apps/lens/lens.js?v=11";
 
 function initLocalFormNotice() {
   const form = document.getElementById("contact-form");
@@ -122,14 +121,24 @@ function initLabCarousel() {
 
 function initHeroVisualSync() {
   const heroImg = document.getElementById("hero-visual-img");
-  if (!heroImg) return;
+  const idPhoto = document.getElementById("id-card-photo");
+  const idMode = document.getElementById("id-card-mode");
+  if (!heroImg && !idPhoto) return;
 
   const syncHeroVisual = () => {
     const isFuturo = document.documentElement.getAttribute("data-theme") === "dark";
-    heroImg.src = isFuturo ? "assets/img/hero-futuro-mobile.jpg" : "assets/img/hero-dossier-mobile.jpg";
-    heroImg.alt = isFuturo
-      ? "Christian Ferrantelli — Stile Futuro: automazioni, flussi e soluzioni AI"
-      : "Christian Ferrantelli — Stile Dossier: processi, web, dati e soluzioni";
+    if (heroImg) {
+      heroImg.src = isFuturo ? "assets/img/hero-futuro-mobile.jpg" : "assets/img/hero-dossier-mobile.jpg";
+      heroImg.alt = isFuturo
+        ? "Christian Ferrantelli — Stile Futuro: automazioni, flussi e soluzioni AI"
+        : "Christian Ferrantelli — Stile Dossier: processi, web, dati e soluzioni";
+    }
+    if (idPhoto) {
+      idPhoto.src = isFuturo ? "assets/img/preview-foto-6.jpg" : "assets/img/preview-foto-1.jpg";
+    }
+    if (idMode) {
+      idMode.textContent = isFuturo ? "FUTURO // FLUSSI & AI" : "DOSSIER // STUDIO";
+    }
   };
 
   syncHeroVisual();
@@ -159,12 +168,12 @@ function initSmartHeroAndNextNav() {
 
   const stops = [
     { id: "profilo", label: "Profilo" },
-    { id: "interventi", label: "01 Interventi" },
+    { id: "soluzioni-ai", label: "01 Soluzioni AI" },
+    { id: "aree-banner", label: "02 Panoramica" },
+    { id: "interventi", label: "03 Interventi" },
     { id: "nota-01", label: "Nota 01" },
-    { id: "laboratorio", label: "02 Laboratorio" },
+    { id: "progetti", label: "04 Progetti" },
     { id: "nota-02", label: "Nota 02" },
-    { id: "normativa", label: "03 Formazione" },
-    { id: "background", label: "04 Percorso" },
     { id: "contatti", label: "05 Contatti" },
   ]
     .map((s) => ({ ...s, el: getFocusElement(s.id) }))
@@ -237,13 +246,56 @@ function initSmartHeroAndNextNav() {
   window.addEventListener("resize", updateFloatingAnchor, { passive: true });
 }
 
+function initAreasBanner() {
+  const banner = document.getElementById("areas-banner");
+  if (!banner) return;
+
+  const slides = Array.from(banner.querySelectorAll(".areas-slide"));
+  const pills = Array.from(banner.querySelectorAll(".areas-pill"));
+  const bar = document.getElementById("areas-banner-bar");
+  if (slides.length === 0) return;
+
+  let current = 0;
+  let paused = false;
+
+  const show = (idx) => {
+    current = ((idx % slides.length) + slides.length) % slides.length;
+    slides.forEach((s, i) => {
+      const active = i === current;
+      s.hidden = !active;
+      s.classList.toggle("is-active", active);
+    });
+    pills.forEach((p, i) => {
+      const active = i === current;
+      p.classList.toggle("is-active", active);
+      p.setAttribute("aria-selected", String(active));
+    });
+    if (bar) {
+      bar.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+  };
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      show(Number(pill.getAttribute("data-banner-idx") || 0));
+    });
+  });
+
+  banner.addEventListener("mouseenter", () => { paused = true; });
+  banner.addEventListener("mouseleave", () => { paused = false; });
+  banner.addEventListener("focusin", () => { paused = true; });
+  banner.addEventListener("focusout", () => { paused = false; });
+
+  window.setInterval(() => {
+    if (!paused) show(current + 1);
+  }, 3800);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initThemeToggle();
   initInspectModal();
-  initPhotoModal();
   initLocalFormNotice();
-  initLabCarousel();
   initHeroVisualSync();
-  initDonut({ withTheme: false });
+  initAreasBanner();
   initSmartHeroAndNextNav();
 });
