@@ -1,0 +1,8 @@
+# @file robots.txt
+# @module 02 - SEO, GEO & Dati Strutturati
+# @doc modulo-02-seo-geo/DOC.md
+
+User-agent: *
+Allow: /
+
+Sitemap: https://chrisis76.github.io/marketing-lab/sitemap.xml

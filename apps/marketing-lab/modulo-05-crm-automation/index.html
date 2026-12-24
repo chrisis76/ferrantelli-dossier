@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<!--
+  @file modulo-05-crm-automation/index.html
+  @module 05 - CRM, Email & Automation
+  @doc modulo-05-crm-automation/DOC.md
+  @description Demo interattiva di acquisizione lead, generazione payload JSON per webhook/CRM,
+               invio opzionale a n8n o webhook esterno, sequenza email simulata e mini-pipeline in localStorage.
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Modulo 05: CRM, Email &amp; Automation</title>
+  <meta name="description" content="Demo didattica di lead capture, payload JSON per webhook CRM, invio opzionale a n8n e sequenza email automatica simulata." />
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <header>
+    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+    <h1>Marketing Lab — Modulo 05: CRM, Email &amp; Automation</h1>
+    <p>
+      Simulazione del flusso completo: form lead &rarr; payload JSON per webhook/CRM &rarr; invio opzionale a n8n &rarr; sequenza email automatica.
+      Riferimento tecnico: <code>modulo-05-crm-automation/DOC.md</code>.
+    </p>
+  </header>
+
+  <main>
+    <section class="layout">
+      <!-- FORM LEAD CAPTURE -->
+      <div class="card">
+        <h2>1. Form di acquisizione lead (Demo)</h2>
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="lead-name">Nome e Cognome *</label>
+            <input id="lead-name" type="text" placeholder="es. Mario Rossi" required />
+          </div>
+
+          <div class="field">
+            <label for="lead-email">Email *</label>
+            <input id="lead-email" type="email" placeholder="mario.rossi@esempio.it" required />
+          </div>
+
+          <div class="field">
+            <label for="lead-interest">Area di interesse *</label>
+            <select id="lead-interest">
+              <option value="automazione_ai">Automazione &amp; AI per uffici</option>
+              <option value="sito_seo_geo">Sito Web, SEO &amp; GEO</option>
+              <option value="ads_tracking">Tracking GA4 &amp; Paid Media</option>
+              <option value="crm_erp">Analisi CRM / ERP (Odoo, Dolibarr)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="lead-source">Canale di provenienza (simula UTM)</label>
+            <select id="lead-source">
+              <option value="organic_seo">organic_seo</option>
+              <option value="google_ads">google_ads</option>
+              <option value="meta_ads">meta_ads</option>
+              <option value="linkedin">linkedin</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="lead-destination">Destinazione dati</label>
+            <select id="lead-destination">
+              <option value="local" selected>Solo simulazione locale (mostra JSON e salva nel browser)</option>
+              <option value="n8n">Locale + Invia a n8n (Webhook POST)</option>
+              <option value="custom">Locale + Webhook personalizzato (Make / CRM / altro)</option>
+            </select>
+          </div>
+
+          <div class="field" id="webhook-url-group" style="display: none;">
+            <label for="webhook-url">URL Webhook di destinazione</label>
+            <input id="webhook-url" type="url" placeholder="http://127.0.0.1:5678/webhook-test/lead-demo" />
+            <span class="hint">Usa il Test URL finché sei in prova, oppure il Production URL quando attivi il workflow.</span>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="lead-consent" type="checkbox" />
+            <span>Acconsento al trattamento dei dati di questa <strong>simulazione locale</strong> (invio esterno eseguito solo se selezionato sopra).</span>
+          </label>
+
+          <button type="submit">Invia lead al flusso</button>
+          <div id="form-feedback" class="feedback"></div>
+        </form>
+      </div>
+
+      <!-- PAYLOAD WEBHOOK -->
+      <div class="card">
+        <h2>2. Payload JSON (pronto per Webhook / CRM)</h2>
+        <p style="font-size: 0.85rem; color: #6b7280; margin-top: 0;">
+          Formato standard inviabile con una chiamata <code>POST</code> verso n8n, Make, Brevo o un CRM.
+        </p>
+        <pre id="webhook-preview">{
+  "status": "in_attesa_del_primo_invio"
+}</pre>
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid #e5e7eb;">
+          <p style="font-size: 0.85rem; color: #374151; margin: 0 0 8px 0;">
+            <strong>Nodo n8n (per Email e Google Sheets):</strong> subito dopo il nodo <code>Webhook</code>, aggiungi un nodo <code>Code</code> (linguaggio: <code>JavaScript</code>) con:
+          </p>
+          <pre>const raw = $input.first().json.body;
+const data = typeof raw === 'string' ? JSON.parse(raw) : raw;
+return [{ json: data }];</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEQUENZA EMAIL AUTOMATICA -->
+    <section class="card">
+      <h2>3. Sequenza Email Automation (simulata)</h2>
+      <ul class="timeline" id="email-timeline">
+        <li>
+          <div class="step-meta">Giorno 0 &middot; Immediata</div>
+          <strong>Email di benvenuto e riepilogo</strong>
+          <div style="font-size: 0.88rem; color: #6b7280;">Conferma ricezione richiesta, link alla risorsa/checklist e contatto diretto.</div>
+        </li>
+        <li>
+          <div class="step-meta">Giorno 2 &middot; Follow-up educativo</div>
+          <strong>Caso pratico sull'area scelta</strong>
+          <div style="font-size: 0.88rem; color: #6b7280;">Invio automatico mirato in base al tag <code>interest</code> salvato nel CRM.</div>
+        </li>
+        <li>
+          <div class="step-meta">Giorno 5 &middot; Conversione</div>
+          <strong>Proposta di confronto operativo (15 min)</strong>
+          <div style="font-size: 0.88rem; color: #6b7280;">Call-to-action finale con blocco automatico se il lead ha già risposto o prenotato.</div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- MINI CRM LOCALE -->
+    <section class="card">
+      <h2>4. Mini-pipeline CRM (salvata solo nel tuo browser)</h2>
+      <div class="actions">
+        <button id="btn-export-json" type="button" class="btn-secondary">Esporta JSON</button>
+        <button id="btn-clear-leads" type="button" class="btn-secondary">Svuota elenco locale</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data/Ora</th>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Interesse</th>
+              <th>Sorgente</th>
+              <th>Modalità</th>
+              <th>Stato CRM</th>
+            </tr>
+          </thead>
+          <tbody id="crm-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "marketing_lab_demo_leads";
+    // Modifica qui l'indirizzo/DNS predefinito del tuo Webhook n8n:
+    const DEFAULT_N8N_WEBHOOK_URL = "http://127.0.0.1:5678/webhook-test/lead-demo";
+
+    const INTEREST_EMAIL_COPY = {
+      automazione_ai: "Caso pratico: come eliminare attività ripetitive con Python e workflow AI verificati.",
+      sito_seo_geo: "Caso pratico: checklist SEO tecnica e FAQ strutturate JSON-LD per motori AI.",
+      ads_tracking: "Caso pratico: attribuzione UTM pulita e calcolo del ROAS di break-even.",
+      crm_erp: "Caso pratico: mappatura dei flussi prima di adottare Odoo o Dolibarr."
+    };
+
+    const destSelect = document.getElementById("lead-destination");
+    const webhookUrlGroup = document.getElementById("webhook-url-group");
+    const webhookUrlInput = document.getElementById("webhook-url");
+
+    destSelect.addEventListener("change", () => {
+      const mode = destSelect.value;
+      webhookUrlGroup.style.display = mode === "local" ? "none" : "flex";
+      if (mode === "n8n") {
+        webhookUrlInput.value = DEFAULT_N8N_WEBHOOK_URL;
+        webhookUrlInput.placeholder = DEFAULT_N8N_WEBHOOK_URL;
+      } else if (mode === "custom") {
+        webhookUrlInput.value = "";
+        webhookUrlInput.placeholder = "https://hook.eu1.make.com/... oppure URL del CRM";
+      }
+    });
+
+    function loadLeads() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLeads(leads) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+    }
+
+    function renderCrmTable() {
+      const leads = loadLeads();
+      const tbody = document.getElementById("crm-body");
+
+      if (leads.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="color: #6b7280;">Nessun lead simulato ancora registrato.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = leads.slice().reverse().map((l) => `
+        <tr>
+          <td>${new Date(l.timestamp).toLocaleString("it-IT")}</td>
+          <td>${l.contact.full_name}</td>
+          <td>${l.contact.email}</td>
+          <td>${l.interest}</td>
+          <td>${l.attribution.utm_source}</td>
+          <td>${l.delivery_mode || "local"}</td>
+          <td><strong>${l.crm_status}</strong></td>
+        </tr>
+      `).join("");
+    }
+
+    function activateTimeline(lead) {
+      const items = document.querySelectorAll("#email-timeline li");
+      items.forEach((li) => li.classList.add("active"));
+      const followUp = items[1]?.querySelector("div:last-child");
+      if (followUp) {
+        followUp.textContent = `${INTEREST_EMAIL_COPY[lead.interest] || ""} (Tag: ${lead.interest})`;
+      }
+    }
+
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("lead-name").value.trim();
+      const email = document.getElementById("lead-email").value.trim();
+      const interest = document.getElementById("lead-interest").value;
+      const source = document.getElementById("lead-source").value;
+      const consent = document.getElementById("lead-consent").checked;
+      const mode = destSelect.value;
+      const targetUrl = webhookUrlInput.value.trim();
+      const feedback = document.getElementById("form-feedback");
+
+      if (!name || !email || !email.includes("@")) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Inserisci nome e un indirizzo email valido.";
+        return;
+      }
+
+      if (!consent) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Devi accettare il consenso privacy della simulazione per proseguire.";
+        return;
+      }
+
+      if (mode !== "local" && !targetUrl) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Inserisci l'URL del Webhook prima di inviare.";
+        return;
+      }
+
+      const payload = {
+        event: "lead_created_demo",
+        timestamp: new Date().toISOString(),
+        contact: {
+          full_name: name,
+          email: email.toLowerCase()
+        },
+        interest,
+        attribution: {
+          utm_source: source,
+          landing_page: window.location.pathname
+        },
+        gdpr_consent: true,
+        crm_status: "nuovo_lead",
+        automation_sequence: "welcome_3_steps",
+        delivery_mode: mode
+      };
+
+      // 1. Simulazione locale (sempre eseguita)
+      const leads = loadLeads();
+      leads.push(payload);
+      saveLeads(leads);
+      document.getElementById("webhook-preview").textContent = JSON.stringify(payload, null, 2);
+      activateTimeline(payload);
+      renderCrmTable();
+
+      // 2. Invio opzionale al Webhook esterno (n8n / Make / CRM)
+      if (mode === "local") {
+        feedback.className = "feedback ok";
+        feedback.textContent = `Lead "${name}" registrato solo in locale (simulazione completa).`;
+        e.target.reset();
+        webhookUrlGroup.style.display = "none";
+        return;
+      }
+
+      try {
+        const res = await fetch(targetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        feedback.className = "feedback ok";
+        feedback.textContent = `Lead "${name}" salvato in locale e inviato a ${mode === "n8n" ? "n8n" : "webhook esterno"}!`;
+        e.target.reset();
+        webhookUrlGroup.style.display = "none";
+      } catch (err) {
+        console.error("[Webhook] Errore di invio:", err);
+        feedback.className = "feedback err";
+        feedback.textContent = `Lead salvato in locale, ma invio al webhook fallito (${err.message}). Controlla che n8n sia in ascolto e il CORS.`;
+      }
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const leads = loadLeads();
+      const blob = new Blob([JSON.stringify(leads, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "leads_demo_export.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-clear-leads").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderCrmTable();
+      document.getElementById("webhook-preview").textContent = JSON.stringify({ status: "archivio_svuotato" }, null, 2);
+    });
+
+    renderCrmTable();
+  </script>
+</body>
+</html>

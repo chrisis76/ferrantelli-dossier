@@ -58,6 +58,10 @@ def sha256_file(path: Path) -> str:
 def check_cdn(root: Path) -> list[str]:
     issues: list[str] = []
     for file_path in iter_web_files(root, (".html", ".css", ".js")):
+        rel_parts = file_path.relative_to(root).parts
+        # Sandbox didattica di tracking separata dal sito principale 0-Tracker
+        if len(rel_parts) >= 2 and rel_parts[0] == "apps" and rel_parts[1] == "marketing-lab":
+            continue
         content = file_path.read_text(encoding="utf-8", errors="ignore")
         for match in FORBIDDEN_CDN_PATTERN.finditer(content):
             issues.append(f"{file_path.relative_to(root)}: riferimento esterno '{match.group(0)}'")

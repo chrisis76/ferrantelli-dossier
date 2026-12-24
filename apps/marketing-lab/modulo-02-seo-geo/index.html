@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+  @file modulo-02-seo-geo/index.html
+  @module 02 - SEO, GEO & Dati Strutturati
+  @doc modulo-02-seo-geo/DOC.md
+  @description Landing page dimostrativa ottimizzata per SEO tradizionale, Open Graph
+               e motori generativi (GEO) tramite dati strutturati JSON-LD e FAQ visibili.
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Modulo 02: SEO, GEO &amp; Dati Strutturati</title>
+
+  <!-- SEO & Canonical (@doc modulo-02-seo-geo/DOC.md) -->
+  <meta name="description" content="Demo pratica di Digital Marketing: ottimizzazione SEO tecnica, tag Open Graph, dati strutturati JSON-LD e FAQ pensate per i motori AI (GEO)." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://TUO-UTENTE.github.io/marketing-lab/modulo-02-seo-geo/" />
+
+  <!-- Open Graph per anteprime su LinkedIn, WhatsApp e social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Marketing Lab — Demo SEO, GEO & Dati Strutturati" />
+  <meta property="og:description" content="Laboratorio pratico su GitHub Pages per imparare e dimostrare SEO tecnica, GEO e tracciamento eventi." />
+  <meta property="og:url" content="https://TUO-UTENTE.github.io/marketing-lab/modulo-02-seo-geo/" />
+
+  <!-- Dati strutturati JSON-LD (Schema.org FAQPage) per Google e motori AI -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Che differenza c'è tra SEO e GEO?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "La SEO ottimizza la pagina per posizionarsi nei motori di ricerca tradizionali come Google. La GEO (Generative Engine Optimization) struttura contenuti, FAQ e dati JSON-LD affinché i motori AI comprendano e citino correttamente le informazioni."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Perché usare i dati strutturati JSON-LD?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Il JSON-LD fornisce una versione leggibile dalle macchine dei contenuti chiave della pagina senza appesantire l'interfaccia visibile, aiutando sia Google sia i sistemi generativi a interpretare domande, risposte e identità del progetto."
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <header>
+    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+    <h1>Marketing Lab — Modulo 02: SEO &amp; GEO</h1>
+    <p>
+      Versione ottimizzata per motori di ricerca tradizionali e generativi.
+      Riferimento tecnico: <code>modulo-02-seo-geo/DOC.md</code>.
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Checklist tecnica inclusa in questa pagina</h2>
+      <ul>
+        <li>HTML semantico (<code>header</code>, <code>main</code>, <code>section</code>, gerarchia <code>h1 &rarr; h2 &rarr; h3</code>)</li>
+        <li><code>&lt;meta name="description"&gt;</code>, <code>robots</code> e URL <code>canonical</code></li>
+        <li>Tag <strong>Open Graph</strong> per la condivisione pulita sui social</li>
+        <li>Blocco <strong>JSON-LD</strong> (<code>FAQPage</code>) sincronizzato con il testo visibile</li>
+      </ul>
+    </section>
+
+    <section class="card" id="faq-geo">
+      <h2>Domande frequenti (SEO &amp; GEO)</h2>
+
+      <h3>Che differenza c'è tra SEO e GEO?</h3>
+      <p>
+        La SEO ottimizza la pagina per posizionarsi nei motori di ricerca tradizionali come Google.
+        La GEO (Generative Engine Optimization) struttura contenuti, FAQ e dati JSON-LD affinché
+        i motori AI comprendano e citino correttamente le informazioni.
+      </p>
+
+      <h3>Perché usare i dati strutturati JSON-LD?</h3>
+      <p>
+        Il JSON-LD fornisce una versione leggibile dalle macchine dei contenuti chiave della pagina
+        senza appesantire l'interfaccia visibile, aiutando sia Google sia i sistemi generativi a
+        interpretare domande, risposte e identità del progetto.
+      </p>
+    </section>
+  </main>
+</body>
+</html>

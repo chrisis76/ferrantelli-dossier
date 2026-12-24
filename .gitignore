@@ -13,3 +13,8 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Variabili d'ambiente e segreti
+.env
+*.env
+x.env

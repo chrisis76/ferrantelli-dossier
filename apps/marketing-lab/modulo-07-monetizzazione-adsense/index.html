@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  @file        modulo-07-monetizzazione-adsense/index.html
+  @module      07 - Monetizzazione & AdSense
+  @doc         modulo-07-monetizzazione-adsense/DOC.md
+  @description Demo interattiva di analisi delle metriche display (AdSense):
+               1. Calcolatore in tempo reale con scorporo IVA (Totale lordo ->
+                  Imponibile + IVA) o calcolo diretto da Imponibile
+               2. Scenari rapidi precompilati (IVA 22%)
+               3. Confronto tra snapshot anonimizzati salvati in localStorage
+  =============================================================================
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulo 07 — Monetizzazione &amp; AdSense</title>
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="back-link"><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+      <div class="header-row">
+        <div>
+          <div class="eyebrow">Modulo 07 · Simulazione Locale</div>
+          <h1>Monetizzazione &amp; AdSense</h1>
+          <p class="subtitle">Calcolatore interattivo di CTR, CPC, eCPM e RPM pagina con scorporo IVA automatico su snapshot anonimizzati.</p>
+        </div>
+        <div class="nav-links">
+          <a class="btn-link active" href="index.html">Mod. 07 Ricavi</a>
+          <a class="btn-link" href="../modulo-08-costi-campagne/index.html">Mod. 08 Costi</a>
+          <a class="btn-link" href="../modulo-09-report-costi-ricavi/index.html">Mod. 09 Report</a>
+          <a class="btn-link" href="DOC.md">DOC.md</a>
+          <a class="btn-link" href="metriche-adsense.md">Appunti metriche</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sezione 1: Calcolatore interattivo -->
+    <section class="card" aria-labelledby="calc-title">
+      <h2 id="calc-title">1. Calcolatore Metriche Display (con scorporo IVA)</h2>
+      <p class="card-desc">Inserisci il <strong>totale lordo</strong> per scorporare in automatico <strong>imponibile</strong> e <strong>IVA (%)</strong>; CPC, eCPM e RPM sono calcolati sull'imponibile.</p>
+
+      <div class="preset-bar">
+        <button type="button" data-preset="articolo_seo">Scenario: Articolo SEO (2 banner)</button>
+        <button type="button" data-preset="guida_nicchia">Scenario: Guida tecnica (CPC alto)</button>
+        <button type="button" data-preset="misto_cpm">Scenario: Mix CPM + CPC</button>
+      </div>
+
+      <div class="form-grid">
+        <label>
+          Visualizzazioni di pagina
+          <input type="number" id="pageviews" min="0" step="100" value="1000" />
+        </label>
+        <label>
+          Impression annunci
+          <input type="number" id="impressions" min="0" step="100" value="2000" />
+        </label>
+        <label>
+          Clic validi
+          <input type="number" id="clicks" min="0" step="1" value="20" />
+        </label>
+        <label>
+          Modalità importo
+          <select id="revenue-mode">
+            <option value="gross" selected>Totale lordo (scorpora IVA)</option>
+            <option value="net">Imponibile (aggiungi IVA)</option>
+          </select>
+        </label>
+        <label>
+          Ricavi inseriti (€)
+          <input type="number" id="revenue" min="0" step="0.1" value="6.10" />
+        </label>
+        <label>
+          IVA (%)
+          <input type="number" id="vat-rate" min="0" max="100" step="0.5" value="22" />
+        </label>
+      </div>
+
+      <div class="vat-preview" id="vat-preview">
+        Scorporo: Imponibile <strong>5,00 €</strong> + IVA (22%) <strong>1,10 €</strong> = Totale <strong>6,10 €</strong>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">CTR (Click-Through Rate)</div>
+          <div class="kpi-value" id="kpi-ctr">1,00%</div>
+          <div class="kpi-formula">(clic ÷ impression) × 100</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">CPC medio (netto)</div>
+          <div class="kpi-value" id="kpi-cpc">0,25 €</div>
+          <div class="kpi-formula">imponibile ÷ clic</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">eCPM (RPM impr. netto)</div>
+          <div class="kpi-value" id="kpi-ecpm">2,50 €</div>
+          <div class="kpi-formula">(imponibile ÷ impression) × 1.000</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">RPM pagina (netto)</div>
+          <div class="kpi-value" id="kpi-rpm">5,00 €</div>
+          <div class="kpi-formula">(imponibile ÷ pageviews) × 1.000</div>
+        </div>
+      </div>
+
+      <div class="insight" id="calc-insight"></div>
+    </section>
+
+    <!-- Sezione 2: Confronto snapshot anonimizzati -->
+    <section class="card" aria-labelledby="compare-title">
+      <h2 id="compare-title">2. Confronto Snapshot Anonimizzati</h2>
+      <p class="card-desc">Aggiungi i valori correnti del calcolatore alla tabella per confrontare rapidamente pagine, posizionamenti o formati pubblicitari.</p>
+
+      <div class="add-row">
+        <input type="text" id="snap-label" placeholder="Nome pagina / formato (es. Guida n8n - Top Banner)" style="flex: 1; min-width: 240px;" />
+        <select id="snap-channel" aria-label="Sorgente traffico">
+          <option value="Organico SEO">Organico SEO</option>
+          <option value="Social / Meta">Social / Meta</option>
+          <option value="Diretto">Diretto</option>
+          <option value="Display / Test">Display / Test</option>
+        </select>
+        <button type="button" class="btn-primary" id="btn-add-snap">Aggiungi snapshot</button>
+        <button type="button" id="btn-reset-snaps">Ripristina esempi</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pagina / Posizionamento</th>
+              <th>Sorgente</th>
+              <th>Pageviews</th>
+              <th>Impression</th>
+              <th>Clic</th>
+              <th>Imponibile</th>
+              <th>IVA</th>
+              <th>Totale</th>
+              <th>CTR</th>
+              <th>CPC</th>
+              <th>eCPM</th>
+              <th>RPM pagina</th>
+            </tr>
+          </thead>
+          <tbody id="snap-tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="notice">Nota privacy &amp; laboratorio: nessuno script AdSense reale viene caricato; tutti i numeri e le aliquote IVA sono simulati in locale nel browser.</p>
+      <p class="mono-note">Persistenza locale: gli snapshot vengono salvati in <code>localStorage</code> sotto la chiave <code>m07_adsense_snapshots</code> (pronti per il Modulo 09).</p>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "m07_adsense_snapshots";
+
+    // Scenari rapidi: revenue = totale lordo di esempio quando mode = "gross" (scorporo 22%)
+    const PRESETS = {
+      articolo_seo: { pageviews: 1000, impressions: 2000, clicks: 20, revenue: 6.10, vatRate: 22, mode: "gross" },
+      guida_nicchia: { pageviews: 2000, impressions: 3600, clicks: 40, revenue: 29.28, vatRate: 22, mode: "gross" },
+      misto_cpm: { pageviews: 1000, impressions: 2000, clicks: 10, revenue: 7.32, vatRate: 22, mode: "gross" }
+    };
+
+    // Snapshot iniziali: totale imponibile = 560,00 € (leggermente superiore ai 509,00 € di costi del Mod. 08)
+    const DEFAULT_SNAPSHOTS = [
+      { label: "Articolo generalista (2 banner)", channel: "Social / Meta", pageviews: 40000, impressions: 76000, clicks: 600, revenue: 160.0, vatRate: 22 },
+      { label: "Guida tecnica SEO / CRM", channel: "Organico SEO", pageviews: 25000, impressions: 45000, clicks: 500, revenue: 310.0, vatRate: 22 },
+      { label: "Pagina benchmark (Mix CPM+CPC)", channel: "Organico SEO", pageviews: 15000, impressions: 30000, clicks: 150, revenue: 90.0, vatRate: 22 }
+    ];
+
+    const inputs = {
+      pageviews: document.getElementById("pageviews"),
+      impressions: document.getElementById("impressions"),
+      clicks: document.getElementById("clicks"),
+      revenueMode: document.getElementById("revenue-mode"),
+      revenue: document.getElementById("revenue"),
+      vatRate: document.getElementById("vat-rate")
+    };
+
+    const kpis = {
+      ctr: document.getElementById("kpi-ctr"),
+      cpc: document.getElementById("kpi-cpc"),
+      ecpm: document.getElementById("kpi-ecpm"),
+      rpm: document.getElementById("kpi-rpm"),
+      insight: document.getElementById("calc-insight"),
+      vatPreview: document.getElementById("vat-preview")
+    };
+
+    const snapTbody = document.getElementById("snap-tbody");
+    const snapLabel = document.getElementById("snap-label");
+    const snapChannel = document.getElementById("snap-channel");
+
+    const fmtInt = new Intl.NumberFormat("it-IT");
+    const fmtEur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+    const fmtPct = (v) => `${v.toFixed(2).replace(".", ",")}%`;
+
+    function resolveNetAmount(enteredAmount, vatRate, mode) {
+      const val = Math.max(0, Number(enteredAmount) || 0);
+      const rate = Math.max(0, Math.min(100, Number(vatRate) || 0));
+      return mode === "gross" ? val / (1 + rate / 100) : val;
+    }
+
+    function computeVat(item) {
+      const net = Math.max(0, Number(item.revenue) || 0);
+      const vatRate = Math.max(0, Math.min(100, Number(item.vatRate) || 0));
+      const vatAmount = net * (vatRate / 100);
+      const gross = net + vatAmount;
+      return { net, vatRate, vatAmount, gross };
+    }
+
+    function computeMetrics(item) {
+      const pageviews = Math.max(0, Number(item.pageviews) || 0);
+      const impressions = Math.max(0, Number(item.impressions) || 0);
+      const clicks = Math.max(0, Number(item.clicks) || 0);
+      const { net, vatRate, vatAmount, gross } = computeVat(item);
+
+      const ctr = impressions > 0 ? (clicks / impressions) * 100 : 0;
+      const cpc = clicks > 0 ? net / clicks : 0;
+      const ecpm = impressions > 0 ? (net / impressions) * 1000 : 0;
+      const rpm = pageviews > 0 ? (net / pageviews) * 1000 : 0;
+      const adsPerPage = pageviews > 0 ? impressions / pageviews : 0;
+      return { ctr, cpc, ecpm, rpm, adsPerPage, net, vatRate, vatAmount, gross };
+    }
+
+    function readCurrentValues() {
+      const vatRate = Math.max(0, Math.min(100, Number(inputs.vatRate.value) || 0));
+      const netRevenue = resolveNetAmount(inputs.revenue.value, vatRate, inputs.revenueMode.value);
+      return {
+        pageviews: Math.max(0, Number(inputs.pageviews.value) || 0),
+        impressions: Math.max(0, Number(inputs.impressions.value) || 0),
+        clicks: Math.max(0, Number(inputs.clicks.value) || 0),
+        revenue: netRevenue,
+        vatRate
+      };
+    }
+
+    function updateCalculator() {
+      const data = readCurrentValues();
+      const m = computeMetrics(data);
+
+      const modeLabel = inputs.revenueMode.value === "gross" ? "Scorporo" : "Calcolo";
+      kpis.vatPreview.innerHTML =
+        `${modeLabel}: Imponibile <strong>${fmtEur.format(m.net)}</strong> + ` +
+        `IVA (${m.vatRate}%) <strong>${fmtEur.format(m.vatAmount)}</strong> = ` +
+        `Totale <strong>${fmtEur.format(m.gross)}</strong>`;
+
+      kpis.ctr.textContent = fmtPct(m.ctr);
+      kpis.cpc.textContent = fmtEur.format(m.cpc);
+      kpis.ecpm.textContent = fmtEur.format(m.ecpm);
+      kpis.rpm.textContent = fmtEur.format(m.rpm);
+
+      kpis.insight.textContent =
+        `In media ogni pagina genera ${m.adsPerPage.toFixed(2).replace(".", ",")} impression. ` +
+        `L'RPM pagina netto (${fmtEur.format(m.rpm)}) confronta la resa complessiva della pagina; ` +
+        `l'eCPM netto (${fmtEur.format(m.ecpm)}) misura la resa di 1.000 singoli annunci caricati.`;
+    }
+
+    function loadSnapshots() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_SNAPSHOTS];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_SNAPSHOTS];
+      } catch {
+        return [...DEFAULT_SNAPSHOTS];
+      }
+    }
+
+    function saveSnapshots(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function renderSnapshots() {
+      const list = loadSnapshots();
+      const enriched = list.map((item) => ({ ...item, metrics: computeMetrics(item) }));
+      const maxRpm = Math.max(...enriched.map((x) => x.metrics.rpm), 0);
+
+      snapTbody.innerHTML = "";
+
+      enriched.forEach((item) => {
+        const tr = document.createElement("tr");
+        const isBest = maxRpm > 0 && Math.abs(item.metrics.rpm - maxRpm) < 0.001;
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = item.label;
+        if (isBest) {
+          const badge = document.createElement("span");
+          badge.className = "badge-top";
+          badge.textContent = "Top RPM";
+          nameCell.appendChild(badge);
+        }
+
+        const cells = [
+          item.channel,
+          fmtInt.format(item.pageviews),
+          fmtInt.format(item.impressions),
+          fmtInt.format(item.clicks),
+          fmtEur.format(item.metrics.net),
+          `${fmtEur.format(item.metrics.vatAmount)} (${item.metrics.vatRate}%)`,
+          fmtEur.format(item.metrics.gross),
+          fmtPct(item.metrics.ctr),
+          fmtEur.format(item.metrics.cpc),
+          fmtEur.format(item.metrics.ecpm),
+          fmtEur.format(item.metrics.rpm)
+        ];
+
+        tr.appendChild(nameCell);
+        cells.forEach((text) => {
+          const td = document.createElement("td");
+          td.textContent = text;
+          tr.appendChild(td);
+        });
+
+        snapTbody.appendChild(tr);
+      });
+    }
+
+    Object.values(inputs).forEach((el) => {
+      el.addEventListener("input", updateCalculator);
+      el.addEventListener("change", updateCalculator);
+    });
+
+    document.querySelectorAll("[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        inputs.pageviews.value = p.pageviews;
+        inputs.impressions.value = p.impressions;
+        inputs.clicks.value = p.clicks;
+        inputs.revenueMode.value = p.mode;
+        inputs.revenue.value = p.revenue.toFixed(2);
+        inputs.vatRate.value = p.vatRate;
+        updateCalculator();
+      });
+    });
+
+    document.getElementById("btn-add-snap").addEventListener("click", () => {
+      const label = snapLabel.value.trim() || `Snapshot ${new Date().toLocaleTimeString("it-IT")}`;
+      const list = loadSnapshots();
+      list.unshift({
+        label,
+        channel: snapChannel.value,
+        ...readCurrentValues()
+      });
+      saveSnapshots(list);
+      snapLabel.value = "";
+      renderSnapshots();
+    });
+
+    document.getElementById("btn-reset-snaps").addEventListener("click", () => {
+      saveSnapshots([...DEFAULT_SNAPSHOTS]);
+      renderSnapshots();
+    });
+
+    updateCalculator();
+    renderSnapshots();
+  </script>
+</body>
+</html>

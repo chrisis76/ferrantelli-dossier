@@ -1,0 +1,31 @@
+# Modulo 03 — Paid Media, UTM & Calcolatori (CPC, CPA, ROAS)
+
+## Obiettivo
+Collegare la spesa pubblicitaria (**Google Ads, Meta Ads, LinkedIn Ads, Email**) alla misurazione precisa su GA4 tramite **parametri UTM** e simulare la sostenibilità economica di una campagna prima di investire budget reale.
+
+## File coinvolti
+* `modulo-03-utm-ads/index.html`: micro-app in HTML/CSS/JavaScript puro contenente l'**UTM Builder** e il **Calcolatore di Budget, CPA e ROAS di break-even**.
+
+## Come funzionano i parametri UTM
+I parametri UTM sono etichette aggiunte alla fine di un URL (dopo `?`). Non cambiano la pagina visualizzata dall'utente, ma permettono a **GA4** di attribuire esattamente ogni visita e conversione alla sorgente giusta:
+* `utm_source` *(obbligatorio)*: da dove arriva il clic (es. `google`, `meta`, `linkedin`, `newsletter`).
+* `utm_medium` *(obbligatorio)*: il canale o tipo di traffico (es. `cpc`, `paid_social`, `email`, `qr`).
+* `utm_campaign` *(obbligatorio)*: il nome della campagna (es. `lancio_autunno_2026`).
+* `utm_content` *(opzionale)*: la variante creativa o il pulsante testato (es. `banner_a`, `cta_header`).
+* `utm_term` *(opzionale)*: la parola chiave o il pubblico target (es. `consulenza_ai`).
+
+**Regola operativa:** usa sempre minuscole e trattini bassi (`_`) senza spazi o accenti, per evitare che GA4 divida i dati in righe duplicate (es. `Meta` vs `meta`).
+
+## Formule del Calcolatore Paid Media
+* **Clic stimati** = `Budget / CPC`
+* **Conversioni stimate** = `Clic × (Tasso di conversione % / 100)`
+* **CPA (Costo per acquisizione)** = `Budget / Conversioni`
+* **Ricavo stimato** = `Conversioni × Valore medio ordine (AOV)`
+* **ROAS (Return on Ad Spend)** = `Ricavo / Budget`
+* **ROAS di Break-even** = `100 / Margine %` (es. con margine del 40%, il ROAS minimo per andare in pari è `2.5x`).
+* **Utile / Perdita stimata** = `(Ricavo × Margine % / 100) - Budget`
+
+## Verifica pratica
+1. Apri `modulo-03-utm-ads/index.html` con Live Server.
+2. Compila un link di esempio nell'UTM Builder (es. `source: meta`, `medium: paid_social`, `campaign: demo_test`) e controlla che spazi e maiuscole vengano normalizzati in automatico.
+3. Prova a modificare `CPC` o `Margine %` nel calcolatore per vedere quando la campagna passa da **In perdita** a **Sostenibile**.

@@ -1,0 +1,594 @@
+{
+  "id": "jcWm2vZDF7P02TQp",
+  "name": "My workflow",
+  "description": null,
+  "active": false,
+  "activeVersionId": null,
+  "createdAt": "2026-12-21T17:31:24.29Z",
+  "updatedAt": "2026-12-23T04:55:04.347Z",
+  "isArchived": false,
+  "versionId": "eb6918f5-8127-4691-9dfe-61569ebaa4a5",
+  "versionCounter": 169,
+  "sourceWorkflowId": null,
+  "triggerCount": 0,
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-demo",
+        "options": {
+          "allowedOrigins": "http://127.0.0.1:5500"
+        }
+      },
+      "id": "1de59a6f-0d46-4dd3-a918-3153fcf1cda1",
+      "name": "Webhook",
+      "webhookId": "16a91d05-854a-49b1-b238-14b9613ff7ec",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -288,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1tHbouX8CDLsvzP_BoVhPTBH-G9cgU0HzimHgS41F6WA/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Foglio1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1tHbouX8CDLsvzP_BoVhPTBH-G9cgU0HzimHgS41F6WA/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "timestamp": "={{ $json.body.timestamp }}",
+            "nome": "={{ $json.body.contact.full_name }}",
+            "email": "={{ $json.body.contact.email }}",
+            "interesse": "={{ $json.body.interest }}",
+            "sorgente": "={{ $json.body.attribution.utm_source }}",
+            "stato": "={{ $json.body.crm_status }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "timestamp",
+              "displayName": "timestamp",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "nome",
+              "displayName": "nome",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "interesse",
+              "displayName": "interesse",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "sorgente",
+              "displayName": "sorgente",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "stato",
+              "displayName": "stato",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "8410db38-35f1-4ca5-8456-efe0a42eba88",
+      "name": "Append row in sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        64,
+        -112
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CXHGxkJQCx4RD2hC",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fromEmail": "chrisis.more@gmail.com",
+        "toEmail": "={{ $('Webhook').item.json.body.contact.email }}",
+        "subject": "=Richiesta ricevuta: {{ $('Webhook').item.json.body.interest }}",
+        "emailFormat": "text",
+        "text": "=Plaintext\nCiao {{ $('Webhook').item.json.body.contact.full_name }}\n\nabbiamo registrato la tua richiesta per l'area \"{{ $('Webhook').item.json.body.interest }}\" \nTi risponderemo al più presto.",
+        "options": {}
+      },
+      "id": "d1ef7894-0106-4624-b1e0-59fcc140b860",
+      "name": "Send an Email",
+      "webhookId": "74a4a753-9032-448c-b469-46f396fd69ce",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        288,
+        -112
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "plN0yPmx5mmxwBMg",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:8080/api/v1/Lead",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Api-Key",
+              "value": "7989a3d7851177e1035ddb587b89f84d"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "=json",
+        "bodyParameters": {
+          "parameters": [
+            {}
+          ]
+        },
+        "jsonBody": "={\n  \"lastName\": \"{{ $('Webhook').item.json.body.contact.full_name }}\",\n  \"emailAddress\": \"{{ $('Webhook').item.json.body.contact.email }}\",\n  \"description\": \"Interesse: {{ $('Webhook').item.json.body.interest }} | Sorgente: {{ $('Webhook').item.json.body.attribution?.utm_source || 'diretto' }}\",\n  \"status\": \"New\",\n  \"source\": \"Web Site\"\n}",
+        "options": {}
+      },
+      "id": "c6f4a1c3-aab1-4620-ac57-fc8d7cd7cbe4",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        528,
+        -112
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "6870980638",
+        "text": "=🔔 Nuovo Lead registrato!\nNome: {{ $('Webhook').item.json.body.contact.full_name }}\nEmail: {{ $('Webhook').item.json.body.contact.email }}\nInteresse: {{ $('Webhook').item.json.body.interest }}\nSorgente: {{ $('Webhook').item.json.body.attribution?.utm_source || 'diretto' }}",
+        "additionalFields": {}
+      },
+      "id": "7887285f-6e76-47d1-be6c-d7aa605a8f84",
+      "name": "Send a text message",
+      "webhookId": "d1e859f3-fcb9-4904-91fd-baed03c44535",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        80
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "p9LqZQ9r2YaSgZPa",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-3-flash-preview",
+          "mode": "list",
+          "cachedResultName": "Gemini 3 Flash Preview"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Analizza questo lead in ingresso e rispondi ESCLUSIVAMENTE con un JSON valido (nessun testo extra, nessun markdown, nessun ```json).\n\nDati del lead:\n- Nome: {{ $('Webhook').item.json.body.contact.full_name }}\n- Email: {{ $('Webhook').item.json.body.contact.email }}\n- Interesse: {{ $('Webhook').item.json.body.interest }}\n- Sorgente: {{ $('Webhook').item.json.body.attribution?.utm_source || 'diretto' }}\n\nAssegna uno score da 1 a 10 sommando questi criteri:\n- Email aziendale (non gmail/hotmail/yahoo/libero): +3 punti\n- Email generica ma realistica: +1 punto\n- Email fittizia o di test (es. test@, example.com): 0 punti\n- Interesse specifico o con urgenza/progetto chiaro: +6 punti\n- Interesse generico (es. solo \"info\"): +2 punti\n- Sorgente utm_source valorizzata (non \"diretto\"): +2 punti\n- Nome e cognome completi e realistici: +1 punto\n\nFormato di risposta richiesto:\n{\"score\": 7, \"summary\": \"Breve riassunto in 1 riga\"}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "id": "26e9dab4-04ae-4729-9d99-9798cb9d7265",
+      "name": "Message a model",
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "executeOnce": false,
+      "alwaysOutputData": false,
+      "retryOnFail": false,
+      "position": [
+        -272,
+        80
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DcrccxWTNPcSAKLa",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.item.json.content?.parts?.[0]?.text\n  ?? $input.item.json.text\n  ?? $input.item.json.response\n  ?? '{}';\n\nconst cleaned = raw.replace(/```json|```/g, '').trim();\nconst parsed = JSON.parse(cleaned);\n\nreturn {\n  json: {\n    score: Number(parsed.score) || 0,\n    summary: parsed.summary || 'Nessun riassunto disponibile'\n  }\n};"
+      },
+      "id": "b02dcf87-96f8-477e-a100-cb49f022b09a",
+      "name": "Code in JavaScript",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        16,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "beb23354-cb9e-4f60-a98a-c01e1c1efd54",
+              "leftValue": "={{ $json.score }}",
+              "rightValue": 7,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "1df0d1f7-b67c-4f20-85b7-6005b4cb7214",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        176,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Legge il body (gestisce sia oggetto JSON già parsato che stringa grezza)\nconst raw = $input.first().json.body;\nconst data = typeof raw === 'string' ? JSON.parse(raw) : (raw || {});\nconst contact = data.contact || {};\nconst attr = data.attribution || {};\n\n// Divide \"Nome Cognome\" in due campi pronti per EspoCRM\nconst fullName = (contact.full_name || '').trim();\nconst nameParts = fullName.split(/\\s+/).filter(Boolean);\nconst firstName = nameParts[0] || '';\nconst lastName = nameParts.slice(1).join(' ') || '-';\n\nreturn [\n  {\n    json: {\n      event_id: data.event_id || `lead_${Math.floor(Date.now() / 1000)}`,\n      timestamp: data.timestamp || new Date().toISOString(),\n      full_name: fullName,\n      first_name: firstName,\n      last_name: lastName,\n      email: (contact.email || '').trim().toLowerCase(),\n      interest: data.interest || '',\n      crm_status: data.crm_status || 'nuovo_lead',\n      // Attribuzione normalizzata (mai undefined)\n      utm_source: attr.utm_source || 'diretto',\n      utm_medium: attr.utm_medium || '',\n      utm_campaign: attr.utm_campaign || '',\n      utm_term: attr.utm_term || '',\n      utm_content: attr.utm_content || '',\n      gclid: attr.gclid || '',\n      fbclid: attr.fbclid || '',\n      landing_page: attr.landing_page || ''\n    }\n  }\n];"
+      },
+      "id": "8982319f-c281-409c-a9b0-ba5e13b479f9",
+      "name": "Normalizza Lead",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -112,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "value": "={{ $('Normalizza Lead').item.json.email }}",
+        "dataPropertyName": "email_hash"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        320,
+        192
+      ],
+      "id": "037b2fdd-7230-4eb4-abdc-062be9d712eb",
+      "name": "Crypto"
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $('Normalizza Lead').item.json;\nconst emailHash = $input.first().json.email_hash;\nconst eventTimeUnix = Math.floor(Date.now() / 1000);\n\nconst userData = {\n  em: [emailHash]\n};\n\n// Aggiunge fbc solo se il lead arriva da un clic Meta (fbclid presente)\nif (lead.fbclid) {\n  userData.fbc = `fb.1.${eventTimeUnix}.${lead.fbclid}`;\n}\n\nreturn [\n  {\n    json: {\n      capi_payload: {\n        data: [\n          {\n            event_name: \"Lead\",\n            event_time: eventTimeUnix,\n            event_id: lead.event_id || `lead_${eventTimeUnix}`,\n            action_source: \"website\",\n            user_data: userData,\n            custom_data: {\n              interest: lead.interest || \"\",\n              utm_campaign: lead.utm_campaign || \"none\",\n              score: $json.score ?? null\n            }\n          }\n        ]\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        64
+      ],
+      "id": "5c51e15a-5941-474a-8555-72abc37f178e",
+      "name": "Prepara Meta CAPI"
+    },
+    {
+      "parameters": {
+        "jsCode": "const lead = $('Normalizza Lead').item.json;\nconst emailHash = $input.first().json.email_hash;\n\n// Formatta la data/ora nello standard richiesto da Google Ads API (yyyy-MM-dd HH:mm:ss+00:00)\nconst now = new Date();\nconst pad = (n) => String(n).padStart(2, '0');\nconst conversionDateTime = `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())} ${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}+00:00`;\n\nreturn [\n  {\n    json: {\n      google_ads_payload: {\n        conversions: [\n          {\n            gclid: lead.gclid || null,\n            conversionAction: \"customers/<TUO_CUSTOMER_ID>/conversionActions/<TUO_CONVERSION_ID>\",\n            conversionDateTime,\n            conversionValue: Number($json.score || 0),\n            currencyCode: \"EUR\",\n            userIdentifiers: [\n              {\n                hashedEmail: emailHash\n              }\n            ]\n          }\n        ],\n        partialFailure: true\n      }\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        784,
+        272
+      ],
+      "id": "e335096b-7cbf-403f-bab8-e0d93d87d28d",
+      "name": "Prepara Google Ads"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1532d6e4-9263-4fe7-8e79-a76c042bf96b",
+              "leftValue": "={{ ($('Normalizza Lead').item.json.fbclid || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        544,
+        192
+      ],
+      "id": "ecde670b-d78d-44e6-abc2-67f42f86f3bd",
+      "name": "If: Ha fbclid?"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c099b857-09b4-4284-b6d0-add8afe71c3b",
+              "leftValue": "={{ ($('Normalizza Lead').item.json.gclid || '').trim() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        560,
+        336
+      ],
+      "id": "0556c37e-3b38-47bd-83ab-65b6eb725f1f",
+      "name": "If: Ha gclid?"
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalizza Lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        []
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizza Lead": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "If: Ha fbclid?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "If: Ha gclid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepara Meta CAPI": {
+      "main": [
+        []
+      ]
+    },
+    "Prepara Google Ads": {
+      "main": [
+        []
+      ]
+    },
+    "If: Ha fbclid?": {
+      "main": [
+        [
+          {
+            "node": "Prepara Meta CAPI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If: Ha gclid?": {
+      "main": [
+        [
+          {
+            "node": "Prepara Google Ads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "nodeGroups": [],
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": [],
+  "shared": [
+    {
+      "role": "workflow:owner",
+      "workflowId": "jcWm2vZDF7P02TQp",
+      "projectId": "0uUELgAQCLa1SkeJ",
+      "project": {
+        "id": "0uUELgAQCLa1SkeJ",
+        "name": "Christian Ferrantelli <chrisis.more@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "46264418-4a8e-4b88-b64e-d5653e941592",
+        "createdAt": "2026-11-04T14:25:19.425Z",
+        "updatedAt": "2026-11-04T14:31:16.247Z"
+      },
+      "createdAt": "2026-12-21T17:31:24.294Z",
+      "updatedAt": "2026-12-21T17:31:24.294Z"
+    }
+  ],
+  "activeVersion": null,
+  "parentFolder": null
+}

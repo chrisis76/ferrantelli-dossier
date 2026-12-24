@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  @file        modulo-10-datalayer-lead/index.html
+  @module      10 - DataLayer & Tracciamento Lead (GTM -> GA4)
+  @doc         modulo-10-datalayer-lead/metriche-datalayer-lead.md
+  @description Demo interattiva isolata basata sul Modulo 06:
+               1. Cattura automatica parametri UTM / gclid / fbclid dall'URL
+               2. Persistenza in sessionStorage (sopravvive ai cambi pagina)
+               3. Push strutturato nel dataLayer (event: "generate_lead") per GTM -> GA4
+               4. Generazione payload JSON arricchito per il Webhook n8n
+               5. Anteprima evento server-side Meta CAPI con hash SHA-256 reale
+               6. Mini-pipeline CRM locale salvata in localStorage (chiave isolata)
+  =============================================================================
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Modulo 10: DataLayer &amp; Tracking Lead (GTM → GA4)</title>
+  <meta name="description" content="Demo didattica di tracciamento lead via dataLayer.push (generate_lead) verso Google Tag Manager e GA4, con attribuzione UTM/gclid/fbclid e anteprima Meta CAPI." />
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <header>
+    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+    <h1>Marketing Lab — Modulo 10: DataLayer &amp; Tracking Lead (GTM → GA4)</h1>
+    <p>
+      Validazione form &rarr; invio evento personalizzato <code>generate_lead</code> via <code>dataLayer.push(...)</code> &rarr;
+      intercettazione in <strong>GTM</strong> e invio a <strong>GA4</strong>, mantenendo attiva la cattura UTM in <code>sessionStorage</code>.
+      Riferimento tecnico: <code>modulo-10-datalayer-lead/metriche-datalayer-lead.md</code>.
+    </p>
+  </header>
+
+  <main>
+    <!-- SEZIONE 0: Ispezione in tempo reale dei dati salvati in sessionStorage -->
+    <section class="card">
+      <h2>0. Attribuzione catturata dall'URL (<code>sessionStorage</code>)</h2>
+      <p style="font-size: 0.85rem; color: #6b7280; margin-top: 0;">
+        Questi parametri restano memorizzati anche se l'utente naviga verso una pagina interna senza query string.
+      </p>
+      <pre id="attribution-live">{}</pre>
+      <div class="badge-row">
+        <button id="btn-sim-meta" type="button" class="btn-secondary btn-sm">Simula arrivo da Meta Ads</button>
+        <button id="btn-sim-google" type="button" class="btn-secondary btn-sm">Simula arrivo da Google Ads</button>
+        <button id="btn-sim-clear" type="button" class="btn-secondary btn-sm">Azzera sessionStorage</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <!-- SEZIONE 1: Form di acquisizione lead (novalidate disabilita i popup HTML nativi così gestiamo errori in JS) -->
+      <div class="card">
+        <h2>1. Form di acquisizione lead (con <code>dataLayer.push</code>)</h2>
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="lead-name">Nome e Cognome *</label>
+            <input id="lead-name" type="text" placeholder="es. Mario Rossi" required />
+          </div>
+
+          <div class="field">
+            <label for="lead-email">Email *</label>
+            <input id="lead-email" type="email" placeholder="mario.rossi@esempio.it" required />
+          </div>
+
+          <div class="field">
+            <label for="lead-interest">Area di interesse *</label>
+            <select id="lead-interest">
+              <option value="automazione_ai">Automazione &amp; AI per uffici</option>
+              <option value="sito_seo_geo">Sito Web, SEO &amp; GEO</option>
+              <option value="ads_tracking">Tracking GA4 &amp; Paid Media</option>
+              <option value="crm_erp">Analisi CRM / ERP (EspoCRM, Odoo)</option>
+            </select>
+          </div>
+
+          <!-- Usata solo se sessionStorage non contiene ancora un utm_source -->
+          <div class="field">
+            <label for="lead-source">Sorgente di fallback (se non c'è UTM salvato)</label>
+            <select id="lead-source">
+              <option value="diretto">diretto</option>
+              <option value="organic_seo">organic_seo</option>
+              <option value="google_ads">google_ads</option>
+              <option value="meta_ads">meta_ads</option>
+              <option value="linkedin">linkedin</option>
+            </select>
+          </div>
+
+          <!-- Scelta tra sola simulazione locale o chiamata HTTP POST reale -->
+          <div class="field">
+            <label for="lead-destination">Destinazione dati</label>
+            <select id="lead-destination">
+              <option value="local" selected>Solo simulazione locale (mostra JSON, dataLayer e salva nel browser)</option>
+              <option value="n8n">Locale + Invia a n8n (Webhook POST)</option>
+              <option value="custom">Locale + Webhook personalizzato</option>
+            </select>
+          </div>
+
+          <!-- Campo URL nascosto finché l'utente non seleziona "n8n" o "custom" -->
+          <div class="field" id="webhook-url-group" style="display: none;">
+            <label for="webhook-url">URL Webhook di destinazione</label>
+            <input id="webhook-url" type="url" placeholder="http://127.0.0.1:5678/webhook-test/lead-demo" />
+            <span class="hint">Usa il Test URL in prova oppure il Production URL a workflow attivo.</span>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="lead-consent" type="checkbox" />
+            <span>Acconsento al trattamento dei dati di questa <strong>simulazione locale</strong> (invio esterno eseguito solo se selezionato sopra).</span>
+          </label>
+
+          <button type="submit">Invia lead e genera evento GTM</button>
+          <div id="form-feedback" class="feedback"></div>
+        </form>
+      </div>
+
+      <!-- SEZIONI 2 & 3: Anteprime JSON (Webhook n8n + Meta CAPI server-side) -->
+      <div class="card">
+        <h2>2. Payload JSON per n8n Webhook</h2>
+        <p style="font-size: 0.85rem; color: #6b7280; margin-top: 0;">
+          Contiene l'oggetto <code>attribution</code> pronto da mappare su Google Sheets ed EspoCRM.
+        </p>
+        <pre id="webhook-preview">{
+  "status": "in_attesa_del_primo_invio"
+}</pre>
+
+        <div class="sub-section">
+          <h2 style="font-size: 1rem;">3. Anteprima evento Server-Side (Meta CAPI)</h2>
+          <p style="font-size: 0.82rem; color: #6b7280; margin-top: 0;">
+            Simulazione del payload che <strong>n8n</strong> invierà lato server sui lead qualificati (<code>score &gt;= 7</code>), con email con hash <code>SHA-256</code>.
+          </p>
+          <pre id="capi-preview">{
+  "status": "in_attesa_di_un_lead"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 4: Tabella locale di verifica (salvata in localStorage) -->
+    <section class="card">
+      <h2>4. Mini-pipeline CRM con Attribuzione (<code>localStorage</code>)</h2>
+      <div class="actions">
+        <button id="btn-export-json" type="button" class="btn-secondary">Esporta JSON</button>
+        <button id="btn-clear-leads" type="button" class="btn-secondary">Svuota elenco locale</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data/Ora</th>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Interesse</th>
+              <th>Sorgente</th>
+              <th>Campagna</th>
+              <th>Click ID</th>
+              <th>Stato</th>
+            </tr>
+          </thead>
+          <tbody id="crm-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // COSTANTI DI CONFIGURAZIONE
+    // =========================================================================
+    // Chiave usata in localStorage (isolata dal Modulo 05 e dal Modulo 06)
+    const STORAGE_KEY = "marketing_lab_mod10_leads";
+
+    // Chiave usata in sessionStorage (resta attiva finché la scheda del browser è aperta)
+    const ATTRIBUTION_KEY = "lead_attribution";
+
+    // Elenco esatto dei parametri marketing da intercettare nell'URL (?chiave=valore)
+    const ATTRIBUTION_PARAMS = [
+      "utm_source",   // Es. google, meta, linkedin
+      "utm_medium",   // Es. cpc, social, email
+      "utm_campaign", // Nome della campagna
+      "utm_term",     // Parola chiave (tipico di Google Ads)
+      "utm_content",  // Variante creatività/annuncio
+      "gclid",        // Google Click Identifier (per conversioni offline Google Ads)
+      "fbclid"        // Facebook/Meta Click Identifier (per cookie fbc / Meta CAPI)
+    ];
+
+    // Indirizzo di default precompilato quando si seleziona "n8n"
+    const DEFAULT_N8N_WEBHOOK_URL = "http://127.0.0.1:5678/webhook-test/lead-demo";
+
+    // =========================================================================
+    // 1. GESTIONE ATTRIBUZIONE (URLSearchParams + sessionStorage)
+    // =========================================================================
+
+    function loadStoredAttribution() {
+      try {
+        return JSON.parse(sessionStorage.getItem(ATTRIBUTION_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function captureAttributionFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const stored = loadStoredAttribution();
+      let updated = false;
+
+      for (const key of ATTRIBUTION_PARAMS) {
+        const val = params.get(key);
+        if (val) {
+          stored[key] = val;
+          updated = true;
+        }
+      }
+
+      if (!stored.landing_page) {
+        stored.landing_page = window.location.pathname;
+        updated = true;
+      }
+
+      if (updated) {
+        sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(stored));
+      }
+
+      renderAttributionPanel();
+    }
+
+    function getEffectiveAttribution(fallbackSource) {
+      const saved = loadStoredAttribution();
+      return {
+        utm_source: saved.utm_source || fallbackSource || "diretto",
+        utm_medium: saved.utm_medium || "",
+        utm_campaign: saved.utm_campaign || "",
+        utm_term: saved.utm_term || "",
+        utm_content: saved.utm_content || "",
+        gclid: saved.gclid || "",
+        fbclid: saved.fbclid || "",
+        landing_page: saved.landing_page || window.location.pathname
+      };
+    }
+
+    function renderAttributionPanel() {
+      const saved = loadStoredAttribution();
+      document.getElementById("attribution-live").textContent = JSON.stringify(saved, null, 2);
+    }
+
+    document.getElementById("btn-sim-meta").addEventListener("click", () => {
+      const simulated = {
+        utm_source: "meta",
+        utm_medium: "cpc",
+        utm_campaign: "lead_dicembre_2026",
+        utm_content: "reel_automazione",
+        fbclid: "IwAR_TEST_META_12345",
+        landing_page: window.location.pathname
+      };
+      sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(simulated));
+      renderAttributionPanel();
+    });
+
+    document.getElementById("btn-sim-google").addEventListener("click", () => {
+      const simulated = {
+        utm_source: "google",
+        utm_medium: "cpc",
+        utm_campaign: "search_crm_automation",
+        utm_term: "automazione ufficio n8n",
+        gclid: "Cj0KCQ_TEST_GOOGLE_67890",
+        landing_page: window.location.pathname
+      };
+      sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(simulated));
+      renderAttributionPanel();
+    });
+
+    document.getElementById("btn-sim-clear").addEventListener("click", () => {
+      sessionStorage.removeItem(ATTRIBUTION_KEY);
+      renderAttributionPanel();
+    });
+
+    // =========================================================================
+    // 2. HASH SHA-256 (Web Crypto API nativa per Meta CAPI / Enhanced Conversions)
+    // =========================================================================
+
+    async function sha256Hex(value) {
+      const normalized = String(value || "").trim().toLowerCase();
+      if (!window.crypto?.subtle) {
+        return "richiede_contesto_sicuro_localhost_o_https";
+      }
+      const data = new TextEncoder().encode(normalized);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    // =========================================================================
+    // 3. HELPER DATALAYER (GTM -> GA4)
+    // =========================================================================
+
+    /**
+     * Invia l'evento personalizzato "generate_lead" al dataLayer di Google Tag Manager.
+     * Viene chiamato solo dopo la validazione del form (e dopo risposta OK se c'è un webhook).
+     * Nessun dato personale in chiaro (nome/email) viene pushato nel dataLayer.
+     * @param {Object} payload - Oggetto lead già costruito e validato.
+     */
+    function pushGenerateLeadToDataLayer(payload) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "generate_lead",
+        form_id: "modulo_10_lead",
+        modulo_provenienza: "modulo_10",
+        event_id: payload.event_id,
+        lead_interest: payload.interest,
+        utm_source: payload.attribution.utm_source,
+        utm_campaign: payload.attribution.utm_campaign || "none"
+      });
+    }
+
+    // =========================================================================
+    // 4. GESTIONE MENU DESTINAZIONE WEBHOOK (locale vs n8n vs custom)
+    // =========================================================================
+    const destSelect = document.getElementById("lead-destination");
+    const webhookUrlGroup = document.getElementById("webhook-url-group");
+    const webhookUrlInput = document.getElementById("webhook-url");
+
+    destSelect.addEventListener("change", () => {
+      const mode = destSelect.value;
+      webhookUrlGroup.style.display = mode === "local" ? "none" : "flex";
+      if (mode === "n8n") {
+        webhookUrlInput.value = DEFAULT_N8N_WEBHOOK_URL;
+        webhookUrlInput.placeholder = DEFAULT_N8N_WEBHOOK_URL;
+      } else if (mode === "custom") {
+        webhookUrlInput.value = "";
+        webhookUrlInput.placeholder = "https://hook.eu1.make.com/... oppure URL del CRM";
+      }
+    });
+
+    // =========================================================================
+    // 5. MINI-PIPELINE CRM IN LOCALSTORAGE
+    // =========================================================================
+
+    function loadLeads() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLeads(leads) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+    }
+
+    function renderCrmTable() {
+      const leads = loadLeads();
+      const tbody = document.getElementById("crm-body");
+
+      if (leads.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color: #6b7280;">Nessun lead registrato nel Modulo 10.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = leads.slice().reverse().map((l) => {
+        const attr = l.attribution || {};
+        const clickId = attr.gclid || attr.fbclid || "-";
+        return `
+          <tr>
+            <td>${new Date(l.timestamp).toLocaleString("it-IT")}</td>
+            <td>${l.contact.full_name}</td>
+            <td>${l.contact.email}</td>
+            <td>${l.interest}</td>
+            <td>${attr.utm_source || "diretto"}</td>
+            <td>${attr.utm_campaign || "-"}</td>
+            <td>${clickId}</td>
+            <td><strong>${l.crm_status}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 6. INVIO DEL FORM, DATALAYER PUSH, COSTRUZIONE PAYLOAD E CHIAMATA WEBHOOK
+    // =========================================================================
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("lead-name").value.trim();
+      const email = document.getElementById("lead-email").value.trim();
+      const interest = document.getElementById("lead-interest").value;
+      const fallbackSource = document.getElementById("lead-source").value;
+      const consent = document.getElementById("lead-consent").checked;
+      const mode = destSelect.value;
+      const targetUrl = webhookUrlInput.value.trim();
+      const feedback = document.getElementById("form-feedback");
+
+      // Validazioni base lato client (se falliscono, NON parte il dataLayer.push)
+      if (!name || !email || !email.includes("@")) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Inserisci nome e un indirizzo email valido.";
+        return;
+      }
+
+      if (!consent) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Devi accettare il consenso privacy della simulazione per proseguire.";
+        return;
+      }
+
+      if (mode !== "local" && !targetUrl) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Inserisci l'URL del Webhook prima di inviare.";
+        return;
+      }
+
+      const attribution = getEffectiveAttribution(fallbackSource);
+      const emailHash = await sha256Hex(email);
+      const eventTimeUnix = Math.floor(Date.now() / 1000);
+      const eventId = `lead_${eventTimeUnix}_${Math.random().toString(36).slice(2, 8)}`;
+
+      const payload = {
+        event: "lead_created_mod10",
+        event_id: eventId,
+        timestamp: new Date().toISOString(),
+        contact: {
+          full_name: name,
+          email: email.toLowerCase()
+        },
+        interest,
+        attribution,
+        gdpr_consent: true,
+        crm_status: "nuovo_lead",
+        delivery_mode: mode
+      };
+
+      const capiPreview = {
+        data: [
+          {
+            event_name: "Lead",
+            event_time: eventTimeUnix,
+            event_id: eventId,
+            action_source: "website",
+            user_data: {
+              em: [emailHash],
+              ...(attribution.fbclid ? { fbc: `fb.1.${eventTimeUnix}.${attribution.fbclid}` } : {})
+            },
+            custom_data: {
+              interest,
+              utm_campaign: attribution.utm_campaign || "none"
+            }
+          }
+        ]
+      };
+
+      const leads = loadLeads();
+      leads.push(payload);
+      saveLeads(leads);
+      document.getElementById("webhook-preview").textContent = JSON.stringify(payload, null, 2);
+      document.getElementById("capi-preview").textContent = JSON.stringify(capiPreview, null, 2);
+      renderCrmTable();
+
+      // Modalità locale: invia subito l'evento "generate_lead" al dataLayer
+      if (mode === "local") {
+        pushGenerateLeadToDataLayer(payload);
+        feedback.className = "feedback ok";
+        feedback.textContent = `Lead "${name}" salvato in locale con attribuzione "${attribution.utm_source}" ed evento "generate_lead" inviato al dataLayer.`;
+        e.target.reset();
+        webhookUrlGroup.style.display = "none";
+        return;
+      }
+
+      // Modalità webhook: invia "generate_lead" al dataLayer solo dopo risposta HTTP OK
+      try {
+        const res = await fetch(targetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        pushGenerateLeadToDataLayer(payload);
+        feedback.className = "feedback ok";
+        feedback.textContent = `Lead "${name}" inviato a ${mode === "n8n" ? "n8n" : "webhook esterno"} ed evento "generate_lead" inviato al dataLayer!`;
+        e.target.reset();
+        webhookUrlGroup.style.display = "none";
+      } catch (err) {
+        console.error("[Webhook] Errore di invio:", err);
+        feedback.className = "feedback err";
+        feedback.textContent = `Lead salvato in locale, ma invio al webhook fallito (${err.message}). Evento generate_lead NON inviato al dataLayer.`;
+      }
+    });
+
+    // =========================================================================
+    // 7. ESPORTAZIONE JSON E PULIZIA ARCHIVIO LOCALE
+    // =========================================================================
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const leads = loadLeads();
+      const blob = new Blob([JSON.stringify(leads, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "leads_mod10_export.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-clear-leads").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderCrmTable();
+      document.getElementById("webhook-preview").textContent = JSON.stringify({ status: "archivio_svuotato" }, null, 2);
+      document.getElementById("capi-preview").textContent = JSON.stringify({ status: "in_attesa_di_un_lead" }, null, 2);
+    });
+
+    // =========================================================================
+    // AVVIO INIZIALE ALL'APERTURA DELLA PAGINA
+    // =========================================================================
+    captureAttributionFromUrl();
+    renderCrmTable();
+  </script>
+</body>
+</html>

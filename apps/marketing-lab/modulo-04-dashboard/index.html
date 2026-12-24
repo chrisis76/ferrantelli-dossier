@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<!--
+  @file modulo-04-dashboard/index.html
+  @module 04 - Dashboard Read-Only
+  @doc modulo-04-dashboard/DOC.md
+  @description Dashboard analitica in sola lettura alimentata da metrics_demo.json
+               con Chart.js, filtro per canale, KPI aggregati e tabella giornaliera.
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Modulo 04: Dashboard Read-Only</title>
+  <meta name="description" content="Dashboard dimostrativa in sola lettura con KPI multicanale, trend temporale e tabella campagne." />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <header>
+    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+    <h1>Marketing Lab — Modulo 04: Dashboard Read-Only</h1>
+    <p>
+      Visualizzazione consultabile in sola lettura basata su <code>metrics_demo.json</code>.
+      Riferimento tecnico: <code>modulo-04-dashboard/DOC.md</code>.
+    </p>
+  </header>
+
+  <main>
+    <section class="topbar">
+      <div>
+        <span class="readonly-badge">MODALITÀ SOLA LETTURA</span>
+        <span id="dataset-meta" style="font-size: 0.86rem; color: #6b7280; margin-left: 8px;">Caricamento dataset...</span>
+      </div>
+      <div>
+        <label for="channel-filter" style="font-size: 0.86rem; font-weight: 600; margin-right: 6px;">Canale:</label>
+        <select id="channel-filter">
+          <option value="all">Tutti i canali</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="kpi-grid">
+      <div class="kpi"><span class="label">Impression</span><span class="value" id="kpi-impr">—</span></div>
+      <div class="kpi"><span class="label">Clic</span><span class="value" id="kpi-clicks">—</span></div>
+      <div class="kpi"><span class="label">CTR medio</span><span class="value" id="kpi-ctr">—</span></div>
+      <div class="kpi"><span class="label">Spesa Ads</span><span class="value" id="kpi-spend">—</span></div>
+      <div class="kpi"><span class="label">Conversioni</span><span class="value" id="kpi-conv">—</span></div>
+      <div class="kpi"><span class="label">Ricavi stimati</span><span class="value" id="kpi-rev">—</span></div>
+      <div class="kpi"><span class="label">ROAS (solo Paid)</span><span class="value" id="kpi-roas">—</span></div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="card">
+        <h2>Andamento giornaliero: Spesa vs Ricavi (€)</h2>
+        <canvas id="trendChart" height="220"></canvas>
+      </div>
+      <div class="card">
+        <h2>Confronto canali: Ricavi vs Spesa (€)</h2>
+        <canvas id="channelChart" height="220"></canvas>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Dettaglio righe (snapshot non modificabile)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Canale</th>
+              <th>Impression</th>
+              <th>Clic</th>
+              <th>Spesa</th>
+              <th>Conv.</th>
+              <th>Ricavi</th>
+            </tr>
+          </thead>
+          <tbody id="rows-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fmtEur = (n) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
+    let allRows = [];
+    let trendChartInstance = null;
+    let channelChartInstance = null;
+
+    function populateFilter(rows) {
+      const select = document.getElementById("channel-filter");
+      const seen = new Map();
+      rows.forEach((r) => seen.set(r.channel, r.channel_label));
+      seen.forEach((label, key) => {
+        const opt = document.createElement("option");
+        opt.value = key;
+        opt.textContent = label;
+        select.appendChild(opt);
+      });
+    }
+
+    function render(selectedChannel) {
+      const filtered = selectedChannel === "all"
+        ? allRows
+        : allRows.filter((r) => r.channel === selectedChannel);
+
+      const totals = filtered.reduce((acc, r) => {
+        acc.impressions += r.impressions;
+        acc.clicks += r.clicks;
+        acc.spend += r.spend;
+        acc.conversions += r.conversions;
+        acc.revenue += r.revenue;
+        if (r.spend > 0) {
+          acc.paidSpend += r.spend;
+          acc.paidRevenue += r.revenue;
+        }
+        return acc;
+      }, { impressions: 0, clicks: 0, spend: 0, conversions: 0, revenue: 0, paidSpend: 0, paidRevenue: 0 });
+
+      const ctr = totals.impressions > 0 ? (totals.clicks / totals.impressions) * 100 : 0;
+      const paidRoas = totals.paidSpend > 0 ? totals.paidRevenue / totals.paidSpend : 0;
+
+      document.getElementById("kpi-impr").textContent = totals.impressions.toLocaleString("it-IT");
+      document.getElementById("kpi-clicks").textContent = totals.clicks.toLocaleString("it-IT");
+      document.getElementById("kpi-ctr").textContent = `${ctr.toFixed(2)}%`;
+      document.getElementById("kpi-spend").textContent = fmtEur(totals.spend);
+      document.getElementById("kpi-conv").textContent = totals.conversions.toLocaleString("it-IT");
+      document.getElementById("kpi-rev").textContent = fmtEur(totals.revenue);
+      document.getElementById("kpi-roas").textContent = totals.paidSpend > 0 ? `${paidRoas.toFixed(2)}x` : "N/A";
+
+      // Trend giornaliero
+      const byDate = new Map();
+      filtered.forEach((r) => {
+        const entry = byDate.get(r.date) || { spend: 0, revenue: 0 };
+        entry.spend += r.spend;
+        entry.revenue += r.revenue;
+        byDate.set(r.date, entry);
+      });
+      const labels = Array.from(byDate.keys()).sort();
+      const spendData = labels.map((d) => Number(byDate.get(d).spend.toFixed(2)));
+      const revData = labels.map((d) => Number(byDate.get(d).revenue.toFixed(2)));
+
+      if (trendChartInstance) trendChartInstance.destroy();
+      trendChartInstance = new Chart(document.getElementById("trendChart"), {
+        type: "line",
+        data: {
+          labels,
+          datasets: [
+            { label: "Ricavi (€)", data: revData, borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,0.12)", tension: 0.25, fill: true },
+            { label: "Spesa Ads (€)", data: spendData, borderColor: "#dc2626", backgroundColor: "rgba(220,38,38,0.08)", tension: 0.25, fill: false }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: true }
+      });
+
+      // Confronto per canale (usa sempre tutte le righe per contesto comparativo)
+      const byChannel = new Map();
+      allRows.forEach((r) => {
+        const entry = byChannel.get(r.channel_label) || { spend: 0, revenue: 0 };
+        entry.spend += r.spend;
+        entry.revenue += r.revenue;
+        byChannel.set(r.channel_label, entry);
+      });
+      const chLabels = Array.from(byChannel.keys());
+      const chRev = chLabels.map((c) => Number(byChannel.get(c).revenue.toFixed(2)));
+      const chSpend = chLabels.map((c) => Number(byChannel.get(c).spend.toFixed(2)));
+
+      if (channelChartInstance) channelChartInstance.destroy();
+      channelChartInstance = new Chart(document.getElementById("channelChart"), {
+        type: "bar",
+        data: {
+          labels: chLabels,
+          datasets: [
+            { label: "Ricavi (€)", data: chRev, backgroundColor: "#1d4ed8" },
+            { label: "Spesa (€)", data: chSpend, backgroundColor: "#f59e0b" }
+          ]
+        },
+        options: { responsive: true, maintainAspectRatio: true }
+      });
+
+      // Tabella (mostra le ultime 15 righe filtrate per pulizia visiva)
+      const tbody = document.getElementById("rows-body");
+      tbody.innerHTML = filtered.slice(-15).reverse().map((r) => `
+        <tr>
+          <td>${r.date}</td>
+          <td>${r.channel_label}</td>
+          <td>${r.impressions.toLocaleString("it-IT")}</td>
+          <td>${r.clicks.toLocaleString("it-IT")}</td>
+          <td>${fmtEur(r.spend)}</td>
+          <td>${r.conversions}</td>
+          <td>${fmtEur(r.revenue)}</td>
+        </tr>
+      `).join("");
+    }
+
+    async function init() {
+      const metaEl = document.getElementById("dataset-meta");
+      try {
+        const res = await fetch("metrics_demo.json");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        allRows = data.rows;
+        metaEl.textContent = `${data.meta.title} (${data.meta.period_start} → ${data.meta.period_end})`;
+        populateFilter(allRows);
+        render("all");
+        document.getElementById("channel-filter").addEventListener("change", (e) => {
+          render(e.target.value);
+        });
+      } catch (err) {
+        metaEl.textContent = "Errore di caricamento metrics_demo.json: apri la pagina con Live Server.";
+        console.error(err);
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!--
+  @file index.html
+  @module 01 - Fondamenta & Tracking
+  @doc docs/01_modulo_tracking.md
+  @description Landing page pilota con banner di consenso opt-in e pulsanti
+               predisposti per il tracciamento eventi via dataLayer (GTM/GA4).
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Demo Tracking (Modulo 01)</title>
+  <link rel="stylesheet" href="../css/modules.css" />
+
+  <!--
+    TODO (quando crei il contenitore GTM reale):
+    Incolla qui lo snippet <script> di Google Tag Manager sostituendo GTM-XXXXXXX.
+  -->
+</head>
+<body>
+  <header>
+    <h1>Marketing Lab — Modulo 01: Tracking</h1>
+    <p>
+      Ambiente di test locale e GitHub Pages per verificare consenso, <code>dataLayer</code> ed eventi personalizzati.
+      Riferimento tecnico: <code>docs/01_modulo_tracking.md</code>.
+    </p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Stato del tracciamento</h2>
+      <p>Consenso analytics attuale: <strong id="consent-status">In attesa</strong></p>
+      <button id="btn-reset-consent" class="btn-secondary">Resetta consenso</button>
+    </section>
+
+    <section class="card">
+      <h2>Azioni demo tracciate</h2>
+      <p>Apri la Console del browser (<code>F12</code>) e clicca i pulsanti per osservare il comportamento con consenso attivo o disattivo.</p>
+
+      <button
+        class="btn-primary"
+        data-track-event="lead_demo_click"
+        data-track-label="hero_cta_richiedi_demo">
+        Richiedi Demo (CTA)
+      </button>
+
+      <a
+        href="#dossier-simulato"
+        class="btn btn-secondary"
+        data-track-event="download_dossier_click"
+        data-track-label="link_dossier_pdf">
+        Scarica Dossier (Simulato)
+      </a>
+    </section>
+  </main>
+
+  <div id="consent-banner" role="dialog" aria-label="Consenso tracciamento demo">
+    <span>Questo sito demo usa un tracciamento simulato (<code>dataLayer</code>) per scopi didattici. Vuoi attivarlo?</span>
+    <div>
+      <button id="btn-deny-consent" class="btn-secondary">Rifiuta</button>
+      <button id="btn-accept-consent" class="btn-primary">Accetta tracking demo</button>
+    </div>
+  </div>
+
+  <script src="tracking.js"></script>
+</body>
+</html>

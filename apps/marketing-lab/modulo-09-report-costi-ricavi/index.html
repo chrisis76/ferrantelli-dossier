@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  @file        modulo-09-report-costi-ricavi/index.html
+  @module      09 - Report Costi/Ricavi & Automazione n8n
+  @doc         modulo-09-report-costi-ricavi/DOC.md
+  @description Dashboard riepilogativa di chiusura del laboratorio:
+               1. Legge automaticamente i dati salvati in localStorage da:
+                  - Modulo 06: marketing_lab_mod06_leads (conteggio lead)
+                  - Modulo 07: m07_adsense_snapshots (ricavi e IVA a debito)
+                  - Modulo 08: m08_costs_entries (costi Ads/ops, IVA a credito, lead)
+               2. Calcola Margine netto, Saldo IVA, ROI %, ROAS e CPL medio
+               3. Confronto visivo Ricavi vs Costi e ripartizione spese
+               4. Anteprima payload JSON + invio POST a Webhook n8n (o simulazione)
+  =============================================================================
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulo 09 — Report Costi/Ricavi &amp; Automazione n8n</title>
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="back-link"><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+      <div class="header-row">
+        <div>
+          <div class="eyebrow">Modulo 09 · Consolidamento &amp; Automazione</div>
+          <h1>Report Costi / Ricavi &amp; Webhook n8n</h1>
+          <p class="subtitle">Aggrega in automatico i dati dei Moduli 06, 07 e 08, calcola ROI, ROAS, Margine e Saldo IVA, e invia il riepilogo a n8n.</p>
+        </div>
+        <div class="nav-links">
+          <a class="btn-link" href="../modulo-07-monetizzazione-adsense/index.html">Mod. 07 Ricavi</a>
+          <a class="btn-link" href="../modulo-08-costi-campagne/index.html">Mod. 08 Costi</a>
+          <a class="btn-link active" href="index.html">Mod. 09 Report</a>
+          <button type="button" id="btn-reload">Ricarica dati</button>
+          <a class="btn-link" href="DOC.md">DOC.md</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Stato sorgenti lette da localStorage -->
+    <section class="card" aria-label="Stato sorgenti dati">
+      <div class="sources-bar" id="sources-bar"></div>
+    </section>
+
+    <!-- Sezione 1: KPI di bilancio -->
+    <section class="kpi-grid" aria-label="KPI di bilancio">
+      <div class="kpi">
+        <div class="kpi-label">Ricavi netti (Mod. 07)</div>
+        <div class="kpi-value" id="kpi-rev-net">0,00 €</div>
+        <div class="kpi-sub" id="kpi-rev-sub">IVA 0,00 € · Lordo 0,00 €</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Costi netti (Mod. 08)</div>
+        <div class="kpi-value" id="kpi-cost-net">0,00 €</div>
+        <div class="kpi-sub" id="kpi-cost-sub">IVA 0,00 € · Lordo 0,00 €</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Margine netto</div>
+        <div class="kpi-value" id="kpi-margin">0,00 €</div>
+        <div class="kpi-sub">Ricavi netti − Costi netti</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Saldo IVA</div>
+        <div class="kpi-value" id="kpi-vat-balance">0,00 €</div>
+        <div class="kpi-sub" id="kpi-vat-sub">IVA Ricavi − IVA Costi</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">ROI %</div>
+        <div class="kpi-value" id="kpi-roi">—</div>
+        <div class="kpi-sub">(Margine ÷ Costi netti) × 100</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">ROAS (su spesa Ads)</div>
+        <div class="kpi-value" id="kpi-roas">—</div>
+        <div class="kpi-sub" id="kpi-roas-sub">Ricavi netti ÷ Spesa Ads</div>
+      </div>
+    </section>
+
+    <!-- Sezione 2: Confronto visivo + Webhook n8n -->
+    <div class="mid-grid">
+      <section class="card" aria-labelledby="visual-title">
+        <h2 id="visual-title">1. Confronto economico e fiscale</h2>
+        <p class="card-desc">Proporzioni calcolate sull'imponibile netto delle voci attive.</p>
+
+        <div class="bar-list" id="comparison-bars"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Voce di riepilogo</th>
+                <th>Imponibile</th>
+                <th>IVA</th>
+                <th>Totale lordo</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+
+        <p class="notice" id="lead-note"></p>
+      </section>
+
+      <section class="card" aria-labelledby="webhook-title">
+        <h2 id="webhook-title">2. Invio Report JSON a n8n</h2>
+        <p class="card-desc">Pronto per alimentare un workflow <strong>Webhook &rarr; Code &rarr; Telegram</strong> (o Google Sheets).</p>
+
+        <div class="form-grid">
+          <label>
+            Etichetta periodo
+            <input type="text" id="report-period" value="2026-12" placeholder="es. 2026-12" />
+          </label>
+          <label>
+            Modalità invio
+            <select id="send-mode">
+              <option value="local" selected>Solo anteprima / export locale</option>
+              <option value="n8n">Invia POST a n8n (Webhook)</option>
+              <option value="custom">Invia POST a URL personalizzato</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid" id="webhook-url-wrap" style="display: none;">
+          <label style="grid-column: 1 / -1;">
+            URL Webhook di destinazione
+            <input type="url" id="webhook-url" value="http://127.0.0.1:5678/webhook-test/report-costi-ricavi" />
+          </label>
+        </div>
+
+        <pre id="payload-preview">{}</pre>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="btn-send">Invia report</button>
+          <button type="button" id="btn-copy-json">Copia JSON</button>
+          <button type="button" id="btn-export-json">Esporta JSON</button>
+          <span class="feedback" id="send-feedback" aria-live="polite"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const KEY_MOD06_LEADS = "marketing_lab_mod06_leads";
+    const KEY_MOD07_REVENUES = "m07_adsense_snapshots";
+    const KEY_MOD08_COSTS = "m08_costs_entries";
+    const DEFAULT_N8N_URL = "http://127.0.0.1:5678/webhook-test/report-costi-ricavi";
+
+    // Dati dimostrativi allineati ai Moduli 07 e 08: 560,00 € ricavi netti vs 509,00 € costi netti (+51,00 €)
+    const FALLBACK_MOD07 = [
+      { label: "Articolo generalista (2 banner)", pageviews: 40000, impressions: 76000, clicks: 600, revenue: 160.0, vatRate: 22 },
+      { label: "Guida tecnica SEO / CRM", pageviews: 25000, impressions: 45000, clicks: 500, revenue: 310.0, vatRate: 22 },
+      { label: "Pagina benchmark (Mix CPM+CPC)", pageviews: 15000, impressions: 30000, clicks: 150, revenue: 90.0, vatRate: 22 }
+    ];
+
+    const FALLBACK_MOD08 = [
+      { id: "c1", date: "2026-12-05", category: "Meta Ads", label: "lead_dicembre_2026", amount: 180.0, vatRate: 22, clicks: 310, leads: 14 },
+      { id: "c2", date: "2026-12-10", category: "Google Ads", label: "search_crm_automation", amount: 240.0, vatRate: 22, clicks: 195, leads: 18 },
+      { id: "c3", date: "2026-12-12", category: "Tool / SaaS / Hosting", label: "VPS + n8n / EspoCRM", amount: 24.0, vatRate: 22, clicks: 0, leads: 0 },
+      { id: "c4", date: "2026-12-18", category: "Meta Ads", label: "test_indice", amount: 65.0, vatRate: 22, clicks: 120, leads: 6 }
+    ];
+
+    const fmtEur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+    const fmtInt = new Intl.NumberFormat("it-IT");
+
+    const periodInput = document.getElementById("report-period");
+    const sendModeSelect = document.getElementById("send-mode");
+    const webhookUrlWrap = document.getElementById("webhook-url-wrap");
+    const webhookUrlInput = document.getElementById("webhook-url");
+    const payloadPreview = document.getElementById("payload-preview");
+    const sendFeedback = document.getElementById("send-feedback");
+
+    let latestPayload = {};
+
+    function safeReadArray(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function computeVat(netValue, vatRateValue) {
+      const net = Math.max(0, Number(netValue) || 0);
+      const rate = Math.max(0, Math.min(100, Number(vatRateValue) || 0));
+      const vat = net * (rate / 100);
+      return { net, vat, gross: net + vat };
+    }
+
+    function buildReport() {
+      const mod06Raw = safeReadArray(KEY_MOD06_LEADS);
+      const mod07Raw = safeReadArray(KEY_MOD07_REVENUES);
+      const mod08Raw = safeReadArray(KEY_MOD08_COSTS);
+
+      const revenues = mod07Raw && mod07Raw.length ? mod07Raw : FALLBACK_MOD07;
+      const costs = mod08Raw && mod08Raw.length ? mod08Raw : FALLBACK_MOD08;
+      const mod06LeadsCount = mod06Raw ? mod06Raw.length : 0;
+
+      let revNet = 0, revVat = 0, revGross = 0, totalPageviews = 0, totalImpressions = 0, revClicks = 0;
+      revenues.forEach((item) => {
+        const { net, vat, gross } = computeVat(item.revenue, item.vatRate);
+        revNet += net;
+        revVat += vat;
+        revGross += gross;
+        totalPageviews += Math.max(0, Number(item.pageviews) || 0);
+        totalImpressions += Math.max(0, Number(item.impressions) || 0);
+        revClicks += Math.max(0, Number(item.clicks) || 0);
+      });
+
+      let costNet = 0, costVat = 0, costGross = 0;
+      let adsNet = 0, adsVat = 0, adsGross = 0;
+      let opsNet = 0, opsVat = 0, opsGross = 0;
+      let mod08Leads = 0, mod08Clicks = 0;
+
+      costs.forEach((item) => {
+        const { net, vat, gross } = computeVat(item.amount, item.vatRate);
+        const isAds = item.category === "Meta Ads" || item.category === "Google Ads";
+        costNet += net;
+        costVat += vat;
+        costGross += gross;
+        if (isAds) {
+          adsNet += net;
+          adsVat += vat;
+          adsGross += gross;
+        } else {
+          opsNet += net;
+          opsVat += vat;
+          opsGross += gross;
+        }
+        mod08Leads += Math.max(0, Number(item.leads) || 0);
+        mod08Clicks += Math.max(0, Number(item.clicks) || 0);
+      });
+
+      const marginNet = revNet - costNet;
+      const vatBalance = revVat - costVat;
+      const roiPct = costNet > 0 ? (marginNet / costNet) * 100 : null;
+      const roas = adsNet > 0 ? revNet / adsNet : null;
+      const cplNet = mod08Leads > 0 ? adsNet / mod08Leads : null;
+
+      const sourcesBar = document.getElementById("sources-bar");
+      sourcesBar.innerHTML = "";
+      const pills = [
+        { label: `Mod. 06 (Lead): ${mod06Raw ? `${mod06LeadsCount} live` : "0 (non presenti)"}`, cls: mod06Raw ? "live" : "" },
+        { label: `Mod. 07 (Ricavi): ${mod07Raw && mod07Raw.length ? `${mod07Raw.length} snapshot live` : "esempi fallback"}`, cls: mod07Raw && mod07Raw.length ? "live" : "demo" },
+        { label: `Mod. 08 (Costi): ${mod08Raw && mod08Raw.length ? `${mod08Raw.length} voci live` : "esempi fallback"}`, cls: mod08Raw && mod08Raw.length ? "live" : "demo" }
+      ];
+      pills.forEach((p) => {
+        const span = document.createElement("span");
+        span.className = `src-pill ${p.cls}`;
+        span.textContent = p.label;
+        sourcesBar.appendChild(span);
+      });
+
+      document.getElementById("kpi-rev-net").textContent = fmtEur.format(revNet);
+      document.getElementById("kpi-rev-sub").textContent = `IVA ${fmtEur.format(revVat)} · Lordo ${fmtEur.format(revGross)}`;
+
+      document.getElementById("kpi-cost-net").textContent = fmtEur.format(costNet);
+      document.getElementById("kpi-cost-sub").textContent = `IVA ${fmtEur.format(costVat)} · Lordo ${fmtEur.format(costGross)}`;
+
+      const marginEl = document.getElementById("kpi-margin");
+      marginEl.textContent = fmtEur.format(marginNet);
+      marginEl.className = `kpi-value ${marginNet >= 0 ? "pos" : "neg"}`;
+
+      const vatEl = document.getElementById("kpi-vat-balance");
+      vatEl.textContent = fmtEur.format(vatBalance);
+      document.getElementById("kpi-vat-sub").textContent =
+        vatBalance > 0 ? "IVA a debito (da versare)" : vatBalance < 0 ? "IVA a credito" : "In pareggio";
+
+      const roiEl = document.getElementById("kpi-roi");
+      roiEl.textContent = roiPct !== null ? `${roiPct.toFixed(1).replace(".", ",")}%` : "—";
+      roiEl.className = `kpi-value ${roiPct === null ? "" : roiPct >= 0 ? "pos" : "neg"}`;
+
+      document.getElementById("kpi-roas").textContent = roas !== null ? `${roas.toFixed(2).replace(".", ",")}x` : "—";
+      document.getElementById("kpi-roas-sub").textContent = `Spesa Ads: ${fmtEur.format(adsNet)}`;
+
+      const maxVal = Math.max(revNet, costNet, adsNet, opsNet, 1);
+      const bars = [
+        { label: "Ricavi netti (AdSense / Mod. 07)", val: revNet, color: "#34d399" },
+        { label: "Spesa Ads netta (Meta + Google)", val: adsNet, color: "#fbbf24" },
+        { label: "Costi operativi netti (Tool / Altro)", val: opsNet, color: "#a78bfa" },
+        { label: "Costi totali netti (Mod. 08)", val: costNet, color: "#f87171" }
+      ];
+      const barsEl = document.getElementById("comparison-bars");
+      barsEl.innerHTML = "";
+      bars.forEach((b) => {
+        const pct = (b.val / maxVal) * 100;
+        const row = document.createElement("div");
+        row.innerHTML = `
+          <div class="bar-row-top">
+            <span>${b.label}</span>
+            <strong>${fmtEur.format(b.val)}</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${pct}%; background: ${b.color};"></div>
+          </div>
+        `;
+        barsEl.appendChild(row);
+      });
+
+      const rows = [
+        { name: "Ricavi (Mod. 07)", net: revNet, vat: revVat, gross: revGross },
+        { name: "Spesa Ads (Meta + Google)", net: adsNet, vat: adsVat, gross: adsGross },
+        { name: "Costi operativi (Tool / Altro)", net: opsNet, vat: opsVat, gross: opsGross },
+        { name: "Costi totali (Mod. 08)", net: costNet, vat: costVat, gross: costGross },
+        { name: "Differenza (Ricavi − Costi)", net: marginNet, vat: vatBalance, gross: revGross - costGross }
+      ];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+      rows.forEach((r) => {
+        const tr = document.createElement("tr");
+        [r.name, fmtEur.format(r.net), fmtEur.format(r.vat), fmtEur.format(r.gross)].forEach((txt) => {
+          const td = document.createElement("td");
+          td.textContent = txt;
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("lead-note").textContent =
+        `Lead registrati nel Mod. 08: ${fmtInt.format(mod08Leads)}` +
+        (cplNet !== null ? ` (CPL netto medio: ${fmtEur.format(cplNet)})` : "") +
+        ` · Lead salvati nel Mod. 06: ${fmtInt.format(mod06LeadsCount)}.`;
+
+      const round2 = (n) => Number(n.toFixed(2));
+      latestPayload = {
+        event: "lab_report_costi_ricavi",
+        period: periodInput.value.trim() || new Date().toISOString().slice(0, 7),
+        generated_at: new Date().toISOString(),
+        sources: {
+          mod06_leads_count: mod06LeadsCount,
+          mod07_snapshots_count: revenues.length,
+          mod07_is_fallback: !(mod07Raw && mod07Raw.length),
+          mod08_entries_count: costs.length,
+          mod08_is_fallback: !(mod08Raw && mod08Raw.length)
+        },
+        revenues: {
+          net: round2(revNet),
+          vat: round2(revVat),
+          gross: round2(revGross),
+          pageviews: totalPageviews,
+          impressions: totalImpressions,
+          clicks: revClicks
+        },
+        costs: {
+          total_net: round2(costNet),
+          total_vat: round2(costVat),
+          total_gross: round2(costGross),
+          ads_net: round2(adsNet),
+          ops_net: round2(opsNet),
+          ads_clicks: mod08Clicks,
+          ads_leads: mod08Leads
+        },
+        kpi: {
+          margin_net: round2(marginNet),
+          vat_balance: round2(vatBalance),
+          roi_pct: roiPct !== null ? round2(roiPct) : null,
+          roas: roas !== null ? round2(roas) : null,
+          cpl_net: cplNet !== null ? round2(cplNet) : null
+        }
+      };
+
+      payloadPreview.textContent = JSON.stringify(latestPayload, null, 2);
+    }
+
+    function showFeedback(msg, isError = false) {
+      sendFeedback.textContent = msg;
+      sendFeedback.className = isError ? "feedback err" : "feedback";
+      clearTimeout(showFeedback._t);
+      showFeedback._t = setTimeout(() => { sendFeedback.textContent = ""; }, 4000);
+    }
+
+    sendModeSelect.addEventListener("change", () => {
+      const mode = sendModeSelect.value;
+      webhookUrlWrap.style.display = mode === "local" ? "none" : "grid";
+      if (mode === "n8n") {
+        webhookUrlInput.value = DEFAULT_N8N_URL;
+      } else if (mode === "custom") {
+        webhookUrlInput.value = "";
+        webhookUrlInput.placeholder = "https://...";
+      }
+    });
+
+    periodInput.addEventListener("input", buildReport);
+    document.getElementById("btn-reload").addEventListener("click", () => {
+      buildReport();
+      showFeedback("Dati ricaricati da localStorage.");
+    });
+
+    document.getElementById("btn-copy-json").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(latestPayload, null, 2));
+        showFeedback("JSON copiato negli appunti.");
+      } catch {
+        showFeedback("Copia automatica non disponibile nel browser.", true);
+      }
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(latestPayload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `report_mod09_${latestPayload.period}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showFeedback("File JSON scaricato.");
+    });
+
+    document.getElementById("btn-send").addEventListener("click", async () => {
+      buildReport();
+      const mode = sendModeSelect.value;
+      if (mode === "local") {
+        showFeedback("Anteprima aggiornata (nessun invio esterno eseguito).");
+        return;
+      }
+
+      const url = webhookUrlInput.value.trim();
+      if (!url) {
+        showFeedback("Inserisci l'URL del Webhook prima di inviare.", true);
+        return;
+      }
+
+      try {
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(latestPayload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        showFeedback("Report inviato correttamente al Webhook!");
+      } catch (err) {
+        showFeedback(`Invio fallito (${err.message}). Controlla che n8n sia attivo e CORS abilitato.`, true);
+      }
+    });
+
+    buildReport();
+  </script>
+</body>
+</html>

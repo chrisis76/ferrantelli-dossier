@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<!--
+  @file modulo-03-utm-ads/index.html
+  @module 03 - Paid Media, UTM & Calcolatori
+  @doc modulo-03-utm-ads/DOC.md
+  @description Strumenti interattivi per la gestione di campagne a pagamento:
+               UTM Builder normalizzato per GA4 e calcolatore di CPC, CPA, ROAS e break-even.
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Modulo 03: UTM Builder &amp; Calcolatore Ads</title>
+  <meta name="description" content="Generatore di link UTM per Google Analytics 4 e calcolatore interattivo di CPC, CPA, ROAS e punto di pareggio." />
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <header>
+    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+    <h1>Marketing Lab — Modulo 03: UTM &amp; Paid Media</h1>
+    <p>
+      Strumenti operativi per tracciare le sorgenti di traffico e stimare la sostenibilità delle campagne.
+      Riferimento tecnico: <code>modulo-03-utm-ads/DOC.md</code>.
+    </p>
+  </header>
+
+  <main>
+    <!-- STRUMENTO 1: UTM BUILDER -->
+    <section class="card">
+      <h2>1. UTM Builder (normalizzato per GA4)</h2>
+      <div class="grid">
+        <div class="field full">
+          <label for="utm-url">URL di destinazione *</label>
+          <input id="utm-url" type="url" value="https://esempio.it/offerta" placeholder="https://tuosito.it/landing" />
+        </div>
+
+        <div class="field">
+          <label for="utm-source">utm_source *</label>
+          <input id="utm-source" type="text" value="meta" placeholder="es. google, meta, linkedin" />
+          <span class="hint">Piattaforma o mittente</span>
+        </div>
+
+        <div class="field">
+          <label for="utm-medium">utm_medium *</label>
+          <select id="utm-medium">
+            <option value="cpc">cpc (a pagamento)</option>
+            <option value="paid_social" selected>paid_social (social ads)</option>
+            <option value="email">email (newsletter)</option>
+            <option value="organic_social">organic_social (post organico)</option>
+            <option value="qr">qr (materiale stampato)</option>
+          </select>
+          <span class="hint">Canale di marketing</span>
+        </div>
+
+        <div class="field">
+          <label for="utm-campaign">utm_campaign *</label>
+          <input id="utm-campaign" type="text" value="lancio demo 2026" placeholder="es. promo_autunno" />
+          <span class="hint">Normalizzato in minuscolo con "_"</span>
+        </div>
+
+        <div class="field">
+          <label for="utm-content">utm_content (opzionale)</label>
+          <input id="utm-content" type="text" placeholder="es. banner_a, cta_hero" />
+          <span class="hint">Variante creativa o A/B test</span>
+        </div>
+
+        <div class="field">
+          <label for="utm-term">utm_term (opzionale)</label>
+          <input id="utm-term" type="text" placeholder="es. automazione_ai" />
+          <span class="hint">Parola chiave o target</span>
+        </div>
+      </div>
+
+      <div id="utm-output" class="output-box"></div>
+      <div class="actions">
+        <button id="btn-copy-utm" type="button">Copia URL tracciato</button>
+        <span id="copy-feedback" class="hint"></span>
+      </div>
+    </section>
+
+    <!-- STRUMENTO 2: CALCOLATORE BUDGET, CPA & ROAS -->
+    <section class="card">
+      <h2>2. Calcolatore Budget, CPA &amp; ROAS di Break-even</h2>
+      <div class="grid">
+        <div class="field">
+          <label for="calc-budget">Budget Ads (€)</label>
+          <input id="calc-budget" type="number" min="1" step="10" value="500" />
+        </div>
+
+        <div class="field">
+          <label for="calc-cpc">CPC medio stimato (€)</label>
+          <input id="calc-cpc" type="number" min="0.01" step="0.05" value="0.80" />
+        </div>
+
+        <div class="field">
+          <label for="calc-cvr">Tasso di conversione (%)</label>
+          <input id="calc-cvr" type="number" min="0.1" step="0.1" value="3.0" />
+        </div>
+
+        <div class="field">
+          <label for="calc-aov">Valore medio ordine / Lead (€)</label>
+          <input id="calc-aov" type="number" min="1" step="5" value="120" />
+        </div>
+
+        <div class="field">
+          <label for="calc-margin">Margine lordo prodotto (%)</label>
+          <input id="calc-margin" type="number" min="1" max="100" step="1" value="40" />
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi">
+          <span class="label">Clic stimati</span>
+          <span class="val" id="kpi-clicks">—</span>
+        </div>
+        <div class="kpi">
+          <span class="label">Conversioni</span>
+          <span class="val" id="kpi-conv">—</span>
+        </div>
+        <div class="kpi">
+          <span class="label">CPA (costo / conv.)</span>
+          <span class="val" id="kpi-cpa">—</span>
+        </div>
+        <div class="kpi">
+          <span class="label">Ricavo stimato</span>
+          <span class="val" id="kpi-rev">—</span>
+        </div>
+        <div class="kpi">
+          <span class="label">ROAS stimato</span>
+          <span class="val" id="kpi-roas">—</span>
+        </div>
+        <div class="kpi">
+          <span class="label">ROAS break-even</span>
+          <span class="val" id="kpi-be-roas">—</span>
+        </div>
+      </div>
+
+      <div id="calc-status" class="status-banner status-ok"></div>
+    </section>
+  </main>
+
+  <script>
+    /**
+     * Normalizza un testo per i parametri UTM (minuscolo, senza accenti, spazi -> _).
+     */
+    function slugifyUtm(value) {
+      return value
+        .trim()
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, "_")
+        .replace(/[^a-z0-9_-]/g, "");
+    }
+
+    function updateUtmUrl() {
+      const rawUrl = document.getElementById("utm-url").value.trim();
+      const source = slugifyUtm(document.getElementById("utm-source").value);
+      const medium = slugifyUtm(document.getElementById("utm-medium").value);
+      const campaign = slugifyUtm(document.getElementById("utm-campaign").value);
+      const content = slugifyUtm(document.getElementById("utm-content").value);
+      const term = slugifyUtm(document.getElementById("utm-term").value);
+      const output = document.getElementById("utm-output");
+
+      try {
+        const url = new URL(rawUrl);
+        if (source) url.searchParams.set("utm_source", source);
+        if (medium) url.searchParams.set("utm_medium", medium);
+        if (campaign) url.searchParams.set("utm_campaign", campaign);
+        if (content) url.searchParams.set("utm_content", content);
+        if (term) url.searchParams.set("utm_term", term);
+        output.textContent = url.toString();
+      } catch {
+        output.textContent = "Inserisci un URL valido (es. https://tuosito.it/pagina).";
+      }
+    }
+
+    function updateCalculator() {
+      const budget = Math.max(0, parseFloat(document.getElementById("calc-budget").value) || 0);
+      const cpc = Math.max(0.01, parseFloat(document.getElementById("calc-cpc").value) || 0.01);
+      const cvr = Math.max(0, parseFloat(document.getElementById("calc-cvr").value) || 0);
+      const aov = Math.max(0, parseFloat(document.getElementById("calc-aov").value) || 0);
+      const margin = Math.min(100, Math.max(1, parseFloat(document.getElementById("calc-margin").value) || 1));
+
+      const clicks = budget / cpc;
+      const conversions = clicks * (cvr / 100);
+      const cpa = conversions > 0 ? budget / conversions : 0;
+      const revenue = conversions * aov;
+      const roas = budget > 0 ? revenue / budget : 0;
+      const breakEvenRoas = 100 / margin;
+      const grossProfit = revenue * (margin / 100) - budget;
+
+      const fmtEur = (n) => n.toLocaleString("it-IT", { style: "currency", currency: "EUR" });
+
+      document.getElementById("kpi-clicks").textContent = Math.round(clicks).toLocaleString("it-IT");
+      document.getElementById("kpi-conv").textContent = conversions.toFixed(1).replace(".", ",");
+      document.getElementById("kpi-cpa").textContent = conversions > 0 ? fmtEur(cpa) : "—";
+      document.getElementById("kpi-rev").textContent = fmtEur(revenue);
+      document.getElementById("kpi-roas").textContent = `${roas.toFixed(2)}x`;
+      document.getElementById("kpi-be-roas").textContent = `${breakEvenRoas.toFixed(2)}x`;
+
+      const status = document.getElementById("calc-status");
+      if (grossProfit >= 0) {
+        status.className = "status-banner status-ok";
+        status.textContent = `Campagna sostenibile: utile netto stimato ${fmtEur(grossProfit)} (ROAS sopra il pareggio di ${breakEvenRoas.toFixed(2)}x).`;
+      } else {
+        status.className = "status-banner status-warn";
+        status.textContent = `Campagna in perdita: disavanzo stimato ${fmtEur(grossProfit)} (servono almeno ${breakEvenRoas.toFixed(2)}x di ROAS per andare in pari).`;
+      }
+    }
+
+    document.querySelectorAll("#utm-url, #utm-source, #utm-medium, #utm-campaign, #utm-content, #utm-term")
+      .forEach((el) => el.addEventListener("input", updateUtmUrl));
+
+    document.querySelectorAll("#calc-budget, #calc-cpc, #calc-cvr, #calc-aov, #calc-margin")
+      .forEach((el) => el.addEventListener("input", updateCalculator));
+
+    document.getElementById("btn-copy-utm").addEventListener("click", async () => {
+      const text = document.getElementById("utm-output").textContent;
+      const feedback = document.getElementById("copy-feedback");
+      try {
+        await navigator.clipboard.writeText(text);
+        feedback.textContent = "Copiato negli appunti.";
+      } catch {
+        feedback.textContent = "Copia manuale richiesta dal browser.";
+      }
+      setTimeout(() => { feedback.textContent = ""; }, 2500);
+    });
+
+    updateUtmUrl();
+    updateCalculator();
+  </script>
+</body>
+</html>

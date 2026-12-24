@@ -1,0 +1,911 @@
+{
+  "meta": {
+    "title": "Dati dimostrativi anonimizzati (30 giorni)",
+    "currency": "EUR",
+    "generated_by": "generate_metrics.py",
+    "period_start": "2026-11-21",
+    "period_end": "2026-12-20"
+  },
+  "rows": [
+    {
+      "date": "2026-11-21",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 901,
+      "clicks": 48,
+      "spend": 34.79,
+      "conversions": 2,
+      "revenue": 271.55
+    },
+    {
+      "date": "2026-11-21",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2882,
+      "clicks": 47,
+      "spend": 29.5,
+      "conversions": 1,
+      "revenue": 86.04
+    },
+    {
+      "date": "2026-11-21",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1568,
+      "clicks": 58,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 229.29
+    },
+    {
+      "date": "2026-11-22",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 607,
+      "clicks": 35,
+      "spend": 36.32,
+      "conversions": 1,
+      "revenue": 119.74
+    },
+    {
+      "date": "2026-11-22",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3219,
+      "clicks": 56,
+      "spend": 32.78,
+      "conversions": 1,
+      "revenue": 94.73
+    },
+    {
+      "date": "2026-11-22",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 987,
+      "clicks": 58,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 196.49
+    },
+    {
+      "date": "2026-11-23",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 348,
+      "clicks": 22,
+      "spend": 23.93,
+      "conversions": 1,
+      "revenue": 135.54
+    },
+    {
+      "date": "2026-11-23",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2031,
+      "clicks": 42,
+      "spend": 27.12,
+      "conversions": 1,
+      "revenue": 114.03
+    },
+    {
+      "date": "2026-11-23",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1485,
+      "clicks": 84,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 305.19
+    },
+    {
+      "date": "2026-11-24",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 337,
+      "clicks": 23,
+      "spend": 23.39,
+      "conversions": 1,
+      "revenue": 139.94
+    },
+    {
+      "date": "2026-11-24",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3210,
+      "clicks": 70,
+      "spend": 32.73,
+      "conversions": 2,
+      "revenue": 181.39
+    },
+    {
+      "date": "2026-11-24",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1846,
+      "clicks": 67,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 255.57
+    },
+    {
+      "date": "2026-11-25",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 698,
+      "clicks": 35,
+      "spend": 34.96,
+      "conversions": 2,
+      "revenue": 231.44
+    },
+    {
+      "date": "2026-11-25",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1504,
+      "clicks": 37,
+      "spend": 24.45,
+      "conversions": 1,
+      "revenue": 108.96
+    },
+    {
+      "date": "2026-11-25",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1764,
+      "clicks": 94,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 288.37
+    },
+    {
+      "date": "2026-11-26",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 662,
+      "clicks": 34,
+      "spend": 28.31,
+      "conversions": 2,
+      "revenue": 281.35
+    },
+    {
+      "date": "2026-11-26",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2006,
+      "clicks": 42,
+      "spend": 23.35,
+      "conversions": 1,
+      "revenue": 101.06
+    },
+    {
+      "date": "2026-11-26",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1784,
+      "clicks": 61,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 341.59
+    },
+    {
+      "date": "2026-11-27",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 655,
+      "clicks": 41,
+      "spend": 36.94,
+      "conversions": 2,
+      "revenue": 289.81
+    },
+    {
+      "date": "2026-11-27",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1518,
+      "clicks": 40,
+      "spend": 20.35,
+      "conversions": 1,
+      "revenue": 90.35
+    },
+    {
+      "date": "2026-11-27",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1023,
+      "clicks": 55,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 194.45
+    },
+    {
+      "date": "2026-11-28",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 410,
+      "clicks": 25,
+      "spend": 29.63,
+      "conversions": 1,
+      "revenue": 140.13
+    },
+    {
+      "date": "2026-11-28",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1268,
+      "clicks": 32,
+      "spend": 18.2,
+      "conversions": 1,
+      "revenue": 94.34
+    },
+    {
+      "date": "2026-11-28",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 2139,
+      "clicks": 86,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 301.61
+    },
+    {
+      "date": "2026-11-29",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 315,
+      "clicks": 21,
+      "spend": 22.06,
+      "conversions": 1,
+      "revenue": 136.67
+    },
+    {
+      "date": "2026-11-29",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2830,
+      "clicks": 69,
+      "spend": 26.63,
+      "conversions": 2,
+      "revenue": 205.54
+    },
+    {
+      "date": "2026-11-29",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1648,
+      "clicks": 57,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 227.76
+    },
+    {
+      "date": "2026-11-30",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 888,
+      "clicks": 40,
+      "spend": 37.57,
+      "conversions": 2,
+      "revenue": 221.36
+    },
+    {
+      "date": "2026-11-30",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2001,
+      "clicks": 55,
+      "spend": 33.79,
+      "conversions": 1,
+      "revenue": 87.03
+    },
+    {
+      "date": "2026-11-30",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1386,
+      "clicks": 81,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 224.02
+    },
+    {
+      "date": "2026-12-01",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 323,
+      "clicks": 22,
+      "spend": 23.38,
+      "conversions": 1,
+      "revenue": 126.63
+    },
+    {
+      "date": "2026-12-01",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2243,
+      "clicks": 63,
+      "spend": 27.35,
+      "conversions": 2,
+      "revenue": 184.83
+    },
+    {
+      "date": "2026-12-01",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1500,
+      "clicks": 79,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 359.86
+    },
+    {
+      "date": "2026-12-02",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 515,
+      "clicks": 29,
+      "spend": 29.98,
+      "conversions": 2,
+      "revenue": 251.6
+    },
+    {
+      "date": "2026-12-02",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3917,
+      "clicks": 60,
+      "spend": 22.21,
+      "conversions": 2,
+      "revenue": 211.19
+    },
+    {
+      "date": "2026-12-02",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1400,
+      "clicks": 45,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 206.03
+    },
+    {
+      "date": "2026-12-03",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 763,
+      "clicks": 36,
+      "spend": 40.11,
+      "conversions": 1,
+      "revenue": 133.41
+    },
+    {
+      "date": "2026-12-03",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1894,
+      "clicks": 55,
+      "spend": 21.64,
+      "conversions": 1,
+      "revenue": 101.54
+    },
+    {
+      "date": "2026-12-03",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 2149,
+      "clicks": 95,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 294.9
+    },
+    {
+      "date": "2026-12-04",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 697,
+      "clicks": 40,
+      "spend": 35.18,
+      "conversions": 2,
+      "revenue": 223.79
+    },
+    {
+      "date": "2026-12-04",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3331,
+      "clicks": 53,
+      "spend": 29.11,
+      "conversions": 1,
+      "revenue": 113.02
+    },
+    {
+      "date": "2026-12-04",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1361,
+      "clicks": 51,
+      "spend": 0.0,
+      "conversions": 1,
+      "revenue": 110.7
+    },
+    {
+      "date": "2026-12-05",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 685,
+      "clicks": 36,
+      "spend": 30.44,
+      "conversions": 2,
+      "revenue": 251.02
+    },
+    {
+      "date": "2026-12-05",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3997,
+      "clicks": 63,
+      "spend": 32.64,
+      "conversions": 2,
+      "revenue": 228.52
+    },
+    {
+      "date": "2026-12-05",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 865,
+      "clicks": 50,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 201.64
+    },
+    {
+      "date": "2026-12-06",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 683,
+      "clicks": 39,
+      "spend": 31.71,
+      "conversions": 1,
+      "revenue": 123.26
+    },
+    {
+      "date": "2026-12-06",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2989,
+      "clicks": 80,
+      "spend": 34.75,
+      "conversions": 2,
+      "revenue": 199.61
+    },
+    {
+      "date": "2026-12-06",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1520,
+      "clicks": 91,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 360.43
+    },
+    {
+      "date": "2026-12-07",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 405,
+      "clicks": 30,
+      "spend": 25.1,
+      "conversions": 1,
+      "revenue": 128.98
+    },
+    {
+      "date": "2026-12-07",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3492,
+      "clicks": 83,
+      "spend": 30.72,
+      "conversions": 2,
+      "revenue": 229.69
+    },
+    {
+      "date": "2026-12-07",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1734,
+      "clicks": 55,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 249.59
+    },
+    {
+      "date": "2026-12-08",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 437,
+      "clicks": 31,
+      "spend": 23.37,
+      "conversions": 1,
+      "revenue": 142.96
+    },
+    {
+      "date": "2026-12-08",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3334,
+      "clicks": 52,
+      "spend": 27.68,
+      "conversions": 1,
+      "revenue": 108.01
+    },
+    {
+      "date": "2026-12-08",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1773,
+      "clicks": 81,
+      "spend": 0.0,
+      "conversions": 4,
+      "revenue": 408.6
+    },
+    {
+      "date": "2026-12-09",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 773,
+      "clicks": 44,
+      "spend": 36.32,
+      "conversions": 2,
+      "revenue": 241.0
+    },
+    {
+      "date": "2026-12-09",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2486,
+      "clicks": 40,
+      "spend": 23.38,
+      "conversions": 1,
+      "revenue": 119.95
+    },
+    {
+      "date": "2026-12-09",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1583,
+      "clicks": 51,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 208.56
+    },
+    {
+      "date": "2026-12-10",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 518,
+      "clicks": 37,
+      "spend": 40.67,
+      "conversions": 1,
+      "revenue": 115.52
+    },
+    {
+      "date": "2026-12-10",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2357,
+      "clicks": 57,
+      "spend": 32.17,
+      "conversions": 2,
+      "revenue": 215.78
+    },
+    {
+      "date": "2026-12-10",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 899,
+      "clicks": 45,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 255.22
+    },
+    {
+      "date": "2026-12-11",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 396,
+      "clicks": 21,
+      "spend": 24.07,
+      "conversions": 1,
+      "revenue": 135.98
+    },
+    {
+      "date": "2026-12-11",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2588,
+      "clicks": 47,
+      "spend": 20.64,
+      "conversions": 1,
+      "revenue": 109.06
+    },
+    {
+      "date": "2026-12-11",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1350,
+      "clicks": 61,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 253.57
+    },
+    {
+      "date": "2026-12-12",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 329,
+      "clicks": 23,
+      "spend": 23.02,
+      "conversions": 1,
+      "revenue": 121.67
+    },
+    {
+      "date": "2026-12-12",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1779,
+      "clicks": 31,
+      "spend": 20.22,
+      "conversions": 1,
+      "revenue": 109.7
+    },
+    {
+      "date": "2026-12-12",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 2641,
+      "clicks": 80,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 251.82
+    },
+    {
+      "date": "2026-12-13",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 599,
+      "clicks": 42,
+      "spend": 40.08,
+      "conversions": 2,
+      "revenue": 230.37
+    },
+    {
+      "date": "2026-12-13",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1579,
+      "clicks": 45,
+      "spend": 20.17,
+      "conversions": 1,
+      "revenue": 115.12
+    },
+    {
+      "date": "2026-12-13",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1845,
+      "clicks": 67,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 197.2
+    },
+    {
+      "date": "2026-12-14",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 594,
+      "clicks": 34,
+      "spend": 37.6,
+      "conversions": 2,
+      "revenue": 230.82
+    },
+    {
+      "date": "2026-12-14",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1855,
+      "clicks": 55,
+      "spend": 33.81,
+      "conversions": 2,
+      "revenue": 231.7
+    },
+    {
+      "date": "2026-12-14",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1300,
+      "clicks": 46,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 244.77
+    },
+    {
+      "date": "2026-12-15",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 447,
+      "clicks": 30,
+      "spend": 30.23,
+      "conversions": 1,
+      "revenue": 115.57
+    },
+    {
+      "date": "2026-12-15",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 4107,
+      "clicks": 64,
+      "spend": 29.92,
+      "conversions": 2,
+      "revenue": 183.97
+    },
+    {
+      "date": "2026-12-15",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1827,
+      "clicks": 74,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 376.49
+    },
+    {
+      "date": "2026-12-16",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 456,
+      "clicks": 26,
+      "spend": 26.46,
+      "conversions": 1,
+      "revenue": 112.43
+    },
+    {
+      "date": "2026-12-16",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 3003,
+      "clicks": 68,
+      "spend": 31.15,
+      "conversions": 2,
+      "revenue": 229.06
+    },
+    {
+      "date": "2026-12-16",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1134,
+      "clicks": 66,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 257.93
+    },
+    {
+      "date": "2026-12-17",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 415,
+      "clicks": 22,
+      "spend": 25.57,
+      "conversions": 1,
+      "revenue": 125.21
+    },
+    {
+      "date": "2026-12-17",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2822,
+      "clicks": 68,
+      "spend": 30.39,
+      "conversions": 2,
+      "revenue": 196.96
+    },
+    {
+      "date": "2026-12-17",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 2268,
+      "clicks": 81,
+      "spend": 0.0,
+      "conversions": 2,
+      "revenue": 220.52
+    },
+    {
+      "date": "2026-12-18",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 457,
+      "clicks": 30,
+      "spend": 32.4,
+      "conversions": 2,
+      "revenue": 271.59
+    },
+    {
+      "date": "2026-12-18",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1505,
+      "clicks": 44,
+      "spend": 21.35,
+      "conversions": 1,
+      "revenue": 106.81
+    },
+    {
+      "date": "2026-12-18",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1569,
+      "clicks": 87,
+      "spend": 0.0,
+      "conversions": 4,
+      "revenue": 422.05
+    },
+    {
+      "date": "2026-12-19",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 543,
+      "clicks": 31,
+      "spend": 28.19,
+      "conversions": 1,
+      "revenue": 114.46
+    },
+    {
+      "date": "2026-12-19",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 1550,
+      "clicks": 39,
+      "spend": 25.15,
+      "conversions": 1,
+      "revenue": 106.54
+    },
+    {
+      "date": "2026-12-19",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 1517,
+      "clicks": 64,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 316.91
+    },
+    {
+      "date": "2026-12-20",
+      "channel": "google_ads",
+      "channel_label": "Google Ads (Search)",
+      "impressions": 379,
+      "clicks": 24,
+      "spend": 26.2,
+      "conversions": 1,
+      "revenue": 125.46
+    },
+    {
+      "date": "2026-12-20",
+      "channel": "meta_ads",
+      "channel_label": "Meta Ads (Social)",
+      "impressions": 2155,
+      "clicks": 58,
+      "spend": 29.49,
+      "conversions": 2,
+      "revenue": 221.52
+    },
+    {
+      "date": "2026-12-20",
+      "channel": "organic_seo",
+      "channel_label": "Organico (SEO / GEO)",
+      "impressions": 2673,
+      "clicks": 87,
+      "spend": 0.0,
+      "conversions": 3,
+      "revenue": 351.46
+    }
+  ]
+}

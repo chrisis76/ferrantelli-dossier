@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  @file        modulo-06-attribution-ads/index.html
+  @module      06 - Attribuzione UTM, Click ID & Tracciamento Server-Side
+  @doc         modulo-06-attribution-ads/doc.md
+  @description Demo interattiva basata sul Modulo 05:
+               1. Cattura automatica parametri UTM / gclid / fbclid dall'URL
+               2. Persistenza in sessionStorage (sopravvive ai cambi pagina)
+               3. Generazione payload JSON arricchito per il Webhook n8n
+               4. Anteprima evento server-side Meta CAPI con hash SHA-256 reale
+               5. Mini-pipeline CRM locale salvata in localStorage
+  =============================================================================
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Modulo 06: Attribuzione UTM &amp; Tracking Server-Side</title>
+  <meta name="description" content="Demo didattica di cattura UTM/gclid/fbclid con sessionStorage, payload JSON per n8n e anteprima evento server-side Meta CAPI con SHA-256." />
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <header>
+    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+    <h1>Marketing Lab — Modulo 06: Attribuzione UTM &amp; Tracking Server-Side</h1>
+    <p>
+      Cattura parametri campagne (<code>utm_*</code>, <code>gclid</code>, <code>fbclid</code>) in <code>sessionStorage</code> &rarr;
+      invio al Webhook <strong>n8n</strong> &rarr; predisposizione conversioni server-side (<strong>Meta CAPI / Google Ads</strong>).
+      Riferimento tecnico: <code>modulo-06-attribution-ads/doc.md</code>.
+    </p>
+  </header>
+
+  <main>
+    <!-- SEZIONE 0: Ispezione in tempo reale dei dati salvati in sessionStorage -->
+    <section class="card">
+      <h2>0. Attribuzione catturata dall'URL (<code>sessionStorage</code>)</h2>
+      <p style="font-size: 0.85rem; color: #6b7280; margin-top: 0;">
+        Questi parametri restano memorizzati anche se l'utente naviga verso una pagina interna senza query string.
+      </p>
+      <pre id="attribution-live">{}</pre>
+      <div class="badge-row">
+        <button id="btn-sim-meta" type="button" class="btn-secondary btn-sm">Simula arrivo da Meta Ads</button>
+        <button id="btn-sim-google" type="button" class="btn-secondary btn-sm">Simula arrivo da Google Ads</button>
+        <button id="btn-sim-clear" type="button" class="btn-secondary btn-sm">Azzera sessionStorage</button>
+      </div>
+    </section>
+
+    <section class="layout">
+      <!-- SEZIONE 1: Form di acquisizione lead (novalidate disabilita i popup HTML nativi così gestiamo errori in JS) -->
+      <div class="card">
+        <h2>1. Form di acquisizione lead (con UTM reali)</h2>
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="lead-name">Nome e Cognome *</label>
+            <input id="lead-name" type="text" placeholder="es. Mario Rossi" required />
+          </div>
+
+          <div class="field">
+            <label for="lead-email">Email *</label>
+            <input id="lead-email" type="email" placeholder="mario.rossi@esempio.it" required />
+          </div>
+
+          <div class="field">
+            <label for="lead-interest">Area di interesse *</label>
+            <select id="lead-interest">
+              <option value="automazione_ai">Automazione &amp; AI per uffici</option>
+              <option value="sito_seo_geo">Sito Web, SEO &amp; GEO</option>
+              <option value="ads_tracking">Tracking GA4 &amp; Paid Media</option>
+              <option value="crm_erp">Analisi CRM / ERP (EspoCRM, Odoo)</option>
+            </select>
+          </div>
+
+          <!-- Usata solo se sessionStorage non contiene ancora un utm_source -->
+          <div class="field">
+            <label for="lead-source">Sorgente di fallback (se non c'è UTM salvato)</label>
+            <select id="lead-source">
+              <option value="diretto">diretto</option>
+              <option value="organic_seo">organic_seo</option>
+              <option value="google_ads">google_ads</option>
+              <option value="meta_ads">meta_ads</option>
+              <option value="linkedin">linkedin</option>
+            </select>
+          </div>
+
+          <!-- Scelta tra sola simulazione locale o chiamata HTTP POST reale -->
+          <div class="field">
+            <label for="lead-destination">Destinazione dati</label>
+            <select id="lead-destination">
+              <option value="local" selected>Solo simulazione locale (mostra JSON e salva nel browser)</option>
+              <option value="n8n">Locale + Invia a n8n (Webhook POST)</option>
+              <option value="custom">Locale + Webhook personalizzato</option>
+            </select>
+          </div>
+
+          <!-- Campo URL nascosto finché l'utente non seleziona "n8n" o "custom" -->
+          <div class="field" id="webhook-url-group" style="display: none;">
+            <label for="webhook-url">URL Webhook di destinazione</label>
+            <input id="webhook-url" type="url" placeholder="http://127.0.0.1:5678/webhook-test/lead-demo" />
+            <span class="hint">Usa il Test URL in prova oppure il Production URL a workflow attivo.</span>
+          </div>
+
+          <label class="checkbox-row">
+            <input id="lead-consent" type="checkbox" />
+            <span>Acconsento al trattamento dei dati di questa <strong>simulazione locale</strong> (invio esterno eseguito solo se selezionato sopra).</span>
+          </label>
+
+          <button type="submit">Invia lead al flusso</button>
+          <div id="form-feedback" class="feedback"></div>
+        </form>
+      </div>
+
+      <!-- SEZIONI 2 & 3: Anteprime JSON (Webhook n8n + Meta CAPI server-side) -->
+      <div class="card">
+        <h2>2. Payload JSON per n8n Webhook</h2>
+        <p style="font-size: 0.85rem; color: #6b7280; margin-top: 0;">
+          Contiene l'oggetto <code>attribution</code> pronto da mappare su Google Sheets ed EspoCRM.
+        </p>
+        <pre id="webhook-preview">{
+  "status": "in_attesa_del_primo_invio"
+}</pre>
+
+        <div class="sub-section">
+          <h2 style="font-size: 1rem;">3. Anteprima evento Server-Side (Meta CAPI)</h2>
+          <p style="font-size: 0.82rem; color: #6b7280; margin-top: 0;">
+            Simulazione del payload che <strong>n8n</strong> invierà lato server sui lead qualificati (<code>score &gt;= 7</code>), con email con hash <code>SHA-256</code>.
+          </p>
+          <pre id="capi-preview">{
+  "status": "in_attesa_di_un_lead"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEZIONE 4: Tabella locale di verifica (salvata in localStorage) -->
+    <section class="card">
+      <h2>4. Mini-pipeline CRM con Attribuzione (<code>localStorage</code>)</h2>
+      <div class="actions">
+        <button id="btn-export-json" type="button" class="btn-secondary">Esporta JSON</button>
+        <button id="btn-clear-leads" type="button" class="btn-secondary">Svuota elenco locale</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data/Ora</th>
+              <th>Nome</th>
+              <th>Email</th>
+              <th>Interesse</th>
+              <th>Sorgente</th>
+              <th>Campagna</th>
+              <th>Click ID</th>
+              <th>Stato</th>
+            </tr>
+          </thead>
+          <tbody id="crm-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // COSTANTI DI CONFIGURAZIONE
+    // =========================================================================
+    // Chiave usata in localStorage (separata dal Modulo 05 per non mischiare i dati)
+    const STORAGE_KEY = "marketing_lab_mod06_leads";
+
+    // Chiave usata in sessionStorage (resta attiva finché la scheda del browser è aperta)
+    const ATTRIBUTION_KEY = "lead_attribution";
+
+    // Elenco esatto dei parametri marketing da intercettare nell'URL (?chiave=valore)
+    const ATTRIBUTION_PARAMS = [
+      "utm_source",   // Es. google, meta, linkedin
+      "utm_medium",   // Es. cpc, social, email
+      "utm_campaign", // Nome della campagna
+      "utm_term",     // Parola chiave (tipico di Google Ads)
+      "utm_content",  // Variante creatività/annuncio
+      "gclid",        // Google Click Identifier (per conversioni offline Google Ads)
+      "fbclid"        // Facebook/Meta Click Identifier (per cookie fbc / Meta CAPI)
+    ];
+
+    // Indirizzo di default precompilato quando si seleziona "n8n"
+    const DEFAULT_N8N_WEBHOOK_URL = "http://127.0.0.1:5678/webhook-test/lead-demo";
+
+    // =========================================================================
+    // 1. GESTIONE ATTRIBUZIONE (URLSearchParams + sessionStorage)
+    // =========================================================================
+
+    /**
+     * Legge l'oggetto di attribuzione già salvato in sessionStorage.
+     * Usa try/catch per evitare errori se il JSON fosse corrotto o bloccato.
+     * @returns {Object} Mappa chiave/valore dei parametri salvati oppure {}.
+     */
+    function loadStoredAttribution() {
+      try {
+        return JSON.parse(sessionStorage.getItem(ATTRIBUTION_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    /**
+     * Ispeziona la query string corrente (window.location.search).
+     * Se trova nuovi parametri UTM o Click ID, aggiorna sessionStorage
+     * senza cancellare quelli eventualmente già salvati in precedenza.
+     */
+    function captureAttributionFromUrl() {
+      // URLSearchParams trasforma "?utm_source=meta&fbclid=123" in un oggetto leggibile con .get()
+      const params = new URLSearchParams(window.location.search);
+      const stored = loadStoredAttribution();
+      let updated = false;
+
+      for (const key of ATTRIBUTION_PARAMS) {
+        const val = params.get(key);
+        if (val) {
+          stored[key] = val;
+          updated = true;
+        }
+      }
+
+      // Salva la prima pagina di atterraggio (landing page) solo se non è ancora registrata
+      if (!stored.landing_page) {
+        stored.landing_page = window.location.pathname;
+        updated = true;
+      }
+
+      // Scrive in sessionStorage solo quando c'è almeno un nuovo dato
+      if (updated) {
+        sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(stored));
+      }
+
+      // Aggiorna subito il box JSON visibile nella Sezione 0
+      renderAttributionPanel();
+    }
+
+    /**
+     * Restituisce l'oggetto attribution completo e con struttura fissa
+     * (comodo per mappare sempre le stesse colonne su Google Sheets / EspoCRM).
+     * @param {string} fallbackSource - Valore di riserva se manca utm_source in sessionStorage.
+     */
+    function getEffectiveAttribution(fallbackSource) {
+      const saved = loadStoredAttribution();
+      return {
+        utm_source: saved.utm_source || fallbackSource || "diretto",
+        utm_medium: saved.utm_medium || "",
+        utm_campaign: saved.utm_campaign || "",
+        utm_term: saved.utm_term || "",
+        utm_content: saved.utm_content || "",
+        gclid: saved.gclid || "",
+        fbclid: saved.fbclid || "",
+        landing_page: saved.landing_page || window.location.pathname
+      };
+    }
+
+    /**
+     * Stampa nel blocco <pre id="attribution-live"> lo stato attuale di sessionStorage.
+     */
+    function renderAttributionPanel() {
+      const saved = loadStoredAttribution();
+      document.getElementById("attribution-live").textContent = JSON.stringify(saved, null, 2);
+    }
+
+    // Pulsante rapido: simula l'arrivo da un annuncio Meta Ads
+    document.getElementById("btn-sim-meta").addEventListener("click", () => {
+      const simulated = {
+        utm_source: "meta",
+        utm_medium: "cpc",
+        utm_campaign: "lead_dicembre_2026",
+        utm_content: "reel_automazione",
+        fbclid: "IwAR_TEST_META_12345",
+        landing_page: window.location.pathname
+      };
+      sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(simulated));
+      renderAttributionPanel();
+    });
+
+    // Pulsante rapido: simula l'arrivo da un annuncio Google Search Ads
+    document.getElementById("btn-sim-google").addEventListener("click", () => {
+      const simulated = {
+        utm_source: "google",
+        utm_medium: "cpc",
+        utm_campaign: "search_crm_automation",
+        utm_term: "automazione ufficio n8n",
+        gclid: "Cj0KCQ_TEST_GOOGLE_67890",
+        landing_page: window.location.pathname
+      };
+      sessionStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(simulated));
+      renderAttributionPanel();
+    });
+
+    // Pulsante rapido: pulisce solo la chiave di attribuzione in sessionStorage
+    document.getElementById("btn-sim-clear").addEventListener("click", () => {
+      sessionStorage.removeItem(ATTRIBUTION_KEY);
+      renderAttributionPanel();
+    });
+
+    // =========================================================================
+    // 2. HASH SHA-256 (Web Crypto API nativa per Meta CAPI / Enhanced Conversions)
+    // =========================================================================
+
+    /**
+     * Normalizza un testo (spazi rimossi + minuscolo) e ne calcola l'hash SHA-256 in esadecimale.
+     * In produzione questo passaggio è fondamentale farlo anche su n8n lato server.
+     * Nota: crypto.subtle funziona solo su contesti sicuri (https:// o http://localhost / 127.0.0.1).
+     * @param {string} value - Valore in chiaro (es. indirizzo email).
+     * @returns {Promise<string>} Stringa esadecimale da 64 caratteri.
+     */
+    async function sha256Hex(value) {
+      const normalized = String(value || "").trim().toLowerCase();
+      if (!window.crypto?.subtle) {
+        return "richiede_contesto_sicuro_localhost_o_https";
+      }
+      const data = new TextEncoder().encode(normalized);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      // Converte ogni byte del buffer in due cifre esadecimali (es. 0a, ff, ...)
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    // =========================================================================
+    // 3. GESTIONE MENU DESTINAZIONE WEBHOOK (locale vs n8n vs custom)
+    // =========================================================================
+    const destSelect = document.getElementById("lead-destination");
+    const webhookUrlGroup = document.getElementById("webhook-url-group");
+    const webhookUrlInput = document.getElementById("webhook-url");
+
+    // Mostra o nasconde il campo URL Webhook in base alla modalità selezionata
+    destSelect.addEventListener("change", () => {
+      const mode = destSelect.value;
+      webhookUrlGroup.style.display = mode === "local" ? "none" : "flex";
+      if (mode === "n8n") {
+        webhookUrlInput.value = DEFAULT_N8N_WEBHOOK_URL;
+        webhookUrlInput.placeholder = DEFAULT_N8N_WEBHOOK_URL;
+      } else if (mode === "custom") {
+        webhookUrlInput.value = "";
+        webhookUrlInput.placeholder = "https://hook.eu1.make.com/... oppure URL del CRM";
+      }
+    });
+
+    // =========================================================================
+    // 4. MINI-PIPELINE CRM IN LOCALSTORAGE
+    // =========================================================================
+
+    /** Carica la lista dei lead salvati nel browser. */
+    function loadLeads() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    /** Salva l'intera lista dei lead nel browser come stringa JSON. */
+    function saveLeads(leads) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(leads));
+    }
+
+    /** Ricostruisce le righe della tabella HTML mostrando i lead più recenti in alto. */
+    function renderCrmTable() {
+      const leads = loadLeads();
+      const tbody = document.getElementById("crm-body");
+
+      if (leads.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="color: #6b7280;">Nessun lead registrato nel Modulo 06.</td></tr>`;
+        return;
+      }
+
+      // .slice().reverse() inverte l'ordine senza modificare l'array originale
+      tbody.innerHTML = leads.slice().reverse().map((l) => {
+        const attr = l.attribution || {};
+        // Mostra gclid se presente, altrimenti fbclid, altrimenti "-"
+        const clickId = attr.gclid || attr.fbclid || "-";
+        return `
+          <tr>
+            <td>${new Date(l.timestamp).toLocaleString("it-IT")}</td>
+            <td>${l.contact.full_name}</td>
+            <td>${l.contact.email}</td>
+            <td>${l.interest}</td>
+            <td>${attr.utm_source || "diretto"}</td>
+            <td>${attr.utm_campaign || "-"}</td>
+            <td>${clickId}</td>
+            <td><strong>${l.crm_status}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 5. INVIO DEL FORM, COSTRUZIONE PAYLOAD E CHIAMATA WEBHOOK
+    // =========================================================================
+    document.getElementById("lead-form").addEventListener("submit", async (e) => {
+      // Impedisce il ricaricamento automatico della pagina al click su Submit
+      e.preventDefault();
+
+      // Lettura e pulizia degli input dell'utente
+      const name = document.getElementById("lead-name").value.trim();
+      const email = document.getElementById("lead-email").value.trim();
+      const interest = document.getElementById("lead-interest").value;
+      const fallbackSource = document.getElementById("lead-source").value;
+      const consent = document.getElementById("lead-consent").checked;
+      const mode = destSelect.value;
+      const targetUrl = webhookUrlInput.value.trim();
+      const feedback = document.getElementById("form-feedback");
+
+      // Validazioni base lato client
+      if (!name || !email || !email.includes("@")) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Inserisci nome e un indirizzo email valido.";
+        return;
+      }
+
+      if (!consent) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Devi accettare il consenso privacy della simulazione per proseguire.";
+        return;
+      }
+
+      if (mode !== "local" && !targetUrl) {
+        feedback.className = "feedback err";
+        feedback.textContent = "Inserisci l'URL del Webhook prima di inviare.";
+        return;
+      }
+
+      // Recupera l'attribuzione unendo sessionStorage ed eventuale fallback
+      const attribution = getEffectiveAttribution(fallbackSource);
+
+      // Calcola l'hash SHA-256 dell'email (operazione asincrona -> await)
+      const emailHash = await sha256Hex(email);
+
+      // Timestamp in secondi (formato Unix richiesto da Meta Conversions API)
+      const eventTimeUnix = Math.floor(Date.now() / 1000);
+
+      // ID univoco condiviso tra Pixel e Server-Side (serve per deduplicare l'evento su Meta)
+      const eventId = `lead_${eventTimeUnix}_${Math.random().toString(36).slice(2, 8)}`;
+
+      // Payload principale destinato al Webhook n8n
+      const payload = {
+        event: "lead_created_mod06",
+        event_id: eventId,
+        timestamp: new Date().toISOString(),
+        contact: {
+          full_name: name,
+          email: email.toLowerCase()
+        },
+        interest,
+        attribution,
+        gdpr_consent: true,
+        crm_status: "nuovo_lead",
+        delivery_mode: mode
+      };
+
+      // Payload dimostrativo nel formato atteso da Meta Conversions API (CAPI)
+      // Nota: lo spread condizionale `...(cond ? obj : {})` aggiunge fbc solo se esiste fbclid
+      const capiPreview = {
+        data: [
+          {
+            event_name: "Lead",
+            event_time: eventTimeUnix,
+            event_id: eventId,
+            action_source: "website",
+            user_data: {
+              em: [emailHash],
+              ...(attribution.fbclid ? { fbc: `fb.1.${eventTimeUnix}.${attribution.fbclid}` } : {})
+            },
+            custom_data: {
+              interest,
+              utm_campaign: attribution.utm_campaign || "none"
+            }
+          }
+        ]
+      };
+
+      // Salva localmente e aggiorna le anteprime a schermo
+      const leads = loadLeads();
+      leads.push(payload);
+      saveLeads(leads);
+      document.getElementById("webhook-preview").textContent = JSON.stringify(payload, null, 2);
+      document.getElementById("capi-preview").textContent = JSON.stringify(capiPreview, null, 2);
+      renderCrmTable();
+
+      // Se la modalità è "local", ci fermiamo qui senza fare chiamate di rete
+      if (mode === "local") {
+        feedback.className = "feedback ok";
+        feedback.textContent = `Lead "${name}" salvato in locale con attribuzione "${attribution.utm_source}".`;
+        e.target.reset();
+        webhookUrlGroup.style.display = "none";
+        return;
+      }
+
+      // Altrimenti invia il payload in POST al Webhook esterno (es. n8n)
+      try {
+        const res = await fetch(targetUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        feedback.className = "feedback ok";
+        feedback.textContent = `Lead "${name}" salvato in locale e inviato a ${mode === "n8n" ? "n8n" : "webhook esterno"}!`;
+        e.target.reset();
+        webhookUrlGroup.style.display = "none";
+      } catch (err) {
+        console.error("[Webhook] Errore di invio:", err);
+        feedback.className = "feedback err";
+        feedback.textContent = `Lead salvato in locale, ma invio al webhook fallito (${err.message}). Controlla che n8n sia in ascolto e il CORS.`;
+      }
+    });
+
+    // =========================================================================
+    // 6. ESPORTAZIONE JSON E PULIZIA ARCHIVIO LOCALE
+    // =========================================================================
+
+    // Crea un file JSON scaricabile al volo contenente tutti i lead salvati nel browser
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const leads = loadLeads();
+      const blob = new Blob([JSON.stringify(leads, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "leads_mod06_export.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Svuota localStorage e ripristina i messaggi iniziali dei box JSON
+    document.getElementById("btn-clear-leads").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      renderCrmTable();
+      document.getElementById("webhook-preview").textContent = JSON.stringify({ status: "archivio_svuotato" }, null, 2);
+      document.getElementById("capi-preview").textContent = JSON.stringify({ status: "in_attesa_di_un_lead" }, null, 2);
+    });
+
+    // =========================================================================
+    // AVVIO INIZIALE ALL'APERTURA DELLA PAGINA
+    // =========================================================================
+    captureAttributionFromUrl();
+    renderCrmTable();
+  </script>
+</body>
+</html>

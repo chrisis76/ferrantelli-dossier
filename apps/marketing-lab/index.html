@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<!--
+  @file index.html
+  @module 00 - Hub Principale Marketing Lab
+  @doc README.md
+  @description Pagina indice con collegamenti diretti a tutti i moduli operativi
+               e ai relativi file di documentazione tecnica (DOC.md).
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marketing Lab — Indice dei Moduli</title>
+  <meta name="description" content="Laboratorio pratico e didattico di Digital Marketing: Tracking GA4/GTM, SEO & GEO, UTM/Ads, Dashboard Read-Only, Automation e Monetizzazione." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --badge-done-bg: #dcfce7;
+      --badge-done-text: #166534;
+      --badge-wip-bg: #f3f4f6;
+      --badge-wip-text: #4b5563;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      max-width: 960px;
+      margin: 40px auto;
+      padding: 0 20px 60px;
+      line-height: 1.6;
+    }
+
+    header {
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 1.9rem;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card.planned {
+      opacity: 0.72;
+      background: #f9fafb;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .mod-num {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-active {
+      background: var(--badge-done-bg);
+      color: var(--badge-done-text);
+    }
+
+    .badge-planned {
+      background: var(--badge-wip-bg);
+      color: var(--badge-wip-text);
+    }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .doc-link {
+      font-size: 0.85rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .doc-link:hover {
+      text-decoration: underline;
+    }
+
+    .disabled-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Marketing Lab — Hub dei Moduli</h1>
+    <p>
+      Percorso pratico e dimostrativo di Digital Marketing su GitHub Pages.
+      Ogni modulo conserva la propria versione funzionante e il file tecnico <code>DOC.md</code>.
+    </p>
+  </header>
+
+  <main class="grid">
+    <!-- Modulo 01 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 01</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>Fondamenta &amp; Tracking</h2>
+        <p>Consenso opt-in (GDPR), <code>window.dataLayer</code>, eventi personalizzati e test locale per GA4/GTM.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-01-tracking/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-01-tracking/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+    <!-- Modulo 02 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 02</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>SEO, GEO &amp; Dati Strutturati</h2>
+        <p>Meta tag SEO, Open Graph, <code>robots.txt</code>, <code>sitemap.xml</code>, JSON-LD e FAQ per motori AI.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-02-seo-geo/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-02-seo-geo/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+   <!-- Modulo 03 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 03</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>Paid Media, UTM &amp; Calcolatori</h2>
+        <p>Generatore link UTM tracciati e calcolatore interattivo di budget, CPC, CPA e ROAS di break-even.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-03-utm-ads/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-03-utm-ads/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+    <!-- Modulo 04 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 04</span>
+          <span class="badge badge-active">In arrivo</span>
+        </div>
+        <h2>Dashboard Read-Only</h2>
+        <p>Visualizzazione analitica in sola lettura da <code>metrics_demo.json</code> (Python/Chart.js) e embed Looker Studio.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-04-dashboard/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-04-dashboard/DOC.md">Leggi DOC.md</a>
+        <!-- Da attivare quando creiamo modulo-04-dashboard/index.html -->
+        <span class="disabled-label">Percorso previsto: modulo-04-dashboard/index.html</span>
+      </div>
+    </article>
+
+    <!-- Modulo 05 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 05</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>CRM, Email &amp; Automation</h2>
+        <p>Landing di acquisizione lead, payload JSON per webhook/CRM, sequenza email simulata e mini-pipeline locale.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-05-crm-automation/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-05-crm-automation/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+    <!-- Modulo 06 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 06</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+       <h2>Attribuzione UTM &amp; Ads</h2>
+        <p>Cattura parametri UTM, gclid e fbclid in sessionStorage, payload JSON per n8n e anteprima Meta CAPI.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-06-attribution-ads/index.html?utm_source=meta&utm_medium=cpc&utm_campaign=test_indice&fbclid=TEST999">Apri Demo</a>
+        <a class="doc-link" href="modulo-06-attribution-ads/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+   <!-- Modulo 07 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 07</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>Monetizzazione &amp; AdSense</h2>
+        <p>Dashboard interattiva con calcolatore CTR, CPC, eCPM e RPM pagina su snapshot anonimizzati.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-07-monetizzazione-adsense/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-07-monetizzazione-adsense/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+    <!-- Modulo 08 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 08</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>Costi Campagne</h2>
+        <p>Analisi e gestione dei costi delle campagne pubblicitarie e metriche di rendimento.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-08-costi-campagne/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-08-costi-campagne/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+    <!-- Modulo 09 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 09</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>Report Costi Ricavi</h2>
+        <p>Report integrato di confronto tra costi delle campagne e ricavi generati, con calcolo ROI/ROAS.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-09-report-costi-ricavi/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-09-report-costi-ricavi/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+    <!-- Modulo 10 -->
+    <article class="card">
+      <div>
+        <div class="card-top">
+          <span class="mod-num">Modulo 10</span>
+          <span class="badge badge-active">Attivo</span>
+        </div>
+        <h2>DataLayer &amp; Lead Form</h2>
+        <p>Tracciamento eventi <code>generate_lead</code> via DataLayer (GTM &rarr; GA4) e invio lead verso workflow n8n.</p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="modulo-10-datalayer-lead/index.html">Apri Demo</a>
+        <a class="doc-link" href="modulo-10-datalayer-lead/DOC.md">Leggi DOC.md</a>
+      </div>
+    </article>
+
+
+
+  </main>
+
+  <footer>
+    <span>Riferimento progetto: <a href="README.md">README.md</a></span>
+    <span>File crawler: <a href="robots.txt">robots.txt</a> &middot; <a href="sitemap.xml">sitemap.xml</a></span>
+  </footer>
+  
+</body>
+</html>

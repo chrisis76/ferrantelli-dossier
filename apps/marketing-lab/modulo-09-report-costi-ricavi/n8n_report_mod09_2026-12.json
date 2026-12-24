@@ -1,0 +1,36 @@
+{
+  "event": "lab_report_costi_ricavi",
+  "period": "2026-12",
+  "generated_at": "2026-12-23T07:11:43.964Z",
+  "sources": {
+    "mod06_leads_count": 6,
+    "mod07_snapshots_count": 3,
+    "mod07_is_fallback": false,
+    "mod08_entries_count": 4,
+    "mod08_is_fallback": false
+  },
+  "revenues": {
+    "net": 50,
+    "vat": 11,
+    "gross": 61,
+    "pageviews": 13000,
+    "impressions": 24600,
+    "clicks": 200
+  },
+  "costs": {
+    "total_net": 509,
+    "total_vat": 111.98,
+    "total_gross": 620.98,
+    "ads_net": 485,
+    "ops_net": 24,
+    "ads_clicks": 625,
+    "ads_leads": 38
+  },
+  "kpi": {
+    "margin_net": -459,
+    "vat_balance": -100.98,
+    "roi_pct": -90.18,
+    "roas": 0.1,
+    "cpl_net": 12.76
+  }
+}

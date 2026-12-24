@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<!--
+  =============================================================================
+  @file        modulo-08-costi-campagne/index.html
+  @module      08 - Gestione Costi Campagne & Operativi
+  @doc         modulo-08-costi-campagne/DOC.md
+  @description Demo interattiva per registrare e analizzare i costi marketing:
+               1. Inserimento voci con scorporo IVA (Totale lordo -> Imponibile + IVA)
+                  oppure calcolo diretto da Imponibile
+               2. KPI automatici (Imponibile, IVA, Totale lordo, Spesa Ads, CPL)
+               3. Ripartizione grafica per categoria (calcolata sull'imponibile)
+               4. Tabella filtrabile salvata in localStorage (m08_costs_entries)
+  =============================================================================
+-->
+<html lang="it">
+<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PJKKCC4V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulo 08 — Costi Campagne &amp; Operativi</title>
+  <link rel="stylesheet" href="../css/modules.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <p class="back-link"><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
+      <div class="header-row">
+        <div>
+          <div class="eyebrow">Modulo 08 · Simulazione Locale</div>
+          <h1>Costi Campagne &amp; Operativi</h1>
+          <p class="subtitle">Registro spese con scorporo IVA automatico, calcolo CPL medio e ripartizione per categoria per il Modulo 09.</p>
+        </div>
+        <div class="nav-links">
+          <a class="btn-link" href="../modulo-07-monetizzazione-adsense/index.html">Mod. 07 Ricavi</a>
+          <a class="btn-link active" href="index.html">Mod. 08 Costi</a>
+          <a class="btn-link" href="../modulo-09-report-costi-ricavi/index.html">Mod. 09 Report</a>
+          <a class="btn-link" href="DOC.md">DOC.md</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sezione 1: KPI sintetici -->
+    <section class="kpi-grid" aria-label="Riepilogo costi">
+      <div class="kpi">
+        <div class="kpi-label">Imponibile totale</div>
+        <div class="kpi-value" id="kpi-net">0,00 €</div>
+        <div class="kpi-sub" id="kpi-total-sub">0 voci nel filtro</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">IVA totale</div>
+        <div class="kpi-value" id="kpi-vat">0,00 €</div>
+        <div class="kpi-sub" id="kpi-vat-sub">Scorporata dal lordo</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Totale lordo (Imp. + IVA)</div>
+        <div class="kpi-value" id="kpi-gross">0,00 €</div>
+        <div class="kpi-sub" id="kpi-gross-sub">Uscita complessiva</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Spesa Ads (imponibile)</div>
+        <div class="kpi-value" id="kpi-ads">0,00 €</div>
+        <div class="kpi-sub" id="kpi-ads-sub">0% dell'imponibile</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">CPL medio (Ads ÷ Lead)</div>
+        <div class="kpi-value" id="kpi-cpl">—</div>
+        <div class="kpi-sub" id="kpi-cpl-sub">0 lead da Ads</div>
+      </div>
+    </section>
+
+    <!-- Sezione 2: Form inserimento + Ripartizione grafica -->
+    <div class="mid-grid">
+      <section class="card" aria-labelledby="form-title">
+        <h2 id="form-title">1. Registra nuova voce di costo</h2>
+        <p class="card-desc">Di default puoi inserire il <strong>totale lordo pagato</strong> e lo script scorpora in automatico <strong>imponibile</strong> e <strong>IVA (%)</strong>.</p>
+
+        <form id="cost-form" novalidate>
+          <div class="form-grid">
+            <label>
+              Data
+              <input type="date" id="cost-date" required />
+            </label>
+            <label>
+              Categoria
+              <select id="cost-category">
+                <option value="Meta Ads">Meta Ads</option>
+                <option value="Google Ads">Google Ads</option>
+                <option value="Tool / SaaS / Hosting">Tool / SaaS / Hosting</option>
+                <option value="Altro">Altro</option>
+              </select>
+            </label>
+            <label class="span-2">
+              Campagna / Descrizione
+              <input type="text" id="cost-label" placeholder="es. lead_dicembre_2026 oppure VPS Hostinger" required />
+            </label>
+            <label>
+              Modalità importo
+              <select id="cost-amount-mode">
+                <option value="gross" selected>Totale lordo (scorpora IVA)</option>
+                <option value="net">Imponibile (aggiungi IVA)</option>
+              </select>
+            </label>
+            <label>
+              Importo inserito (€)
+              <input type="number" id="cost-amount" min="0" step="0.01" placeholder="122.00" required />
+            </label>
+            <label>
+              IVA (%)
+              <input type="number" id="cost-vat-rate" min="0" max="100" step="0.5" value="22" />
+            </label>
+            <label>
+              Lead generati (opz.)
+              <input type="number" id="cost-leads" min="0" step="1" placeholder="0" />
+            </label>
+            <label>
+              Clic (opz.)
+              <input type="number" id="cost-clicks" min="0" step="1" placeholder="0" />
+            </label>
+          </div>
+
+          <div class="vat-preview" id="vat-preview">
+            Scorporo: Imponibile <strong>0,00 €</strong> + IVA (22%) <strong>0,00 €</strong> = Totale <strong>0,00 €</strong>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary">Aggiungi voce</button>
+            <button type="button" id="btn-fill-demo">Compila esempio rapido</button>
+            <span class="feedback" id="form-feedback" aria-live="polite"></span>
+          </div>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="breakdown-title">
+        <h2 id="breakdown-title">2. Ripartizione per categoria</h2>
+        <p class="card-desc">Incidenza percentuale calcolata sull'<strong>imponibile</strong> delle voci filtrate.</p>
+        <div class="bar-list" id="category-bars"></div>
+      </section>
+    </div>
+
+    <!-- Sezione 3: Tabella storica filtrabile -->
+    <section class="card" aria-labelledby="table-title">
+      <h2 id="table-title">3. Storico voci di costo</h2>
+
+      <div class="toolbar">
+        <select id="filter-category" aria-label="Filtra per categoria">
+          <option value="ALL">Tutte le categorie</option>
+          <option value="Meta Ads">Meta Ads</option>
+          <option value="Google Ads">Google Ads</option>
+          <option value="Tool / SaaS / Hosting">Tool / SaaS / Hosting</option>
+          <option value="Altro">Altro</option>
+        </select>
+        <input type="text" id="filter-search" placeholder="Cerca campagna o descrizione..." style="flex: 1; min-width: 190px;" />
+        <button type="button" id="btn-export-json">Esporta JSON</button>
+        <button type="button" id="btn-reset-demo">Ripristina esempi</button>
+        <button type="button" id="btn-clear-all">Svuota tutto</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Categoria</th>
+              <th>Campagna / Descrizione</th>
+              <th>Imponibile</th>
+              <th>IVA</th>
+              <th>Totale</th>
+              <th>Clic</th>
+              <th>Lead</th>
+              <th>CPL</th>
+              <th>Azioni</th>
+            </tr>
+          </thead>
+          <tbody id="costs-tbody"></tbody>
+        </table>
+      </div>
+
+      <p class="notice">Nota privacy &amp; laboratorio: tutti i costi e le aliquote IVA mostrati sono simulati ed elaborati esclusivamente in locale nel browser.</p>
+      <p class="mono-note">Persistenza locale: dati salvati in <code>localStorage</code> sotto la chiave <code>m08_costs_entries</code> (pronti per essere importati dal Modulo 09).</p>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "m08_costs_entries";
+
+    const CATEGORIES = [
+      { key: "Meta Ads", color: "#60a5fa", badge: "cat-meta", isAds: true },
+      { key: "Google Ads", color: "#fbbf24", badge: "cat-google", isAds: true },
+      { key: "Tool / SaaS / Hosting", color: "#a78bfa", badge: "cat-tool", isAds: false },
+      { key: "Altro", color: "#94a3b8", badge: "cat-altro", isAds: false }
+    ];
+
+    // Totale imponibile = 509,00 € (Ads 485,00 € + Tool 24,00 €)
+    const DEFAULT_ENTRIES = [
+      { id: "c1", date: "2026-12-05", category: "Meta Ads", label: "lead_dicembre_2026", amount: 180.0, vatRate: 22, clicks: 310, leads: 14 },
+      { id: "c2", date: "2026-12-10", category: "Google Ads", label: "search_crm_automation", amount: 240.0, vatRate: 22, clicks: 195, leads: 18 },
+      { id: "c3", date: "2026-12-12", category: "Tool / SaaS / Hosting", label: "VPS + n8n / EspoCRM", amount: 24.0, vatRate: 22, clicks: 0, leads: 0 },
+      { id: "c4", date: "2026-12-18", category: "Meta Ads", label: "test_indice", amount: 65.0, vatRate: 22, clicks: 120, leads: 6 }
+    ];
+
+    const fmtEur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
+    const fmtInt = new Intl.NumberFormat("it-IT");
+
+    const form = document.getElementById("cost-form");
+    const costDate = document.getElementById("cost-date");
+    const costCategory = document.getElementById("cost-category");
+    const costLabel = document.getElementById("cost-label");
+    const costAmountMode = document.getElementById("cost-amount-mode");
+    const costAmount = document.getElementById("cost-amount");
+    const costVatRate = document.getElementById("cost-vat-rate");
+    const costLeads = document.getElementById("cost-leads");
+    const costClicks = document.getElementById("cost-clicks");
+    const vatPreview = document.getElementById("vat-preview");
+    const formFeedback = document.getElementById("form-feedback");
+
+    const filterCategory = document.getElementById("filter-category");
+    const filterSearch = document.getElementById("filter-search");
+    const tbody = document.getElementById("costs-tbody");
+    const categoryBars = document.getElementById("category-bars");
+
+    costDate.value = new Date().toISOString().slice(0, 10);
+
+    function resolveNetAmount(enteredAmount, vatRate, mode) {
+      const val = Math.max(0, Number(enteredAmount) || 0);
+      const rate = Math.max(0, Math.min(100, Number(vatRate) || 0));
+      return mode === "gross" ? val / (1 + rate / 100) : val;
+    }
+
+    function computeVat(item) {
+      const net = Math.max(0, Number(item.amount) || 0);
+      const vatRate = Math.max(0, Math.min(100, Number(item.vatRate) || 0));
+      const vatAmount = net * (vatRate / 100);
+      const gross = net + vatAmount;
+      return { net, vatRate, vatAmount, gross };
+    }
+
+    function updateVatPreview() {
+      const netAmount = resolveNetAmount(costAmount.value, costVatRate.value, costAmountMode.value);
+      const { net, vatRate, vatAmount, gross } = computeVat({
+        amount: netAmount,
+        vatRate: costVatRate.value
+      });
+      const modeLabel = costAmountMode.value === "gross" ? "Scorporo" : "Calcolo";
+      vatPreview.innerHTML =
+        `${modeLabel}: Imponibile <strong>${fmtEur.format(net)}</strong> + ` +
+        `IVA (${vatRate}%) <strong>${fmtEur.format(vatAmount)}</strong> = ` +
+        `Totale <strong>${fmtEur.format(gross)}</strong>`;
+    }
+
+    function loadEntries() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw === null) return [...DEFAULT_ENTRIES];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [...DEFAULT_ENTRIES];
+      } catch {
+        return [...DEFAULT_ENTRIES];
+      }
+    }
+
+    function saveEntries(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function getCategoryMeta(key) {
+      return CATEGORIES.find((c) => c.key === key) || CATEGORIES[3];
+    }
+
+    function getFilteredEntries(entries) {
+      const cat = filterCategory.value;
+      const q = filterSearch.value.trim().toLowerCase();
+
+      return entries
+        .filter((item) => cat === "ALL" || item.category === cat)
+        .filter((item) => {
+          if (!q) return true;
+          return (
+            item.label.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            item.date.includes(q)
+          );
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+    }
+
+    function updateKpisAndBars(filtered) {
+      let totalNet = 0;
+      let totalVat = 0;
+      let totalGross = 0;
+      let adsNet = 0;
+      let adsLeads = 0;
+      const totalsByCat = {};
+
+      CATEGORIES.forEach((c) => { totalsByCat[c.key] = 0; });
+
+      filtered.forEach((item) => {
+        const { net, vatAmount, gross } = computeVat(item);
+        const leads = Number(item.leads) || 0;
+        const meta = getCategoryMeta(item.category);
+
+        totalNet += net;
+        totalVat += vatAmount;
+        totalGross += gross;
+        totalsByCat[meta.key] += net;
+
+        if (meta.isAds) {
+          adsNet += net;
+          adsLeads += leads;
+        }
+      });
+
+      document.getElementById("kpi-net").textContent = fmtEur.format(totalNet);
+      document.getElementById("kpi-total-sub").textContent = `${filtered.length} voc${filtered.length === 1 ? "e" : "i"} nel filtro`;
+
+      document.getElementById("kpi-vat").textContent = fmtEur.format(totalVat);
+      const vatPct = totalNet > 0 ? ((totalVat / totalNet) * 100).toFixed(1).replace(".", ",") : "0";
+      document.getElementById("kpi-vat-sub").textContent = `${vatPct}% media sull'imponibile`;
+
+      document.getElementById("kpi-gross").textContent = fmtEur.format(totalGross);
+
+      document.getElementById("kpi-ads").textContent = fmtEur.format(adsNet);
+      const adsPct = totalNet > 0 ? ((adsNet / totalNet) * 100).toFixed(1).replace(".", ",") : "0";
+      document.getElementById("kpi-ads-sub").textContent = `${adsPct}% dell'imponibile`;
+
+      const cpl = adsLeads > 0 ? adsNet / adsLeads : null;
+      document.getElementById("kpi-cpl").textContent = cpl !== null ? fmtEur.format(cpl) : "—";
+      document.getElementById("kpi-cpl-sub").textContent = `${fmtInt.format(adsLeads)} lead da Ads`;
+
+      categoryBars.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const value = totalsByCat[cat.key] || 0;
+        const pct = totalNet > 0 ? (value / totalNet) * 100 : 0;
+
+        const row = document.createElement("div");
+        row.innerHTML = `
+          <div class="bar-row-top">
+            <span>${cat.key}</span>
+            <span><strong>${fmtEur.format(value)}</strong> (${pct.toFixed(1).replace(".", ",")}%)</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: ${pct}%; background: ${cat.color};"></div>
+          </div>
+        `;
+        categoryBars.appendChild(row);
+      });
+    }
+
+    function render() {
+      const entries = loadEntries();
+      const filtered = getFilteredEntries(entries);
+      updateKpisAndBars(filtered);
+
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 10;
+        td.className = "empty-row";
+        td.textContent = "Nessuna voce trovata per il filtro corrente.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const meta = getCategoryMeta(item.category);
+        const { net, vatRate, vatAmount, gross } = computeVat(item);
+        const clicks = Number(item.clicks) || 0;
+        const leads = Number(item.leads) || 0;
+        const cpl = leads > 0 ? fmtEur.format(net / leads) : "—";
+
+        const tr = document.createElement("tr");
+
+        const tdDate = document.createElement("td");
+        tdDate.textContent = item.date;
+
+        const tdCat = document.createElement("td");
+        const badge = document.createElement("span");
+        badge.className = `cat-badge ${meta.badge}`;
+        badge.textContent = item.category;
+        tdCat.appendChild(badge);
+
+        const tdLabel = document.createElement("td");
+        tdLabel.textContent = item.label;
+
+        const tdNet = document.createElement("td");
+        tdNet.textContent = fmtEur.format(net);
+
+        const tdVat = document.createElement("td");
+        tdVat.textContent = `${fmtEur.format(vatAmount)} (${vatRate}%)`;
+
+        const tdGross = document.createElement("td");
+        tdGross.textContent = fmtEur.format(gross);
+
+        const tdClicks = document.createElement("td");
+        tdClicks.textContent = clicks > 0 ? fmtInt.format(clicks) : "—";
+
+        const tdLeads = document.createElement("td");
+        tdLeads.textContent = leads > 0 ? fmtInt.format(leads) : "—";
+
+        const tdCpl = document.createElement("td");
+        tdCpl.textContent = cpl;
+
+        const tdAct = document.createElement("td");
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "btn-danger";
+        delBtn.textContent = "Elimina";
+        delBtn.addEventListener("click", () => {
+          const updated = loadEntries().filter((x) => x.id !== item.id);
+          saveEntries(updated);
+          render();
+        });
+        tdAct.appendChild(delBtn);
+
+        tr.append(tdDate, tdCat, tdLabel, tdNet, tdVat, tdGross, tdClicks, tdLeads, tdCpl, tdAct);
+        tbody.appendChild(tr);
+      });
+    }
+
+    function showFeedback(message, isError = false) {
+      formFeedback.textContent = message;
+      formFeedback.className = isError ? "feedback err" : "feedback";
+      clearTimeout(showFeedback._t);
+      showFeedback._t = setTimeout(() => { formFeedback.textContent = ""; }, 3000);
+    }
+
+    costAmountMode.addEventListener("change", updateVatPreview);
+    costAmount.addEventListener("input", updateVatPreview);
+    costVatRate.addEventListener("input", updateVatPreview);
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = costDate.value || new Date().toISOString().slice(0, 10);
+      const category = costCategory.value;
+      const label = costLabel.value.trim();
+      const enteredAmount = Number(costAmount.value);
+      const vatRate = Math.max(0, Math.min(100, Number(costVatRate.value) || 0));
+      const leads = Math.max(0, Math.floor(Number(costLeads.value) || 0));
+      const clicks = Math.max(0, Math.floor(Number(costClicks.value) || 0));
+
+      if (!label) {
+        showFeedback("Inserisci il nome campagna o una descrizione.", true);
+        return;
+      }
+      if (!Number.isFinite(enteredAmount) || enteredAmount <= 0) {
+        showFeedback("Inserisci un importo maggiore di 0.", true);
+        return;
+      }
+
+      const amount = resolveNetAmount(enteredAmount, vatRate, costAmountMode.value);
+
+      const list = loadEntries();
+      list.unshift({
+        id: `c_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        date,
+        category,
+        label,
+        amount,
+        vatRate,
+        clicks,
+        leads
+      });
+      saveEntries(list);
+
+      costLabel.value = "";
+      costAmount.value = "";
+      costLeads.value = "";
+      costClicks.value = "";
+      updateVatPreview();
+      showFeedback("Voce aggiunta e salvata in localStorage.");
+      render();
+    });
+
+    document.getElementById("btn-fill-demo").addEventListener("click", () => {
+      costDate.value = new Date().toISOString().slice(0, 10);
+      costCategory.value = "Google Ads";
+      costLabel.value = "retargeting_brand_dicembre";
+      costAmountMode.value = "gross";
+      costAmount.value = "122.00";
+      costVatRate.value = "22";
+      costClicks.value = "140";
+      costLeads.value = "9";
+      updateVatPreview();
+    });
+
+    filterCategory.addEventListener("change", render);
+    filterSearch.addEventListener("input", render);
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const enriched = loadEntries().map((item) => {
+        const { net, vatRate, vatAmount, gross } = computeVat(item);
+        return {
+          ...item,
+          amount_net: Number(net.toFixed(2)),
+          vat_rate: vatRate,
+          vat_amount: Number(vatAmount.toFixed(2)),
+          amount_gross: Number(gross.toFixed(2))
+        };
+      });
+      const blob = new Blob([JSON.stringify(enriched, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "costi_mod08_export.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("btn-reset-demo").addEventListener("click", () => {
+      saveEntries([...DEFAULT_ENTRIES]);
+      render();
+      showFeedback("Esempi ripristinati.");
+    });
+
+    document.getElementById("btn-clear-all").addEventListener("click", () => {
+      saveEntries([]);
+      render();
+      showFeedback("Elenco svuotato.");
+    });
+
+    updateVatPreview();
+    render();
+  </script>
+</body>
+</html>
