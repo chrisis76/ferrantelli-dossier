@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modulo 11 — GDPR & Consent Mode v2 | Marketing Lab</title>
+
+  <script>
+    // =========================================================
+    // SOSTITUISCI CON L'ID CONTAINER GTM DEL MODULO 10
+    // =========================================================
+    const GTM_CONTAINER_ID = 'GTM-PJKKCC4V';
+
+    // Chiavi localStorage dedicate al Modulo 11
+    const STORAGE_MODE_KEY = 'm11_consent_mode_type'; // 'basic' | 'advanced'
+    const STORAGE_CONSENT_KEY = 'm11_consent_choice';
+
+    // 1. Inizializzazione dataLayer e gtag()
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      window.dataLayer.push(arguments);
+    }
+
+    // 2. Recupero modalità didattica (default: 'advanced')
+    const savedMode = localStorage.getItem(STORAGE_MODE_KEY) || 'advanced';
+    window.__m11Mode = savedMode;
+
+    // 3. Google Consent Mode v2 — DEFAULT (sempre PRIMA di GTM)
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+
+    // Funzione di caricamento GTM (controllata in base a Basic vs Advanced)
+    window.__gtmLoaded = false;
+    function loadGTM() {
+      if (window.__gtmLoaded) return;
+      if (!GTM_CONTAINER_ID || GTM_CONTAINER_ID === 'GTM-XXXXXXX') {
+        console.warn('[Modulo 11] Inserisci il tuo ID GTM reale in GTM_CONTAINER_ID per testare Tag Assistant.');
+      }
+      (function(w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', GTM_CONTAINER_ID);
+      window.__gtmLoaded = true;
+    }
+
+    // Controllo consenso salvato
+    const savedConsentRaw = localStorage.getItem(STORAGE_CONSENT_KEY);
+    let savedConsent = null;
+    try {
+      savedConsent = savedConsentRaw ? JSON.parse(savedConsentRaw) : null;
+    } catch (e) {
+      savedConsent = null;
+    }
+
+    if (savedConsent) {
+      gtag('consent', 'update', savedConsent);
+      window.dataLayer.push({
+        event: 'consent_restored',
+        consent_mode_type: savedMode,
+        consent_state: savedConsent
+      });
+    }
+
+    // In modalità ADVANCED GTM parte subito (anche con consenso denied).
+    // In modalità BASIC GTM parte solo se almeno un consenso è 'granted'.
+    const hasAnyGranted = savedConsent && (
+      savedConsent.analytics_storage === 'granted' ||
+      savedConsent.ad_storage === 'granted' ||
+      savedConsent.ad_user_data === 'granted' ||
+      savedConsent.ad_personalization === 'granted'
+    );
+
+    if (savedMode === 'advanced' || hasAnyGranted) {
+      loadGTM();
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --granted: #22c55e;
+      --denied: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 120px;
+    }
+    header {
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    header .sub { color: var(--muted); font-size: 0.85rem; }
+    nav a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.85rem;
+      margin-left: 14px;
+    }
+    main {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 20px;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 1rem; color: var(--accent); }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .badge.granted { background: rgba(34, 197, 94, 0.18); color: #86efac; border: 1px solid var(--granted); }
+    .badge.denied { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid var(--denied); }
+    .badge.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border: 1px solid var(--warn); }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .signal-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .signal-box code { color: #cbd5e1; font-size: 0.85rem; }
+    button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+    button:hover { opacity: 0.92; }
+    button.secondary { background: #334155; color: var(--text); }
+    button.danger { background: #b91c1c; }
+    button.success { background: #15803d; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .mode-switch button {
+      border-radius: 0;
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .mode-switch button.active {
+      background: var(--accent);
+      color: #0b1220;
+      font-weight: 700;
+    }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 0.8rem;
+      max-height: 260px;
+      margin: 10px 0 0;
+      color: #e2e8f0;
+    }
+    /* Banner Cookie */
+    .cookie-banner {
+      position: fixed;
+      bottom: 16px;
+      left: 16px;
+      right: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+      background: #0b1220;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      z-index: 1000;
+      display: none;
+    }
+    .cookie-banner.visible { display: block; }
+    .cookie-banner p { margin: 4px 0 12px; font-size: 0.88rem; color: var(--muted); }
+    .prefs-panel {
+      display: none;
+      margin: 12px 0;
+      padding: 12px;
+      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .prefs-panel.visible { display: block; }
+    .pref-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 0.88rem;
+    }
+    .pref-item:last-child { border-bottom: none; }
+    .note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Modulo 11 — GDPR &amp; Google Consent Mode v2</h1>
+      <div class="sub">Laboratorio interattivo per testare Basic vs Advanced Consent Mode in GTM Tag Assistant</div>
+    </div>
+    <nav>
+      <a href="../modulo-09-report-costi-ricavi/index.html">Mod. 09</a>
+      <a href="../modulo-10-datalayer-lead/index.html">Mod. 10</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Controllo modalità tecnica -->
+    <section class="card">
+      <div class="row">
+        <div>
+          <h2>1. Configurazione tecnica del sito (Simulazione)</h2>
+          <div class="note">
+            Cambiare modalità ricarica la pagina per mostrare quando viene caricato lo script GTM rispetto al consenso iniziale.
+          </div>
+        </div>
+        <div class="mode-switch">
+          <button id="btnModeBasic" type="button">Basic Mode</button>
+          <button id="btnModeAdvanced" type="button">Advanced Mode</button>
+        </div>
+      </div>
+      <div style="margin-top: 12px;" class="row">
+        <div>
+          Stato GTM attuale:
+          <span id="gtmStatusBadge" class="badge warn">Verifica...</span>
+          <span style="margin-left:10px; font-size:0.85rem; color:var(--muted);">
+            Container: <code id="gtmIdLabel"></code>
+          </span>
+        </div>
+        <div class="btn-group">
+          <button id="btnOpenBanner" class="secondary" type="button">Riapri banner cookie</button>
+          <button id="btnResetConsent" class="danger" type="button">Reset scelta e ricarica</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stato 4 parametri -->
+    <section class="card">
+      <h2>2. Stato live segnali Consent Mode v2</h2>
+      <div class="grid-4">
+        <div class="signal-box">
+          <code>analytics_storage</code>
+          <span id="sig_analytics_storage" class="badge denied">denied</span>
+        </div>
+        <div class="signal-box">
+          <code>ad_storage</code>
+          <span id="sig_ad_storage" class="badge denied">denied</span>
+        </div>
+        <div class="signal-box">
+          <code>ad_user_data</code>
+          <span id="sig_ad_user_data" class="badge denied">denied</span>
+        </div>
+        <div class="signal-box">
+          <code>ad_personalization</code>
+          <span id="sig_ad_personalization" class="badge denied">denied</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Test evento personalizzato -->
+    <section class="card">
+      <h2>3. Simulazione interazione / evento di test</h2>
+      <p class="note" style="margin-top:0;">
+        Invia un evento <code>consent_lab_test</code> nel <code>dataLayer</code> per verificare in Tag Assistant come reagiscono i tag GTM in base allo stato attuale.
+      </p>
+      <div class="btn-group">
+        <button id="btnSendTestEvent" type="button">Invia evento test in dataLayer</button>
+      </div>
+    </section>
+
+    <!-- Log dataLayer -->
+    <section class="card">
+      <div class="row">
+        <h2>4. Log live <code>window.dataLayer</code></h2>
+        <button id="btnRefreshLog" class="secondary" type="button">Aggiorna log</button>
+      </div>
+      <pre id="dataLayerLog"></pre>
+    </section>
+  </main>
+
+  <!-- Banner Cookie -->
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Preferenze cookie">
+    <strong>Gestione del consenso (Simulazione CMP)</strong>
+    <p>
+      Questo modulo simula una Consent Management Platform per esercitarsi con Google Consent Mode v2.
+      Finché non esprimi una scelta, tutti i 4 parametri restano impostati su <code>denied</code>.
+    </p>
+
+    <div id="prefsPanel" class="prefs-panel">
+      <div class="pref-item">
+        <span><strong>Cookie necessari</strong> (sempre attivi)</span>
+        <input type="checkbox" checked disabled />
+      </div>
+      <div class="pref-item">
+        <span><strong>Statistiche</strong> (<code>analytics_storage</code>)</span>
+        <input id="chkAnalytics" type="checkbox" />
+      </div>
+      <div class="pref-item">
+        <span><strong>Marketing e pubblicità</strong> (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>)</span>
+        <input id="chkMarketing" type="checkbox" />
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button id="btnAcceptAll" class="success" type="button">Accetta tutto</button>
+      <button id="btnRejectAll" class="danger" type="button">Rifiuta tutto</button>
+      <button id="btnTogglePrefs" class="secondary" type="button">Personalizza</button>
+      <button id="btnSavePrefs" style="display:none;" type="button">Salva preferenze</button>
+    </div>
+  </div>
+
+  <script>
+    const SIGNALS = [
+      'analytics_storage',
+      'ad_storage',
+      'ad_user_data',
+      'ad_personalization'
+    ];
+
+    function getCurrentConsentState() {
+      const fallback = {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_CONSENT_KEY);
+        return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function renderUI() {
+      // Modalità
+      const mode = window.__m11Mode;
+      document.getElementById('btnModeBasic').classList.toggle('active', mode === 'basic');
+      document.getElementById('btnModeAdvanced').classList.toggle('active', mode === 'advanced');
+      document.getElementById('gtmIdLabel').textContent = GTM_CONTAINER_ID;
+
+      // Stato GTM
+      const gtmBadge = document.getElementById('gtmStatusBadge');
+      if (window.__gtmLoaded) {
+        gtmBadge.textContent = 'GTM caricato';
+        gtmBadge.className = 'badge granted';
+      } else {
+        gtmBadge.textContent = 'GTM bloccato (Basic Mode + denied)';
+        gtmBadge.className = 'badge denied';
+      }
+
+      // Segnali
+      const state = getCurrentConsentState();
+      SIGNALS.forEach((key) => {
+        const el = document.getElementById('sig_' + key);
+        const val = state[key];
+        el.textContent = val;
+        el.className = 'badge ' + (val === 'granted' ? 'granted' : 'denied');
+      });
+
+      // Log dataLayer
+      const logEl = document.getElementById('dataLayerLog');
+      logEl.textContent = JSON.stringify(window.dataLayer, (k, v) => {
+        if (v && typeof v === 'object' && typeof v.length === 'number' && !Array.isArray(v)) {
+          return Array.from(v);
+        }
+        return v;
+      }, 2);
+    }
+
+    function applyConsent(consentObj) {
+      localStorage.setItem(STORAGE_CONSENT_KEY, JSON.stringify(consentObj));
+
+      gtag('consent', 'update', consentObj);
+      window.dataLayer.push({
+        event: 'consent_updated',
+        consent_mode_type: window.__m11Mode,
+        consent_state: consentObj
+      });
+
+      const anyGranted = SIGNALS.some((k) => consentObj[k] === 'granted');
+      if (window.__m11Mode === 'basic' && anyGranted && !window.__gtmLoaded) {
+        loadGTM();
+      }
+
+      document.getElementById('cookieBanner').classList.remove('visible');
+      renderUI();
+    }
+
+    // Event listener controlli modalità
+    document.getElementById('btnModeBasic').addEventListener('click', () => {
+      localStorage.setItem(STORAGE_MODE_KEY, 'basic');
+      location.reload();
+    });
+    document.getElementById('btnModeAdvanced').addEventListener('click', () => {
+      localStorage.setItem(STORAGE_MODE_KEY, 'advanced');
+      location.reload();
+    });
+
+    // Azioni banner
+    document.getElementById('btnAcceptAll').addEventListener('click', () => {
+      applyConsent({
+        analytics_storage: 'granted',
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted'
+      });
+    });
+
+    document.getElementById('btnRejectAll').addEventListener('click', () => {
+      applyConsent({
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied'
+      });
+    });
+
+    document.getElementById('btnTogglePrefs').addEventListener('click', () => {
+      const panel = document.getElementById('prefsPanel');
+      const saveBtn = document.getElementById('btnSavePrefs');
+      const isOpen = panel.classList.toggle('visible');
+      saveBtn.style.display = isOpen ? 'inline-block' : 'none';
+      const current = getCurrentConsentState();
+      document.getElementById('chkAnalytics').checked = current.analytics_storage === 'granted';
+      document.getElementById('chkMarketing').checked = current.ad_storage === 'granted';
+    });
+
+    document.getElementById('btnSavePrefs').addEventListener('click', () => {
+      const analytics = document.getElementById('chkAnalytics').checked ? 'granted' : 'denied';
+      const marketing = document.getElementById('chkMarketing').checked ? 'granted' : 'denied';
+      applyConsent({
+        analytics_storage: analytics,
+        ad_storage: marketing,
+        ad_user_data: marketing,
+        ad_personalization: marketing
+      });
+    });
+
+    document.getElementById('btnOpenBanner').addEventListener('click', () => {
+      document.getElementById('cookieBanner').classList.add('visible');
+    });
+
+    document.getElementById('btnResetConsent').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_CONSENT_KEY);
+      location.reload();
+    });
+
+    document.getElementById('btnSendTestEvent').addEventListener('click', () => {
+      window.dataLayer.push({
+        event: 'consent_lab_test',
+        modulo: 'modulo-11',
+        consent_mode_type: window.__m11Mode,
+        consent_state: getCurrentConsentState()
+      });
+      renderUI();
+    });
+
+    document.getElementById('btnRefreshLog').addEventListener('click', renderUI);
+
+    // Mostra il banner automaticamente se non esiste ancora una scelta
+    if (!localStorage.getItem(STORAGE_CONSENT_KEY)) {
+      document.getElementById('cookieBanner').classList.add('visible');
+    }
+
+    renderUI();
+  </script>
+</body>
+</html>

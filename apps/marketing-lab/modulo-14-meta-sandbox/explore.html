@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 14 — Esploratore Sandbox Meta Ads</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 20px 60px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 24px; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+    .kpi .hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 {
+      font-size: 16px;
+      color: #f8fafc;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    section h2 span.count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    td.mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-ok { color: var(--ok); background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); }
+    .pill-warn { color: var(--warn); background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); }
+    .pill-bad { color: var(--bad); background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.35); }
+    .callout {
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .callout-ok { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.08); }
+    .callout-bad { border-color: rgba(248, 113, 113, 0.45); background: rgba(248, 113, 113, 0.08); }
+    .target-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .target-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .target-card h3 {
+      font-size: 13px;
+      color: #f8fafc;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .target-list { list-style: none; font-size: 12px; }
+    .target-list li {
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .target-list li:last-child { border-bottom: none; }
+    .target-list .detail { color: var(--muted); font-size: 11px; font-family: ui-monospace, SFMono-Regular, monospace; }
+    .notice {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .notice code { background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 4px; }
+    .empty { color: var(--muted); font-size: 13px; }
+    .hidden { display: none; }
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Solo Lettura · Validate-Only · Zero Spese</span>
+        <h1>Esploratore Sandbox Meta Ads</h1>
+        <p class="subtitle" id="metaSubtitle">Caricamento dati da <code>data/meta_explore.json</code>…</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">← Torna al Report</a>
+        <a class="btn" href="simulator.html">Simulatore What-If</a>
+        <a class="btn" href="data/meta_explore.json" download>Scarica JSON</a>
+        <a class="btn" href="DOC.md">Leggi DOC.md</a>
+      </div>
+    </header>
+
+    <div id="fallbackBox" class="notice hidden">
+      <strong>Apertura locale rilevata (<code>file://</code>):</strong> avvia un server HTTP locale
+      (es. <code>python -m http.server 8090</code>) oppure seleziona manualmente
+      <code>data/meta_explore.json</code>:
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="margin-left:8px;">
+    </div>
+
+    <div id="app" class="hidden">
+      <div class="grid-kpi" id="kpiGrid"></div>
+
+      <section>
+        <h2>Dry-run Validazione Ad Set (<code>validate_only</code>) <span class="count" id="dryRunBadge"></span></h2>
+        <div id="dryRunBox"></div>
+      </section>
+
+      <section>
+        <h2>Endpoint della Sandbox accessibili <span class="count" id="endpointsCount">0</span></h2>
+        <div class="table-wrap" id="endpointsContainer"></div>
+      </section>
+
+      <section>
+        <h2>Mappa Capacità per Permesso (Scope) <span class="count" id="capCount">0</span></h2>
+        <div class="table-wrap" id="capContainer"></div>
+      </section>
+
+      <section>
+        <h2>Opzioni di Targeting rilevate (<code>/search</code>) <span class="count" id="targetCount">0</span></h2>
+        <div class="target-grid" id="targetContainer"></div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Dati generati da <code>explore_sandbox.py</code> — nessuna modifica effettuata nella sandbox, nessun token salvato.</span>
+      <span><a href="index.html">← Torna alla pagina principale del Modulo 14</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    function esc(value) {
+      if (value === null || value === undefined || value === "") return "—";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return esc(iso);
+      return d.toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function render(data) {
+      el("fallbackBox").classList.add("hidden");
+      el("app").classList.remove("hidden");
+
+      const meta = data.meta || {};
+      const perms = data.permissions || { granted: [], declined: [] };
+      const endpoints = data.endpoints || [];
+      const caps = data.capabilities || [];
+      const targets = data.targeting_samples || [];
+      const dry = data.adset_dry_run || {};
+
+      el("metaSubtitle").textContent =
+        `Account: ${meta.ad_account_id || "—"} · Ultima scansione: ${fmtDate(meta.generated_at)} · ${meta.mode || ""}`;
+
+      const okEndpoints = endpoints.filter(e => e.accessible).length;
+      const okCaps = caps.filter(c => c.available).length;
+      const okTargets = targets.filter(t => t.accessible && (t.results || []).length > 0).length;
+
+      el("kpiGrid").innerHTML = [
+        { label: "Endpoint Accessibili", value: `${okEndpoints}/${endpoints.length}`, hint: "Verificati in sola lettura" },
+        { label: "Permessi Attivi", value: (perms.granted || []).length, hint: `${(perms.declined || []).length} rifiutati` },
+        { label: "Capacità Abilitate", value: `${okCaps}/${caps.length}`, hint: "Dalla mappa scope" },
+        { label: "Query Targeting OK", value: `${okTargets}/${targets.length}`, hint: "Endpoint /search" },
+      ].map(k => `
+        <div class="kpi">
+          <div class="label">${esc(k.label)}</div>
+          <div class="value">${esc(k.value)}</div>
+          <div class="hint">${esc(k.hint)}</div>
+        </div>
+      `).join("");
+
+      // Dry-run Ad Set
+      el("dryRunBadge").textContent = dry.tested ? (dry.valid ? "VALIDO" : "ERRORE") : "NON TESTATO";
+      const dryCls = dry.valid ? "callout callout-ok" : "callout callout-bad";
+      const paramsList = dry.params_tested
+        ? `<p style="margin-top:8px; color:#cbd5e1; font-size:12px; font-family:ui-monospace,SFMono-Regular,monospace;">
+            campaign_id=${esc(dry.campaign_id)} · budget=${esc(dry.params_tested.daily_budget)} ·
+            billing=${esc(dry.params_tested.billing_event)} · goal=${esc(dry.params_tested.optimization_goal)} ·
+            geo=${esc(dry.params_tested.geo)}
+           </p>`
+        : "";
+      el("dryRunBox").innerHTML = `
+        <div class="${dryCls}">
+          <strong>${dry.valid ? "✓ Validazione riuscita (nessun oggetto creato)" : "✗ Esito validazione / messaggio di Meta"}</strong>
+          <p style="margin-top:6px;">${esc(dry.message)}</p>
+          ${paramsList}
+        </div>
+      `;
+
+      // Endpoints
+      el("endpointsCount").textContent = endpoints.length;
+      el("endpointsContainer").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Risorsa</th>
+              <th>Chiave</th>
+              <th>Stato</th>
+              <th>Elementi</th>
+              <th>Note / Errore API</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${endpoints.map(e => `
+              <tr>
+                <td><strong>${esc(e.label)}</strong></td>
+                <td class="mono">${esc(e.key)}</td>
+                <td>${e.accessible ? `<span class="pill pill-ok">Accessibile</span>` : `<span class="pill pill-bad">Bloccato</span>`}</td>
+                <td class="mono">${e.count === null || e.count === undefined ? "—" : esc(e.count)}</td>
+                <td class="mono">${e.error ? esc(e.error) : "OK"}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      // Capability map
+      el("capCount").textContent = caps.length;
+      el("capContainer").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Area operativa</th>
+              <th>Scope richiesto</th>
+              <th>Stato</th>
+              <th>Profilo rischio</th>
+              <th>Dettaglio</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${caps.map(c => `
+              <tr>
+                <td><strong>${esc(c.area)}</strong></td>
+                <td class="mono">${esc(c.required_scope)}</td>
+                <td>${c.available ? `<span class="pill pill-ok">Attivo</span>` : `<span class="pill pill-warn">Mancante</span>`}</td>
+                <td>${esc(c.risk)}</td>
+                <td>${esc(c.note)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+
+      // Targeting samples
+      el("targetCount").textContent = targets.length;
+      el("targetContainer").innerHTML = targets.map(t => `
+        <div class="target-card">
+          <h3>
+            <span>${esc(t.query)}</span>
+            <span class="pill ${t.accessible ? "pill-ok" : "pill-bad"}">${esc(t.type)}</span>
+          </h3>
+          ${
+            !t.accessible
+              ? `<p class="empty">Errore: ${esc(t.error)}</p>`
+              : !(t.results || []).length
+                ? `<p class="empty">Nessun risultato restituito.</p>`
+                : `<ul class="target-list">
+                    ${t.results.map(r => `
+                      <li>
+                        <strong>${esc(r.name)}</strong>
+                        <div class="detail">id: ${esc(r.id)} · ${esc(r.detail)}</div>
+                      </li>
+                    `).join("")}
+                  </ul>`
+          }
+        </div>
+      `).join("");
+    }
+
+    el("jsonFileInput").addEventListener("change", (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          render(JSON.parse(String(reader.result)));
+        } catch (err) {
+          el("metaSubtitle").textContent = `Errore parsing JSON: ${err.message}`;
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    fetch("data/meta_explore.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(render)
+      .catch(() => {
+        el("fallbackBox").classList.remove("hidden");
+        el("metaSubtitle").textContent = "In attesa di selezione file JSON o server HTTP locale.";
+      });
+  </script>
+</body>
+</html>

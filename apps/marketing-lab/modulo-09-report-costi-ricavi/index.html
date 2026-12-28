@@ -133,7 +133,7 @@
         <div class="form-grid" id="webhook-url-wrap" style="display: none;">
           <label style="grid-column: 1 / -1;">
             URL Webhook di destinazione
-            <input type="url" id="webhook-url" value="http://127.0.0.1:5678/webhook-test/report-costi-ricavi" />
+            <input type="url" id="webhook-url" value="http://localhost:5678/webhook/report-costi-ricavi" />
           </label>
         </div>
 
@@ -153,7 +153,7 @@
     const KEY_MOD06_LEADS = "marketing_lab_mod06_leads";
     const KEY_MOD07_REVENUES = "m07_adsense_snapshots";
     const KEY_MOD08_COSTS = "m08_costs_entries";
-    const DEFAULT_N8N_URL = "http://127.0.0.1:5678/webhook-test/report-costi-ricavi";
+    const DEFAULT_N8N_URL = "http://localhost:5678/webhook/report-costi-ricavi";
 
     // Dati dimostrativi allineati ai Moduli 07 e 08: 560,00 € ricavi netti vs 509,00 € costi netti (+51,00 €)
     const FALLBACK_MOD07 = [

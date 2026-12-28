@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 14 — Simulatore What-If Budget &amp; Targeting</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 20px 60px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--warn);
+      background: rgba(251, 191, 36, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    .btn-ok {
+      background: rgba(52, 211, 153, 0.15);
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--ok);
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 {
+      font-size: 16px;
+      color: #f8fafc;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .field {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 6px;
+    }
+    .field input[type="number"] {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: #f8fafc;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+    }
+    .field input[type="range"] { width: 100%; margin-top: 8px; accent-color: var(--accent); }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 24px; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .kpi .desc { font-size: 11px; color: var(--muted); margin-top: 6px; line-height: 1.35; opacity: 0.9; }
+    .advice-box {
+      margin-top: 14px;
+      background: rgba(52, 211, 153, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .advice-box strong { color: var(--ok); }
+    .advice-box p { color: #d1fae5; margin-top: 4px; font-size: 12px; }
+    .period-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .period-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .period-pill.active {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+    }
+    .delta-pos { color: var(--ok); font-weight: 600; }
+    .delta-neg { color: var(--bad); font-weight: 600; }
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .check-group {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .check-group h3 { font-size: 13px; color: #f8fafc; margin-bottom: 10px; }
+    .check-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 13px;
+    }
+    .check-item:last-child { border-bottom: none; }
+    .check-item label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+    .metric-tag {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 12px;
+      color: #bae6fd;
+      line-height: 1.5;
+      max-height: 360px;
+    }
+    .notice {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .notice code { background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 4px; }
+    .hidden { display: none; }
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Dati Simulati · Calcolatore What-If · Zero Chiamate a Meta</span>
+        <h1>Simulatore Budget &amp; Targeting (Ad Set)</h1>
+        <p class="subtitle">
+          Usa i breakdown di <code>data/meta_insights_demo.json</code> per stimare risultati e costi ed esportare
+          un <code>adset_config.json</code> pronto per Python / MCP.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="index.html">← Torna al Report</a>
+        <a class="btn" href="explore.html">Esplora Sandbox</a>
+        <a class="btn" href="DOC.md">DOC.md</a>
+      </div>
+    </header>
+
+    <div id="fallbackBox" class="notice hidden">
+      <strong>Apertura locale rilevata (<code>file://</code>):</strong> avvia un server locale
+      (<code>python -m http.server 8090</code>) oppure carica manualmente
+      <code>data/meta_insights_demo.json</code>:
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="margin-left:8px;">
+    </div>
+
+    <div id="app" class="hidden">
+      <section>
+        <h2>
+          Parametri di simulazione
+          <span class="actions">
+            <button type="button" class="btn" id="btnBaseline">Reset (Tutti)</button>
+            <button type="button" class="btn btn-ok" id="btnOptimize">Ottimizza CPC</button>
+          </span>
+        </h2>
+        <div class="controls-grid">
+          <div class="field">
+            <label for="budgetInput">Budget totale (€)</label>
+            <input type="number" id="budgetInput" min="10" max="5000" step="10" value="150">
+            <input type="range" id="budgetRange" min="10" max="1000" step="10" value="150">
+          </div>
+          <div class="field">
+            <label for="daysInput">Periodo &amp; durata (giorni)</label>
+            <div class="period-pills">
+              <button type="button" class="period-pill" data-period="7">Settimanale (7g)</button>
+              <button type="button" class="period-pill active" data-period="30">Mensile (30g)</button>
+            </div>
+            <input type="number" id="daysInput" min="1" max="365" step="1" value="30">
+            <p class="subtitle" style="margin-top:6px; font-size:12px;">
+              Budget giornaliero: <strong id="dailyBudgetLabel">5,00 €/giorno</strong>
+            </p>
+          </div>
+          <div class="field">
+            <label for="cvrInput">Tasso conversione stimato (%)</label>
+            <input type="number" id="cvrInput" min="0.1" max="30" step="0.1" value="3.0">
+            <p class="subtitle" style="margin-top:6px; font-size:12px;">
+              Usato per stimare lead/vendite e CPA.
+            </p>
+          </div>
+        </div>
+        <div class="advice-box" id="adviceBox">
+          <div>
+            <strong id="adviceTitle">Consiglio allocazione (euristico simulato)</strong>
+            <p id="adviceText">Calcolo in corso…</p>
+          </div>
+          <button type="button" class="btn btn-ok" id="btnApplyAdvice">Applica consiglio</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>Confronto stima: Piano selezionato vs Baseline</h2>
+        <div class="compare-grid" id="kpiGrid"></div>
+      </section>
+
+      <section>
+        <h2>Seleziona i segmenti su cui allocare il budget</h2>
+        <div class="three-col">
+          <div class="check-group">
+            <h3>Fasce d'età (da breakdown età/genere)</h3>
+            <div id="ageList"></div>
+          </div>
+          <div class="check-group">
+            <h3>Piattaforme &amp; Posizionamenti</h3>
+            <div id="platformList"></div>
+          </div>
+          <div class="check-group">
+            <h3>Regioni (IT)</h3>
+            <div id="regionList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>
+          Configurazione pronta per MCP (<code>adset_config.json</code>)
+          <button type="button" class="btn btn-primary" id="btnDownloadConfig">Scarica adset_config.json</button>
+        </h2>
+        <pre id="configPreview"></pre>
+      </section>
+    </div>
+
+    <footer>
+      <span>Simulazione 100% lato browser (HTML/JS puro) — nessun dato viene inviato a Meta.</span>
+      <span><a href="index.html">← Torna alla pagina principale del Modulo 14</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    let rawData = null;
+    let ageGroups = [];
+    let platforms = [];
+    let regions = [];
+
+    function esc(v) {
+      return String(v ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function aggregateBy(rows, keyFn, labelFn) {
+      const map = new Map();
+      for (const r of rows) {
+        const key = keyFn(r);
+        if (!map.has(key)) {
+          map.set(key, { key, label: labelFn(r), spend: 0, clicks: 0, impressions: 0, sample: r });
+        }
+        const entry = map.get(key);
+        entry.spend += parseFloat(r.spend || 0);
+        entry.clicks += parseInt(r.clicks || 0, 10);
+        entry.impressions += parseInt(r.impressions || 0, 10);
+      }
+      return Array.from(map.values()).map((e) => ({
+        ...e,
+        cpc: e.clicks ? e.spend / e.clicks : 0,
+        ctr: e.impressions ? (e.clicks / e.impressions) * 100 : 0,
+      }));
+    }
+
+    function weightedStats(items) {
+      const spend = items.reduce((s, i) => s + i.spend, 0);
+      const clicks = items.reduce((s, i) => s + i.clicks, 0);
+      const impressions = items.reduce((s, i) => s + i.impressions, 0);
+      const cpc = clicks ? spend / clicks : 0;
+      const ctr = impressions ? (clicks / impressions) * 100 : 0;
+      return { spend, clicks, impressions, cpc, ctr };
+    }
+
+    function renderCheckList(containerId, items, cssClass) {
+      el(containerId).innerHTML = items.map((item, idx) => `
+        <div class="check-item">
+          <label>
+            <input type="checkbox" class="${cssClass}" data-key="${esc(item.key)}" checked>
+            <span>${esc(item.label)}</span>
+          </label>
+          <span class="metric-tag">CPC ${item.cpc.toFixed(2)}€ · CTR ${item.ctr.toFixed(2)}%</span>
+        </div>
+      `).join("");
+      document.querySelectorAll(`.${cssClass}`).forEach((cb) => {
+        cb.addEventListener("change", recalc);
+      });
+    }
+
+    function getChecked(cssClass, source) {
+      const keys = new Set(
+        Array.from(document.querySelectorAll(`.${cssClass}:checked`)).map((c) => c.dataset.key)
+      );
+      return source.filter((item) => keys.has(item.key));
+    }
+
+    function fmtDelta(curr, base, invertGood = false) {
+      if (!base) return "";
+      const pct = ((curr - base) / base) * 100;
+      const good = invertGood ? pct <= 0 : pct >= 0;
+      const sign = pct > 0 ? "+" : "";
+      return `<span class="${good ? "delta-pos" : "delta-neg"}">${sign}${pct.toFixed(1)}% vs base</span>`;
+    }
+
+    function ageBounds(selectedAges) {
+      if (!selectedAges.length) return { age_min: 18, age_max: 65 };
+      let min = 65;
+      let max = 18;
+      for (const a of selectedAges) {
+        const [lo, hi] = a.key.split("-").map((n) => parseInt(n, 10));
+        if (!Number.isNaN(lo) && lo < min) min = lo;
+        if (!Number.isNaN(hi) && hi > max) max = hi;
+      }
+      return { age_min: min, age_max: max };
+    }
+
+    function buildConfig(selAges, selPlats, selRegs, budget, days) {
+      const { age_min, age_max } = ageBounds(selAges);
+      const dailyBudgetEur = budget / Math.max(1, days);
+      return {
+        meta_note: "Generato da simulator.html su dati simulati — pronto per validazione validate_only via MCP",
+        campaign_id: rawData?.meta?.campaign_id || "120330000273357411",
+        name: "MLab Optimized AdSet (PAUSED)",
+        status: "PAUSED",
+        daily_budget_cents: Math.round(dailyBudgetEur * 100),
+        duration_days: days,
+        billing_event: "IMPRESSIONS",
+        optimization_goal: "LINK_CLICKS",
+        bid_strategy: "LOWEST_COST_WITHOUT_CAP",
+        targeting: {
+          geo_locations: { countries: ["IT"] },
+          selected_regions_hint: selRegs.map((r) => r.label),
+          age_min,
+          age_max,
+          selected_placements_hint: selPlats.map((p) => p.key),
+        },
+        dsa_beneficiary: "Marketing Lab Sandbox",
+        dsa_payor: "Marketing Lab Sandbox",
+        execution_options: ["validate_only"],
+      };
+    }
+
+    function recalc() {
+      if (!rawData) return;
+      const budget = Math.max(10, parseFloat(el("budgetInput").value || "150"));
+      const days = Math.max(1, parseInt(el("daysInput").value || "30", 10));
+      const cvr = Math.max(0.01, parseFloat(el("cvrInput").value || "3.0")) / 100;
+
+      el("dailyBudgetLabel").textContent = `${(budget / days).toFixed(2).replace(".", ",")} €/giorno`;
+
+      const selAges = getChecked("chk-age", ageGroups);
+      const selPlats = getChecked("chk-plat", platforms);
+      const selRegs = getChecked("chk-reg", regions);
+
+      const baseAge = weightedStats(ageGroups);
+      const basePlat = weightedStats(platforms);
+      const baseReg = weightedStats(regions);
+      const baseCpc = (baseAge.cpc + basePlat.cpc + baseReg.cpc) / 3;
+      const baseCtr = (baseAge.ctr + basePlat.ctr + baseReg.ctr) / 3;
+
+      const curAge = weightedStats(selAges.length ? selAges : ageGroups);
+      const curPlat = weightedStats(selPlats.length ? selPlats : platforms);
+      const curReg = weightedStats(selRegs.length ? selRegs : regions);
+
+      // Media pesata relativa alla baseline per simulare l'effetto combinato delle esclusioni
+      const simCpc = baseCpc * (
+        (curAge.cpc / (baseAge.cpc || 1)) * 0.40 +
+        (curPlat.cpc / (basePlat.cpc || 1)) * 0.40 +
+        (curReg.cpc / (baseReg.cpc || 1)) * 0.20
+      );
+      const simCtr = baseCtr * (
+        (curAge.ctr / (baseAge.ctr || 1)) * 0.40 +
+        (curPlat.ctr / (basePlat.ctr || 1)) * 0.40 +
+        (curReg.ctr / (baseReg.ctr || 1)) * 0.20
+      );
+
+      const baseClicks = baseCpc ? budget / baseCpc : 0;
+      const simClicks = simCpc ? budget / simCpc : 0;
+      const baseImpr = baseCtr ? baseClicks / (baseCtr / 100) : 0;
+      const simImpr = simCtr ? simClicks / (simCtr / 100) : 0;
+      const baseConv = baseClicks * cvr;
+      const simConv = simClicks * cvr;
+      const baseCpa = baseConv ? budget / baseConv : 0;
+      const simCpa = simConv ? budget / simConv : 0;
+
+      el("kpiGrid").innerHTML = [
+        {
+          label: "Click stimati",
+          value: Math.round(simClicks).toLocaleString("it-IT"),
+          sub: fmtDelta(simClicks, baseClicks),
+          desc: "Quanti utenti potrebbero cliccare sull'annuncio con questo budget.",
+        },
+        {
+          label: "CPC medio stimato",
+          value: `${simCpc.toFixed(2)} €`,
+          sub: fmtDelta(simCpc, baseCpc, true),
+          desc: "Costo medio per singolo click (più basso è meglio).",
+        },
+        {
+          label: "CTR stimato",
+          value: `${simCtr.toFixed(2)}%`,
+          sub: fmtDelta(simCtr, baseCtr),
+          desc: "% di persone che cliccano dopo aver visto l'annuncio.",
+        },
+        {
+          label: "Impression stimate",
+          value: Math.round(simImpr).toLocaleString("it-IT"),
+          sub: fmtDelta(simImpr, baseImpr),
+          desc: "Numero totale di visualizzazioni stimate dell'annuncio.",
+        },
+        {
+          label: "Conversioni stimate",
+          value: simConv.toFixed(1),
+          sub: fmtDelta(simConv, baseConv),
+          desc: "Azioni attese (lead/contatti) applicando il tasso di conversione.",
+        },
+        {
+          label: "CPA stimato",
+          value: `${simCpa.toFixed(2)} €`,
+          sub: fmtDelta(simCpa, baseCpa, true),
+          desc: "Costo medio per singola conversione/lead (più basso è meglio).",
+        },
+      ].map((k) => `
+        <div class="kpi">
+          <div class="label">${esc(k.label)}</div>
+          <div class="value">${esc(k.value)}</div>
+          <div class="sub">${k.sub}</div>
+          <div class="desc">${esc(k.desc)}</div>
+        </div>
+      `).join("");
+
+      // Aggiorna il consiglio euristico in base al budget giornaliero
+      const daily = budget / days;
+      const advice = getAdvice(daily);
+      el("adviceTitle").textContent = advice.title;
+      el("adviceText").textContent = advice.text;
+
+      const cfg = buildConfig(selAges, selPlats, selRegs, budget, days);
+      el("configPreview").textContent = JSON.stringify(cfg, null, 2);
+    }
+
+    function getAdvice(dailyBudget) {
+      if (dailyBudget < 10) {
+        return {
+          tier: "low",
+          ratio: 0.35,
+          title: `Consiglio per budget basso (${dailyBudget.toFixed(2)} €/giorno): concentra`,
+          text: "Con meno di 10 €/giorno conviene evitare la dispersione: seleziona solo le 2 fasce d'età, i 2–3 posizionamenti e le top regioni con il CPC più basso.",
+        };
+      }
+      if (dailyBudget <= 25) {
+        return {
+          tier: "mid",
+          ratio: 0.55,
+          title: `Consiglio per budget medio (${dailyBudget.toFixed(2)} €/giorno): bilancia`,
+          text: "Con un budget giornaliero medio puoi coprire circa metà dei segmenti più efficienti, bilanciando costo per click e volume di copertura.",
+        };
+      }
+      return {
+        tier: "high",
+        ratio: 0.80,
+        title: `Consiglio per budget alto (${dailyBudget.toFixed(2)} €/giorno): scala`,
+        text: "Con oltre 25 €/giorno hai margine per ampliare età, posizionamenti e regioni (~80% dei segmenti) e permettere all'algoritmo di scalare le impression.",
+      };
+    }
+
+    function applyAdvice() {
+      const budget = Math.max(10, parseFloat(el("budgetInput").value || "150"));
+      const days = Math.max(1, parseInt(el("daysInput").value || "30", 10));
+      const { ratio } = getAdvice(budget / days);
+      const selectRatio = (cls, items) => {
+        const sorted = [...items].sort((a, b) => a.cpc - b.cpc);
+        const count = Math.max(2, Math.round(sorted.length * ratio));
+        const keep = new Set(sorted.slice(0, count).map((i) => i.key));
+        document.querySelectorAll(`.${cls}`).forEach((c) => { c.checked = keep.has(c.dataset.key); });
+      };
+      selectRatio("chk-age", ageGroups);
+      selectRatio("chk-plat", platforms);
+      selectRatio("chk-reg", regions);
+      recalc();
+    }
+
+    function applyData(data) {
+      rawData = data;
+      el("fallbackBox").classList.add("hidden");
+      el("app").classList.remove("hidden");
+
+      const b = data.breakdowns || {};
+      ageGroups = aggregateBy(b.by_age_gender || [], (r) => r.age, (r) => `Età ${r.age}`);
+      platforms = aggregateBy(
+        b.by_platform || [],
+        (r) => `${r.publisher_platform}:${r.platform_position}`,
+        (r) => `${r.publisher_platform} · ${r.platform_position}`
+      ).sort((a, b) => a.cpc - b.cpc);
+      regions = aggregateBy(b.by_region || [], (r) => r.region, (r) => r.region)
+        .sort((a, b) => a.cpc - b.cpc);
+
+      renderCheckList("ageList", ageGroups, "chk-age");
+      renderCheckList("platformList", platforms, "chk-plat");
+      renderCheckList("regionList", regions, "chk-reg");
+      recalc();
+    }
+
+    el("budgetInput").addEventListener("input", () => {
+      el("budgetRange").value = el("budgetInput").value;
+      recalc();
+    });
+    el("budgetRange").addEventListener("input", () => {
+      el("budgetInput").value = el("budgetRange").value;
+      recalc();
+    });
+    el("daysInput").addEventListener("input", () => {
+      const d = String(el("daysInput").value);
+      document.querySelectorAll(".period-pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.period === d);
+      });
+      recalc();
+    });
+    document.querySelectorAll(".period-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        el("daysInput").value = pill.dataset.period;
+        document.querySelectorAll(".period-pill").forEach((p) => {
+          p.classList.toggle("active", p === pill);
+        });
+        recalc();
+      });
+    });
+    el("btnApplyAdvice").addEventListener("click", applyAdvice);
+    el("cvrInput").addEventListener("input", recalc);
+
+    el("btnBaseline").addEventListener("click", () => {
+      document.querySelectorAll(".chk-age, .chk-plat, .chk-reg").forEach((c) => { c.checked = true; });
+      recalc();
+    });
+
+    el("btnOptimize").addEventListener("click", () => {
+      const selectTop = (cls, items) => {
+        const sorted = [...items].sort((a, b) => a.cpc - b.cpc);
+        const keep = new Set(sorted.slice(0, Math.max(2, Math.ceil(sorted.length * 0.5))).map((i) => i.key));
+        document.querySelectorAll(`.${cls}`).forEach((c) => { c.checked = keep.has(c.dataset.key); });
+      };
+      selectTop("chk-age", ageGroups);
+      selectTop("chk-plat", platforms);
+      selectTop("chk-reg", regions);
+      recalc();
+    });
+
+    el("btnDownloadConfig").addEventListener("click", () => {
+      const blob = new Blob([el("configPreview").textContent], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "adset_config.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    el("jsonFileInput").addEventListener("change", (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          applyData(JSON.parse(String(reader.result)));
+        } catch (err) {
+          alert(`Errore parsing JSON: ${err.message}`);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    fetch("data/meta_insights_demo.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(applyData)
+      .catch(() => {
+        el("fallbackBox").classList.remove("hidden");
+      });
+  </script>
+</body>
+</html>

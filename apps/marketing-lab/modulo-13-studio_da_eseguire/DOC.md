@@ -1,0 +1,1 @@
+| **13 - Studio & Certificazioni (GA4, Ads, Meta)** | Google Skillshop (GA4, Search) e Meta Blueprint | Da affrontare in seguito | *(scheda di studio rapida già pronta)* |

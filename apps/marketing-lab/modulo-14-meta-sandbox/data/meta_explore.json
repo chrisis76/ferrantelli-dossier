@@ -1,0 +1,310 @@
+{
+  "meta": {
+    "title": "Esploratore Sandbox Meta Ads (Sola Lettura)",
+    "generated_at": "2026-12-27T02:49:19+01:00",
+    "generated_by": "explore_sandbox.py",
+    "ad_account_id": "act_1198868945820257",
+    "mode": "READ-ONLY / VALIDATE-ONLY (zero spese, zero creazioni)"
+  },
+  "permissions": {
+    "granted": [
+      "ads_management",
+      "pages_manage_ads",
+      "pages_manage_metadata",
+      "pages_read_engagement",
+      "pages_read_user_content",
+      "public_profile"
+    ],
+    "declined": [],
+    "error": null
+  },
+  "capabilities": [
+    {
+      "area": "Campaign / Ad Set / Ad (gestione)",
+      "required_scope": "ads_management",
+      "risk": "Sandbox (nessuna spesa)",
+      "note": "Creazione, modifica stato e validazione (validate_only) di campagne, ad set e inserzioni.",
+      "available": true
+    },
+    {
+      "area": "Lettura Insights e metriche",
+      "required_scope": "ads_read",
+      "risk": "Sola lettura",
+      "note": "Richiesto in produzione per impression/click/spesa; ads_management include parte delle letture.",
+      "available": false
+    },
+    {
+      "area": "Pagine Facebook (creatività & post)",
+      "required_scope": "pages_manage_ads",
+      "risk": "Collegato alla Pagina",
+      "note": "Necessario per creare AdCreative collegate a una Pagina Facebook.",
+      "available": true
+    },
+    {
+      "area": "Lettura engagement e post Pagina",
+      "required_scope": "pages_read_engagement",
+      "risk": "Sola lettura",
+      "note": "Lettura contenuti e reazioni della Pagina collegata.",
+      "available": true
+    },
+    {
+      "area": "Metadati e webhook Pagina",
+      "required_scope": "pages_manage_metadata",
+      "risk": "Configurazione",
+      "note": "Gestione impostazioni e sottoscrizioni della Pagina.",
+      "available": true
+    },
+    {
+      "area": "Elenco Pagine accessibili",
+      "required_scope": "pages_show_list",
+      "risk": "Sola lettura",
+      "note": "Restituisce il nome completo delle Pagine in /me/accounts.",
+      "available": false
+    },
+    {
+      "area": "Business Portfolio",
+      "required_scope": "business_management",
+      "risk": "Amministrazione",
+      "note": "Necessario per leggere /me/businesses e asset condivisi.",
+      "available": false
+    }
+  ],
+  "endpoints": [
+    {
+      "key": "campaigns",
+      "label": "Campagne",
+      "accessible": true,
+      "count": 1,
+      "error": null,
+      "sample": [
+        {
+          "id": "120330000273357411",
+          "name": "My Quickstart Campaign",
+          "objective": "OUTCOME_TRAFFIC",
+          "status": "PAUSED",
+          "effective_status": "PAUSED"
+        }
+      ]
+    },
+    {
+      "key": "adsets",
+      "label": "Ad Set",
+      "accessible": true,
+      "count": 1,
+      "error": null,
+      "sample": [
+        {
+          "id": "120330000273357811",
+          "name": "MLab Sandbox AdSet IT (PAUSED)",
+          "campaign_id": "120330000273357411",
+          "status": "PAUSED",
+          "optimization_goal": "LINK_CLICKS",
+          "billing_event": "IMPRESSIONS"
+        }
+      ]
+    },
+    {
+      "key": "ads",
+      "label": "Inserzioni (Ads)",
+      "accessible": true,
+      "count": 0,
+      "error": null,
+      "sample": []
+    },
+    {
+      "key": "adcreatives",
+      "label": "Ad Creatives",
+      "accessible": true,
+      "count": 0,
+      "error": null,
+      "sample": []
+    },
+    {
+      "key": "adimages",
+      "label": "Immagini Libreria",
+      "accessible": true,
+      "count": 0,
+      "error": null,
+      "sample": []
+    },
+    {
+      "key": "customaudiences",
+      "label": "Custom Audiences",
+      "accessible": true,
+      "count": 0,
+      "error": null,
+      "sample": []
+    },
+    {
+      "key": "adspixels",
+      "label": "Pixel / Dataset",
+      "accessible": true,
+      "count": 0,
+      "error": null,
+      "sample": []
+    },
+    {
+      "key": "pages",
+      "label": "Pagine (/me/accounts)",
+      "accessible": true,
+      "count": 1,
+      "error": null,
+      "sample": [
+        {
+          "id": "540894953024301",
+          "category": "Dog Trainer"
+        }
+      ]
+    },
+    {
+      "key": "businesses",
+      "label": "Business Portfolio (/me/businesses)",
+      "accessible": false,
+      "count": null,
+      "error": "(#100) Missing Permission",
+      "sample": []
+    }
+  ],
+  "targeting_samples": [
+    {
+      "type": "adinterest",
+      "query": "marketing",
+      "accessible": true,
+      "error": null,
+      "results": [
+        {
+          "id": "6003279598823",
+          "name": "Marketing",
+          "detail": "audience: 605494039–712060990"
+        },
+        {
+          "id": "6003403706343",
+          "name": "Promotion (marketing)",
+          "detail": "audience: 279941232–329210890"
+        },
+        {
+          "id": "6003454920344",
+          "name": "Viral marketing",
+          "detail": "audience: 240313452–282608620"
+        },
+        {
+          "id": "6003127206524",
+          "name": "Digital marketing",
+          "detail": "audience: 149444939–175747249"
+        },
+        {
+          "id": "6003389760112",
+          "name": "Social media marketing",
+          "detail": "audience: 84384732–99236446"
+        }
+      ]
+    },
+    {
+      "type": "adinterest",
+      "query": "software",
+      "accessible": true,
+      "error": null,
+      "results": [
+        {
+          "id": "6005609368513",
+          "name": "Software",
+          "detail": "audience: 925583622–1088486340"
+        },
+        {
+          "id": "6003215957745",
+          "name": "Application software",
+          "detail": "audience: 757136981–890393090"
+        },
+        {
+          "id": "6003423416540",
+          "name": "Free software",
+          "detail": "audience: 561457967–660274570"
+        },
+        {
+          "id": "6805909477579",
+          "name": "Digital gaming services",
+          "detail": "audience: 850340–1000000"
+        },
+        {
+          "id": "6004183813895",
+          "name": "Steam (software)",
+          "detail": "audience: 69610161–81861550"
+        }
+      ]
+    },
+    {
+      "type": "adgeolocation",
+      "query": "Italy",
+      "accessible": true,
+      "error": null,
+      "results": [
+        {
+          "id": "IT",
+          "name": "Italy",
+          "detail": "country · IT"
+        },
+        {
+          "id": "1188733",
+          "name": "Rome",
+          "detail": "city · IT"
+        },
+        {
+          "id": "1184376",
+          "name": "Milan",
+          "detail": "city · IT"
+        },
+        {
+          "id": "1185457",
+          "name": "Naples",
+          "detail": "city · IT"
+        },
+        {
+          "id": "1192826",
+          "name": "Turin",
+          "detail": "city · IT"
+        }
+      ]
+    },
+    {
+      "type": "adgeolocation",
+      "query": "Milano",
+      "accessible": true,
+      "error": null,
+      "results": [
+        {
+          "id": "2528550",
+          "name": "Milano",
+          "detail": "city · US"
+        },
+        {
+          "id": "1184376",
+          "name": "Milan",
+          "detail": "city · IT"
+        },
+        {
+          "id": "1184377",
+          "name": "Milano Marittima",
+          "detail": "city · IT"
+        }
+      ]
+    }
+  ],
+  "adset_dry_run": {
+    "tested": true,
+    "campaign_id": "120330000273357411",
+    "valid": true,
+    "params_tested": {
+      "daily_budget": "500 (5,00 EUR)",
+      "billing_event": "IMPRESSIONS",
+      "optimization_goal": "LINK_CLICKS",
+      "bid_strategy": "LOWEST_COST_WITHOUT_CAP",
+      "geo": "IT (18-65)",
+      "dsa_beneficiary": "Marketing Lab Sandbox",
+      "dsa_payor": "Marketing Lab Sandbox",
+      "execution_options": [
+        "validate_only"
+      ]
+    },
+    "message": "Validazione riuscita: questi parametri sono accettati dalla sandbox senza creare oggetti."
+  }
+}

@@ -1,7 +1,5 @@
 
 
-### 2. Crea `modulo-04-dashboard/generate_metrics.py`
-
 """
 @file modulo-04-dashboard/generate_metrics.py
 @module 04 - Dashboard Read-Only

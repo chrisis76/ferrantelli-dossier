@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 14 — Report Meta Ads Sandbox</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --bad: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 20px 60px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    .grid-kpi {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .value { font-size: 26px; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+    .kpi .hint { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 {
+      font-size: 16px;
+      color: #f8fafc;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    section h2 span.count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      background: var(--surface-2);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .kv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .kv {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .kv .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kv .v { font-size: 14px; color: #f8fafc; font-family: ui-monospace, SFMono-Regular, monospace; word-break: break-all; margin-top: 2px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    td.mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+    tr:last-child td { border-bottom: none; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .pill-ok { color: var(--ok); background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); }
+    .pill-warn { color: var(--warn); background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); }
+    .pill-bad { color: var(--bad); background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.35); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .empty { color: var(--muted); font-size: 14px; padding: 6px 0; }
+    .notice {
+      background: rgba(251, 191, 36, 0.08);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      font-size: 13px;
+    }
+    .notice code { background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 4px; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tab-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .sim-banner {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12px;
+      margin-bottom: 14px;
+    }
+    .hidden { display: none; }
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Marketing Lab · Modulo 14</span>
+        <h1>Report Meta Ads Sandbox</h1>
+        <p class="subtitle" id="metaSubtitle">Caricamento dati da <code>data/meta_report.json</code>…</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="explore.html">Esplora Sandbox →</a>
+        <a class="btn" href="simulator.html">Simulatore What-If</a>
+        <a class="btn" href="data/meta_report.json" download>Scarica JSON</a>
+        <a class="btn" href="data/meta_campaigns.csv" download>Scarica CSV</a>
+        <a class="btn" href="DOC.md">Leggi DOC.md</a>
+        <a class="btn" href="../index.html">← Marketing Lab</a>
+      </div>
+    </header>
+
+    <div id="fallbackBox" class="notice hidden">
+      <strong>Apertura locale rilevata (<code>file://</code>):</strong> il browser blocca la lettura automatica di
+      <code>data/meta_report.json</code>. Avvia un server locale (es. <code>python -m http.server</code>)
+      oppure seleziona manualmente il file JSON qui:
+      <input type="file" id="jsonFileInput" accept=".json,application/json" style="margin-left:8px;">
+    </div>
+
+    <div id="app" class="hidden">
+      <div class="grid-kpi" id="kpiGrid"></div>
+
+      <section>
+        <h2>Account Pubblicitario <span class="count" id="accountIdBadge"></span></h2>
+        <div class="kv-grid" id="accountGrid"></div>
+      </section>
+
+      <section>
+        <h2>Campagne <span class="count" id="campaignsCount">0</span></h2>
+        <div class="table-wrap" id="campaignsContainer"></div>
+      </section>
+
+      <div class="two-col">
+        <section>
+          <h2>Ad Set <span class="count" id="adsetsCount">0</span></h2>
+          <div id="adsetsContainer"></div>
+        </section>
+        <section>
+          <h2>Inserzioni (Ads) <span class="count" id="adsCount">0</span></h2>
+          <div id="adsContainer"></div>
+        </section>
+      </div>
+
+      <section>
+        <h2>Insights (ultimi 30 giorni) <span class="count" id="insightsCount">0</span></h2>
+        <div id="insightsContainer"></div>
+      </section>
+
+      <section id="demoInsightsSection" class="hidden">
+        <h2>
+          Insights Simulati — Breakdown (schema Meta API)
+          <span class="pill pill-warn">DATI SIMULATI</span>
+        </h2>
+        <div class="sim-banner" id="simDisclaimer"></div>
+        <div class="grid-kpi" id="simKpiGrid"></div>
+        <div class="tabs">
+          <button class="tab-btn active" type="button" data-tab="by_age_gender">Età &amp; Genere</button>
+          <button class="tab-btn" type="button" data-tab="by_region">Regioni (IT)</button>
+          <button class="tab-btn" type="button" data-tab="by_platform">Piattaforma &amp; Posizione</button>
+          <button class="tab-btn" type="button" data-tab="by_device">Dispositivo</button>
+        </div>
+        <div class="table-wrap" id="simTableContainer"></div>
+        <div class="actions" style="margin-top:12px;">
+          <a class="btn" href="data/meta_insights_demo.json" download>Scarica Insights Demo JSON</a>
+          <a class="btn" href="data/meta_insights_demo.csv" download>Scarica Insights Demo CSV</a>
+        </div>
+      </section>
+
+      <div class="two-col">
+        <section>
+          <h2>Permessi Token (<code>/me/permissions</code>) <span class="count" id="permCount">0</span></h2>
+          <div id="permContainer"></div>
+        </section>
+        <section>
+          <h2>Pagine &amp; Business Portfolio <span class="count" id="assetsCount">0</span></h2>
+          <div id="assetsContainer"></div>
+        </section>
+      </div>
+
+      <section id="warningsSection" class="hidden">
+        <h2>Avvisi API <span class="count" id="warningsCount">0</span></h2>
+        <div id="warningsContainer"></div>
+      </section>
+    </div>
+
+    <footer>
+      <span>Dati generati in sola lettura da <code>export_meta_report.py</code> — nessun token o segreto salvato in JSON/CSV.</span>
+      <span>Aggiorna i dati eseguendo lo script Python in <code>modulo-14-meta-sandbox/</code>.</span>
+    </footer>
+  </div>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    function esc(value) {
+      if (value === null || value === undefined || value === "") return "—";
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtDate(iso) {
+      if (!iso || iso.startsWith("1970-")) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return esc(iso);
+      return d.toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function statusPill(status) {
+      const s = String(status || "").toUpperCase();
+      if (s === "ACTIVE") return `<span class="pill pill-ok">${esc(s)}</span>`;
+      if (s === "PAUSED") return `<span class="pill pill-warn">${esc(s)}</span>`;
+      if (s === "ARCHIVED" || s === "DELETED") return `<span class="pill pill-bad">${esc(s)}</span>`;
+      return `<span class="pill">${esc(s || "—")}</span>`;
+    }
+
+    function render(data) {
+      el("fallbackBox").classList.add("hidden");
+      el("app").classList.remove("hidden");
+
+      const meta = data.meta || {};
+      const sum = data.summary || {};
+      const acc = data.account || {};
+      const campaigns = data.campaigns || [];
+      const adsets = data.adsets || [];
+      const ads = data.ads || [];
+      const insights = data.insights || [];
+      const perms = data.permissions || { granted: [], declined: [], expired: [] };
+      const pages = data.pages || [];
+      const businesses = data.businesses || [];
+      const warnings = data.warnings || [];
+
+      el("metaSubtitle").textContent =
+        `Ultimo export: ${fmtDate(meta.generated_at)} · Fonte: ${meta.source || "Meta API"}`;
+
+      // KPI cards
+      const kpis = [
+        { label: "Campagne", value: sum.campaigns_total ?? campaigns.length, hint: `${sum.campaigns_paused ?? 0} in pausa · ${sum.campaigns_active ?? 0} attive` },
+        { label: "Ad Set", value: sum.adsets_total ?? adsets.length, hint: "Gruppi di inserzioni" },
+        { label: "Ads", value: sum.ads_total ?? ads.length, hint: "Inserzioni collegate" },
+        { label: "Righe Insights", value: sum.insights_rows ?? insights.length, hint: `Periodo: ${meta.insights_date_preset || "last_30d"}` },
+        { label: "Permessi Attivi", value: (perms.granted || []).length, hint: `${(perms.declined || []).length} rifiutati` },
+        { label: "Avvisi API", value: warnings.length, hint: warnings.length ? "Controlla permessi" : "Nessun errore" },
+      ];
+      el("kpiGrid").innerHTML = kpis.map(k => `
+        <div class="kpi">
+          <div class="label">${esc(k.label)}</div>
+          <div class="value">${esc(k.value)}</div>
+          <div class="hint">${esc(k.hint)}</div>
+        </div>
+      `).join("");
+
+      // Account info
+      el("accountIdBadge").textContent = acc.id || meta.ad_account_id || "";
+      const accFields = [
+        ["Nome", acc.name],
+        ["ID Account", acc.id],
+        ["Valuta", acc.currency],
+        ["Fuso Orario", acc.timezone_name],
+        ["Spesa Accumulata", acc.amount_spent],
+        ["Saldo", acc.balance],
+        ["Spend Cap", acc.spend_cap],
+        ["Account Status", acc.account_status],
+      ];
+      el("accountGrid").innerHTML = accFields.map(([k, v]) => `
+        <div class="kv"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>
+      `).join("");
+
+      // Campagne
+      el("campaignsCount").textContent = campaigns.length;
+      if (!campaigns.length) {
+        el("campaignsContainer").innerHTML = `<p class="empty">Nessuna campagna trovata nella sandbox.</p>`;
+      } else {
+        el("campaignsContainer").innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Nome</th>
+                <th>ID</th>
+                <th>Obiettivo</th>
+                <th>Stato</th>
+                <th>Buying Type</th>
+                <th>Creata il</th>
+                <th>Aggiornata il</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${campaigns.map(c => `
+                <tr>
+                  <td><strong>${esc(c.name)}</strong></td>
+                  <td class="mono">${esc(c.id)}</td>
+                  <td class="mono">${esc(c.objective)}</td>
+                  <td>${statusPill(c.effective_status || c.status)}</td>
+                  <td>${esc(c.buying_type)}</td>
+                  <td>${fmtDate(c.created_time)}</td>
+                  <td>${fmtDate(c.updated_time)}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      // Ad Sets
+      el("adsetsCount").textContent = adsets.length;
+      el("adsetsContainer").innerHTML = adsets.length
+        ? `<div class="table-wrap"><table><thead><tr><th>Nome</th><th>Stato</th><th>Ottimizzazione</th></tr></thead><tbody>
+            ${adsets.map(a => `<tr><td>${esc(a.name)}</td><td>${statusPill(a.effective_status || a.status)}</td><td class="mono">${esc(a.optimization_goal)}</td></tr>`).join("")}
+          </tbody></table></div>`
+        : `<p class="empty">Nessun Ad Set presente (la campagna di test è stata creata solo a livello Campaign).</p>`;
+
+      // Ads
+      el("adsCount").textContent = ads.length;
+      el("adsContainer").innerHTML = ads.length
+        ? `<div class="table-wrap"><table><thead><tr><th>Nome</th><th>Stato</th><th>ID</th></tr></thead><tbody>
+            ${ads.map(a => `<tr><td>${esc(a.name)}</td><td>${statusPill(a.effective_status || a.status)}</td><td class="mono">${esc(a.id)}</td></tr>`).join("")}
+          </tbody></table></div>`
+        : `<p class="empty">Nessuna inserzione (Ad) presente nella sandbox.</p>`;
+
+      // Insights
+      el("insightsCount").textContent = insights.length;
+      el("insightsContainer").innerHTML = insights.length
+        ? `<div class="table-wrap"><table><thead><tr><th>Campagna</th><th>Impression</th><th>Click</th><th>Spesa</th><th>CTR</th><th>CPC</th></tr></thead><tbody>
+            ${insights.map(r => `<tr><td>${esc(r.campaign_name || r.campaign_id)}</td><td>${esc(r.impressions)}</td><td>${esc(r.clicks)}</td><td>${esc(r.spend)}</td><td>${esc(r.ctr)}</td><td>${esc(r.cpc)}</td></tr>`).join("")}
+          </tbody></table></div>`
+        : `<p class="empty">Nessuna riga di insight disponibile per il periodo selezionato. È normale in una sandbox Meta Ads senza erogazione reale.</p>`;
+
+      // Permessi
+      el("permCount").textContent = (perms.granted || []).length;
+      const permChips = [];
+      (perms.granted || []).forEach(p => permChips.push(`<span class="pill pill-ok">${esc(p)}</span>`));
+      (perms.declined || []).forEach(p => permChips.push(`<span class="pill pill-bad">${esc(p)} (declined)</span>`));
+      (perms.expired || []).forEach(p => permChips.push(`<span class="pill pill-warn">${esc(p)} (expired)</span>`));
+      el("permContainer").innerHTML = permChips.length
+        ? `<div class="chips">${permChips.join("")}</div>`
+        : `<p class="empty">Nessun permesso letto.</p>`;
+
+      // Assets
+      el("assetsCount").textContent = pages.length + businesses.length;
+      const parts = [];
+      if (pages.length) {
+        parts.push(`<p class="subtitle" style="margin-bottom:8px;"><strong>Pagine Facebook</strong></p>`);
+        parts.push(`<table><thead><tr><th>ID</th><th>Nome</th><th>Categoria</th></tr></thead><tbody>
+          ${pages.map(p => `<tr><td class="mono">${esc(p.id)}</td><td>${esc(p.name)}</td><td>${esc(p.category)}</td></tr>`).join("")}
+        </tbody></table>`);
+      } else {
+        parts.push(`<p class="empty">Nessuna pagina accessibile.</p>`);
+      }
+      if (businesses.length) {
+        parts.push(`<p class="subtitle" style="margin:12px 0 8px;"><strong>Business Portfolio</strong></p>`);
+        parts.push(`<table><thead><tr><th>ID</th><th>Nome</th></tr></thead><tbody>
+          ${businesses.map(b => `<tr><td class="mono">${esc(b.id)}</td><td>${esc(b.name)}</td></tr>`).join("")}
+        </tbody></table>`);
+      }
+      el("assetsContainer").innerHTML = parts.join("");
+
+      // Warnings
+      if (warnings.length) {
+        el("warningsSection").classList.remove("hidden");
+        el("warningsCount").textContent = warnings.length;
+        el("warningsContainer").innerHTML = `
+          <table>
+            <thead><tr><th>Sezione</th><th>Messaggio API</th></tr></thead>
+            <tbody>
+              ${warnings.map(w => `<tr><td class="mono">${esc(w.section)}</td><td>${esc(w.error)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        `;
+      } else {
+        el("warningsSection").classList.add("hidden");
+      }
+    }
+
+    el("jsonFileInput").addEventListener("change", (ev) => {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          render(JSON.parse(String(reader.result)));
+        } catch (err) {
+          el("metaSubtitle").textContent = `Errore parsing JSON: ${err.message}`;
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    fetch("data/meta_report.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then(render)
+      .catch(() => {
+        el("fallbackBox").classList.remove("hidden");
+        el("metaSubtitle").textContent = "In attesa di selezione file JSON o server HTTP locale.";
+      });
+
+    let simData = null;
+    function renderSimTab(tabKey) {
+      if (!simData) return;
+      const rows = (simData.breakdowns || {})[tabKey] || [];
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabKey);
+      });
+      const headersByTab = {
+        by_age_gender: ["Età", "Genere"],
+        by_region: ["Paese", "Regione"],
+        by_platform: ["Piattaforma", "Posizionamento"],
+        by_device: ["Dispositivo", ""],
+      };
+      const [h1, h2] = headersByTab[tabKey] || ["Dim 1", "Dim 2"];
+      const dimValues = (r) => {
+        if (tabKey === "by_age_gender") return [r.age, r.gender];
+        if (tabKey === "by_region") return [r.country, r.region];
+        if (tabKey === "by_platform") return [r.publisher_platform, r.platform_position];
+        return [r.impression_device, ""];
+      };
+      el("simTableContainer").innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>${esc(h1)}</th>
+              ${h2 ? `<th>${esc(h2)}</th>` : ""}
+              <th>Impression</th>
+              <th>Copertura</th>
+              <th>Click</th>
+              <th>Spesa (€)</th>
+              <th>CTR (%)</th>
+              <th>CPC (€)</th>
+              <th>CPM (€)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${rows.map((r) => {
+              const [d1, d2] = dimValues(r);
+              return `<tr>
+                <td><strong>${esc(d1)}</strong></td>
+                ${h2 ? `<td>${esc(d2)}</td>` : ""}
+                <td class="mono">${esc(r.impressions)}</td>
+                <td class="mono">${esc(r.reach)}</td>
+                <td class="mono">${esc(r.clicks)}</td>
+                <td class="mono">${esc(r.spend)}</td>
+                <td class="mono">${esc(r.ctr)}</td>
+                <td class="mono">${esc(r.cpc)}</td>
+                <td class="mono">${esc(r.cpm)}</td>
+              </tr>`;
+            }).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => renderSimTab(btn.dataset.tab));
+    });
+
+    fetch("data/meta_insights_demo.json", { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        simData = data;
+        el("demoInsightsSection").classList.remove("hidden");
+        el("simDisclaimer").textContent = (data.meta && data.meta.disclaimer) || "Dati dimostrativi simulati.";
+        const t = data.totals || {};
+        el("simKpiGrid").innerHTML = [
+          { label: "Impression (sim.)", value: (t.impressions ?? 0).toLocaleString("it-IT"), hint: "30 giorni" },
+          { label: "Copertura (sim.)", value: (t.reach ?? 0).toLocaleString("it-IT"), hint: "Utenti unici stimati" },
+          { label: "Click (sim.)", value: (t.clicks ?? 0).toLocaleString("it-IT"), hint: `CTR ${t.ctr ?? 0}%` },
+          { label: "Spesa (sim.)", value: `${(t.spend ?? 0).toFixed(2)} €`, hint: `CPC ${t.cpc ?? 0} € · CPM ${t.cpm ?? 0} €` },
+        ].map(k => `
+          <div class="kpi">
+            <div class="label">${esc(k.label)}</div>
+            <div class="value">${esc(k.value)}</div>
+            <div class="hint">${esc(k.hint)}</div>
+          </div>
+        `).join("");
+        renderSimTab("by_age_gender");
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>

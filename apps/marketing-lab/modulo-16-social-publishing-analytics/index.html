@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 16 — Social Publishing &amp; Organic Analytics</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 20px 60px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 { font-size: 16px; color: #f8fafc; margin-bottom: 12px; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+    .card-mini {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .card-mini .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .card-mini .v { font-size: 18px; font-weight: 700; color: #f8fafc; margin: 4px 0; }
+    .card-mini .meta { font-size: 12px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    video {
+      width: 100%;
+      max-width: 640px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+      display: block;
+      margin: 12px 0 14px;
+    }
+    .doc-list { list-style: none; display: grid; gap: 8px; }
+    .doc-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .doc-list a:hover { border-color: var(--accent); color: #f8fafc; }
+    .doc-list span { color: var(--muted); font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace; }
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Marketing Lab · Modulo 16</span>
+        <h1>Social Publishing &amp; Organic Analytics</h1>
+        <p class="subtitle">
+          Gestione e monitoraggio organico per <strong>Pagina Facebook</strong> e <strong>Instagram Creator</strong>
+          tramite Meta Graph API (<code>v27.0</code>), n8n e MCP.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="modulo_16_doc_md.md">Leggi DOC</a>
+        <a class="btn" href="../index.html">← Marketing Lab</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>Canali collegati (verifica sola lettura completata)</h2>
+      <div class="grid-2">
+        <div class="card-mini">
+          <div class="k">Pagina Facebook</div>
+          <div class="v">Labradoors</div>
+          <div class="meta">ID: 540894953024301 · Sport e tempo libero</div>
+          <span class="pill">read_insights attivo</span>
+        </div>
+        <div class="card-mini">
+          <div class="k">Instagram Creator</div>
+          <div class="v">@ferrantellichristian</div>
+          <div class="meta">IG User ID: 17841476275229230</div>
+          <span class="pill">Publishing &amp; Insights pronti</span>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Asset video per test di pubblicazione</h2>
+      <p class="subtitle">
+        File locale in <code>assets/video/Cartoon_character_eating_at_party_9bf70960.mp4</code>:
+      </p>
+      <video controls preload="metadata">
+        <source src="../../../assets/video/Cartoon_character_eating_at_party_9bf70960.mp4" type="video/mp4">
+        Il tuo browser non supporta la riproduzione video HTML5.
+      </video>
+      <div class="actions">
+        <a class="btn btn-primary" href="../../../assets/video/Cartoon_character_eating_at_party_9bf70960.mp4" target="_blank" rel="noopener">Apri video</a>
+        <a class="btn" href="../../../assets/video/Cartoon_character_eating_at_party_9bf70960.mp4" download>Scarica MP4</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Documentazione del Modulo 16</h2>
+      <ul class="doc-list">
+        <li>
+          <a href="modulo_16_doc_md.md">
+            <strong>Panoramica &amp; Piano di attuazione</strong>
+            <span>modulo_16_doc_md.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="modulo_16_token_permessi_e_api.md">
+            <strong>Token, permessi e Pages / Instagram API</strong>
+            <span>modulo_16_token_permessi_e_api.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="modulo_16_guida_completa_instagram_api_permessi_e_publishing.md">
+            <strong>Guida completa Instagram API &amp; Publishing</strong>
+            <span>modulo_16_guida_completa_instagram_api_permessi_e_publishing.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="modulo_16_workflow_n8n_publishing_e_insights.md">
+            <strong>Workflow n8n: Publishing &amp; Insights</strong>
+            <span>modulo_16_workflow_n8n_publishing_e_insights.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="modulo_16_checklist_di_collaudo_ed_errori.md">
+            <strong>Checklist di collaudo ed errori comuni</strong>
+            <span>modulo_16_checklist_di_collaudo_ed_errori.md</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Nessun token o credenziale è esposto in questa pagina (tutti i segreti restano in <code>x.env</code>).</span>
+      <span><a href="../index.html">← Torna alla home del Marketing Lab</a></span>
+    </footer>
+  </div>
+</body>
+</html>

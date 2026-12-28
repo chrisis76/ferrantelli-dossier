@@ -1,0 +1,5 @@
+recorded_at,period_label,source,impressions,reach,clicks,spend_eur,ctr_pct,cpc_eur,cpm_eur,delta_cpc_eur,delta_ctr_pct,savings_same_clicks_eur,extra_clicks_same_budget,best_platform,best_age_gender,best_region,recommendation
+2026-09-30T09:00:00+02:00,2026-09 (Simulato),SIMULATED_SEED,12400,8700,238,150.0,1.92,0.63,12.1,0.0,0.0,0.0,0,instagram / feed,25-34 (male),Lombardia,Baseline iniziale: ridurre posizionamenti a basso CTR.
+2026-10-31T09:00:00+01:00,2026-10 (Simulato),SIMULATED_SEED,13150,9250,274,150.0,2.08,0.55,11.41,-0.08,0.16,21.92,35,instagram / instagram_reels,25-34 (male),Emilia-Romagna,Spostare budget verso Reels e fascia 25-44.
+2026-11-30T09:00:00+01:00,2026-11 (Simulato),SIMULATED_SEED,13890,9680,304,149.2,2.19,0.49,10.74,-0.06,0.11,18.24,32,instagram / instagram_reels,25-34 (male),Lombardia,Escludere Marketplace e fascia 55-64 con CPC alto.
+2026-12-27T03:28:57+01:00,2026-12 (Simulato),SIMULATED_DEMO,14529,9918,331,148.03,2.28,0.45,10.19,-0.04,+0.09,+13.24,+27,instagram / instagram_stories,18-24,Lombardia,Concentrare budget su instagram / instagram_stories e 18-24; valutare taglio di facebook / marketplace e 55-64.

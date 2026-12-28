@@ -32,6 +32,7 @@ Elenco operativo delle prossime attività pianificate per far evolvere il sito e
   - *Ferrantelli Dossier / Audit CLI:* emblema dedicato in stile fascicolo/dossier.
 - [ ] **Sostituzione / evoluzione di `exif-inspector`:** poiché l'analisi EXIF/ELA è già integrata dentro il *Generatore di Report*, valutare la sostituzione con una nuova micro-app più distintiva (es. utility d'ufficio, controllo/diff documenti PDF, ecc.).
 - [ ] **SEO dedicato per singola micro-app:** aggiungere `JSON-LD` (`WebApplication`) specifico sulle pagine dentro `apps/`.
+- [ ] **Marketing Lab — Approfondimento Modulo 13 (`modulo-13-studio_da_eseguire`):** sviluppare e completare l'approfondimento su Studio & Certificazioni (Google Skillshop GA4/Search e Meta Blueprint) partendo da `apps/marketing-lab/modulo-13-studio_da_eseguire/DOC.md`.
 
 ## 6. Elementi Grafici & Rifinitura Visiva
 - [ ] **Accenti grafici mirati:** valutare l'inserimento di qualche elemento grafico sobrio in più (icone leggere, divisori o micro-visualizzazioni in stile *dossier*) per arricchire la pagina senza appesantirla o rompere lo stile pulito.

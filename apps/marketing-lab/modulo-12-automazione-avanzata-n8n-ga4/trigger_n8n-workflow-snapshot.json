@@ -1,0 +1,208 @@
+{
+  "name": "trigger",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 22,
+              "triggerAtMinute": 1
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "3cbf311c-0a46-447c-adcb-5649bf574610",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1ydz8P0Jn3t6qNlXvhvcLw1ycUNKJm1Qv23MIS4fs1Ps",
+          "mode": "list",
+          "cachedResultName": "Marketing Lab - Storico Mod 09",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ydz8P0Jn3t6qNlXvhvcLw1ycUNKJm1Qv23MIS4fs1Ps/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1,
+          "mode": "list",
+          "cachedResultName": "Riepilogo",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1ydz8P0Jn3t6qNlXvhvcLw1ycUNKJm1Qv23MIS4fs1Ps/edit#gid=1"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        176,
+        0
+      ],
+      "id": "1ae1625f-956b-402f-8b0f-4b0e84f216cb",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CXHGxkJQCx4RD2hC",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Dati economici dal nodo Google Sheets (Riepilogo)\nconst sheetItems = $('Get row(s) in sheet').all();\nconst righeSheet = [];\n\nfor (const item of sheetItems) {\n  const values = Object.values(item.json).filter(\n    v => v !== null && v !== undefined && String(v).trim() !== ''\n  );\n  if (values.length >= 2) {\n    const label = values[values.length - 2];\n    const value = values[values.length - 1];\n    righeSheet.push(`• <b>${label}:</b> ${value}`);\n  }\n}\n\n// 2. Dati traffico dal nodo Google Analytics (GA4)\nconst gaItems = $('Get a report').all();\nlet sessions = 0;\nlet activeUsers = 0;\nlet eventCount = 0;\n\nfor (const item of gaItems) {\n  sessions += Number(item.json.sessions || 0);\n  activeUsers += Number(item.json.activeUsers || 0);\n  eventCount += Number(item.json.eventCount || 0);\n}\n\nconst dataOggi = $now.toFormat('dd/MM/yyyy');\nconst messaggio = [\n  `📊 <b>Riepilogo Mensile Marketing Lab (Mod. 09)</b>`,\n  `📅 Aggiornato al: ${dataOggi}`,\n  ``,\n  `<b>Dati Economici (Storico Mod. 09)</b>`,\n  ...righeSheet,\n  ``,\n  `<b>Traffico Sito — Ultimi 30 giorni (GA4)</b>`,\n  `• <b>Utenti attivi:</b> ${activeUsers}`,\n  `• <b>Sessioni:</b> ${sessions}`,\n  `• <b>Eventi totali:</b> ${eventCount}`\n].join('\\n');\n\nreturn [{ json: { messaggio } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "24580a51-4fba-4511-b3c9-fc57cb0d2109",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "6870980638",
+        "text": "={{ $json.messaggio }}",
+        "additionalFields": {
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        576,
+        0
+      ],
+      "id": "d75f14f8-42e2-4b44-8f33-14b25d547674",
+      "name": "Send a text message",
+      "webhookId": "4c469e9e-cc04-4ec3-9b6d-456c9c31478c",
+      "credentials": {
+        "telegramApi": {
+          "id": "YIl5PXXrIhabLD16",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "propertyId": {
+          "__rl": true,
+          "value": "571417680",
+          "mode": "list",
+          "cachedResultName": "Marketing Lab",
+          "cachedResultUrl": "https://analytics.google.com/analytics/web/#/p571417680/"
+        },
+        "dateRange": "last30days",
+        "metricsGA4": {
+          "metricValues": [
+            {
+              "listName": "sessions"
+            },
+            {
+              "listName": "active28DayUsers"
+            },
+            {
+              "listName": "eventCount"
+            }
+          ]
+        },
+        "dimensionsGA4": {
+          "dimensionValues": [
+            {}
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.googleAnalytics",
+      "typeVersion": 2,
+      "position": [
+        320,
+        0
+      ],
+      "id": "2b2fb2f4-4974-4faa-9fd6-929d06efaf23",
+      "name": "Get a report",
+      "executeOnce": true,
+      "credentials": {
+        "googleAnalyticsOAuth2": {
+          "id": "GdMfrg4BzKvBhsvf",
+          "name": "Google Analytics account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Get a report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a report": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Europe/Rome",
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1,
+    "availableInMCP": false,
+    "redactCallerExecutions": true
+  },
+  "versionId": "22c19396-9397-4bd2-b546-e3a659c10922",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "a5c5bcb5a5eeefb020bd0a229d4bc95edac75895fc10ebedf7c4fe876cc9c27a"
+  },
+  "nodeGroups": [],
+  "id": "q2XVfYaostFtY8yg",
+  "tags": []
+}

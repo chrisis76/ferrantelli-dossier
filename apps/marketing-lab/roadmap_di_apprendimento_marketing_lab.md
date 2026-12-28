@@ -7,33 +7,60 @@ Documento di riferimento completo che raccoglie:
 
 ---
 
-## Parte 1 — Cosa abbiamo già costruito (Moduli 01–09)
+## Parte 1 — Cosa abbiamo già costruito (Moduli 01–15)
 
-Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basato su HTML, CSS e JavaScript puro (ospitabile su GitHub Pages e testabile in locale con VS Code + Live Server), integrato con **n8n**.
+Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basato su HTML, CSS e JavaScript puro (ospitabile su GitHub Pages e testabile in locale con VS Code + Live Server), integrato con **n8n**, **Google Sheets** e **Google Analytics 4 Data API**.
 
 ### Mappa dei moduli
 | Modulo | Focus | Stato | File principali |
 | :--- | :--- | :--- | :--- |
-| **01 - Tracking & Fondamenta** | Eventi base e `window.dataLayer` | In corso | `index.html`, `js/tracking.js`, `docs/01_modulo_tracking.md` |
-| **02 - SEO, GEO & Dati Strutturati** | Ottimizzazione per motori e AI | In attesa | `docs/02_modulo_seo_geo.md` |
-| **03 - Paid Media, UTM & Tool** | Parametri UTM e link tracciati | In attesa | `docs/03_modulo_utm_ads.md` |
-| **04 - Dashboard Read-Only** | Visualizzazione sintetica dati | In attesa | `docs/04_modulo_dashboard.md` |
+| **01 - Tracking & Fondamenta** | Eventi base e `window.dataLayer` | Completato | `index.html`, `js/tracking.js`, `docs/01_modulo_tracking.md` |
+| **02 - SEO, GEO & Dati Strutturati** | Ottimizzazione per motori e AI | Completato | `docs/02_modulo_seo_geo.md` |
+| **03 - Paid Media, UTM & Tool** | Parametri UTM e link tracciati | Completato | `docs/03_modulo_utm_ads.md` |
+| **04 - Dashboard Read-Only** | Visualizzazione sintetica dati | Completato | `docs/04_modulo_dashboard.md` |
 | **06 - Lead & Funnel** | Acquisizione lead, attribuzione `utm_*` e invio a n8n | Attivo | `modulo-06-lead-funnel/` (workflow `lead-demo`) |
 | **07 - Monetizzazione & AdSense** | Calcolo **CTR**, **CPC**, **eCPM**, **RPM pagina** con **scorporo IVA** | Attivo | `modulo-07-monetizzazione-adsense/index.html`, `DOC.md`, `metriche-adsense.md` |
 | **08 - Costi Campagne & Operativi** | Registro **Meta Ads**, **Google Ads**, **Tool/SaaS** con **scorporo IVA** e **CPL** | Attivo | `modulo-08-costi-campagne/index.html`, `DOC.md`, `metriche-costi-iva.md` |
-| **09 - Report Costi/Ricavi & n8n** | Consolidamento Mod. 06/07/08, **Margine**, **ROI**, **ROAS**, **Saldo IVA** e invio a **Telegram** | Attivo | `modulo-09-report-costi-ricavi/index.html`, `DOC.md` |
+| **09 - Report Costi/Ricavi & n8n** | Consolidamento Mod. 06/07/08, **Margine**, **ROI**, **ROAS**, **Saldo IVA** e invio a **Telegram** (Production URL `/webhook/`) | Attivo | `modulo-09-report-costi-ricavi/index.html`, `DOC.md` |
+| **10 - DataLayer Lead & Tracking GTM/GA4** | Evento `generate_lead`, parametri tecnici, integrazione n8n/EspoCRM e report Looker Studio | Attivo | `modulo-10-datalayer-lead/index.html`, `DOC.md`, `metriche-datalayer-lead.md` |
+| **11 - GDPR, CMP & Consent Mode v2** | Banner cookie simulato, 4 segnali Consent Mode v2, Basic vs Advanced Mode e tag `consent_updated` | Attivo | `modulo-11-gdpr-consent-mode/index.html`, `DOC.md`, `metriche-consent-mode.md` |
+| **12 - Automazione Avanzata n8n & GA4** | Storico automatico su Google Sheets, report mensile schedulato (`Schedule Trigger`) e lettura dati reali tramite **GA4 Data API (`getReport`)** | Attivo | `12-automazione-avanzata-n8n-ga4/DOC.md`, `index.html` (copertina) |
+| **14 - Meta Ads Sandbox & MCP Server** | Integrazione **Meta Marketing API** in sandbox (`Campaign` + `Ad Set` in `PAUSED`), server **MCP** (`12 tool`), esploratore endpoint/targeting, dashboard HTML report/explorer, simulatore *What-If* con esportazione `adset_config.json`, storico CSV + alert **Telegram** e workflow demo n8n | Attivo | `modulo-14-meta-sandbox/` (`index.html`, `explore.html`, `simulator.html`, `meta_mcp_server.py`, `DOC.md`), `GUIDA_CAPI_N8N_PRODUZIONE.md` |
+| **15 - Pixel, CAPI, Dati Offline & POS** | Architettura **Pixel vs CAPI**, deduplicazione `event_id`, flusso **Stripe Terminal** (`physical_store`), confronto con **Shopify/Shopline** e specifica di integrazione simulata Form → n8n → CAPI | Documentato / Da integrare | `modulo-15-capi-offline-pos/docs/` (`01-offline-pos-stripe-vs-shopify.md`, `02-pixel-dataset-capi-architettura.md`, `03-lab-form-n8n-simulazione.md`) |
 
 ### Architettura dati e automazioni attive
 - **Persistenza locale (`localStorage`):**
   - `marketing_lab_mod06_leads` → lead e parametri UTM del Modulo 06.
   - `m07_adsense_snapshots` → snapshot ricavi (imponibile + aliquota IVA) del Modulo 07.
   - `m08_costs_entries` → spese campagne e operative (imponibile + aliquota IVA, clic e lead) del Modulo 08.
+- **Archivio Cloud (Google Sheets):**
+  - File **`Marketing Lab - Storico Mod 09`** su Google Drive con schede `Storico` (log automatico singoli invii) e `Riepilogo` (tabella aggregata tramite formule automatiche).
 - **Gestione fiscale uniforme:** scorporo IVA automatico (`Imponibile = Totale ÷ (1 + Aliquota/100)`) con default `22%`; tutte le metriche di marketing (**CPC**, **eCPM**, **RPM**, **CPL**, **ROI**, **ROAS**) sono calcolate sull'imponibile netto, mentre il **Saldo IVA** è gestito separatamente.
 - **Navigazione incrociata:** header compatti allineati su desktop per saltare direttamente tra **Mod. 07**, **Mod. 08** e **Mod. 09**.
-- **Workflow n8n separati:**
+- **Workflow n8n separati e attivi (Published):**
   1. **`lead-demo` (Modulo 06):** real-time per ogni singolo lead inviato.
-  2. **`Report Costi-Ricavi Mod. 09`:** `Webhook (POST)` → `Code` (didascalia + grafico a barre QuickChart) → `Telegram (Send Photo)`.
-     - *Regola di sicurezza:* il Bot Token di Telegram resta sempre solo nelle credenziali di n8n, mai nel codice front-end.
+  2. **`Report Costi-Ricavi Mod. 09` (Tempo reale):** `Webhook (POST Production URL /webhook/)` → `Telegram` + `Google Sheets (Append Row su Storico)`.
+  3. **`Riepilogo Mensile Mod. 09` (Schedulato — Modulo 12):** `Schedule Trigger` (1° del mese, ore 09:00 `Europe/Rome`) → `Google Sheets (Get Row(s) su Riepilogo)` → `Google Analytics (getReport, Execute Once)` → `Code (JS)` → `Telegram (Send Message, Parse Mode HTML)`.
+  4. **`Modulo 14 - Meta Ads Insights & Alert (Sandbox Demo)` (`gCuu9H0Y1sIEVaix`, inattivo):** `Manual Trigger` → `Load Meta Insights Demo` → `Compare vs History & Build Alert` → `Send Telegram Report` (`Telegram account 2` / `MarketRep_bot`).
+     - *Regola di sicurezza:* Bot Token Telegram, chiavi Meta e credenziali OAuth2 Google restano sempre e solo in `x.env` (locale) e nelle credenziali criptate di n8n, mai nei file JSON/CSV esportati o nel front-end.
+
+### Dettaglio Modulo 14 — Meta Ads Sandbox, MCP & Simulazione
+- **Server MCP (`meta_mcp_server.py`, `mcp 2.x`):** 12 tool esposti ad Antigravity (`list_campaigns`, `create_paused_campaign`, `set_campaign_status`, `list_adsets`, `create_paused_adset`, `list_ads`, `search_targeting_options`, `check_token_permissions`, `get_account_insights`, `list_connected_pages`, `get_page_posts`, `list_businesses`).
+- **Pipeline Python & reportistica HTML (zero tracker, zero CDN esterne):**
+  - `export_meta_report.py` → `data/meta_report.json` + `data/meta_campaigns.csv` → visualizzati in `index.html`.
+  - `explore_sandbox.py` → `data/meta_explore.json` (8/9 endpoint accessibili, targeting `/search`, validazione a secco `validate_only=True`) → visualizzato in `explore.html`.
+  - `generate_insights_demo.py` → `data/meta_insights_demo.json` + `.csv` (**dati simulati** con lo schema reale di `AdAccount.get_insights()`).
+  - `history_report_telegram.py` → storico locale su `data/meta_history_demo.csv` (con 3 mesi seedati), calcolo `delta_cpc`, `delta_ctr`, risparmio stimato e click extra, più invio report su Telegram.
+  - `simulator.html` → calcolatore *What-If* lato browser (budget settimanale/mensile, consiglio euristico di allocazione, micro-descrizioni KPI ed esportazione `adset_config.json` pronto per Python/MCP).
+- **Riscontri reali emersi dalla Sandbox:**
+  - **EU Digital Services Act (`error_subcode 3858081`):** con targeting `IT`, Meta richiede `dsa_beneficiary` e `dsa_payor` sull'Ad Set.
+  - **Development Mode (`error_subcode 1885183`):** la creazione di nuovi `AdCreative` via `object_story_spec` richiede l'app in modalità Live/Public (lasciata intenzionalmente in *Development Mode* per sicurezza).
+- **Promemoria passaggio in produzione:** vedi `GUIDA_CAPI_N8N_PRODUZIONE.md` (Meta Pixel vs CAPI, equivalenti Google `sGTM` / `Measurement Protocol` / `Enhanced Conversions`, ruoli EspoCRM vs Sheets/Supabase e template n8n).
+
+### Dettaglio Modulo 15 — Pixel, CAPI, Dati Offline & POS
+- **`docs/01-offline-pos-stripe-vs-shopify.md`:** unificazione della vecchia Offline Conversions API dentro la CAPI verso un unico Dataset, confronto costi/integrazione **Stripe Terminal (POS)** vs **Shopify / Shopline**, panoramica strumenti di terze parti (Stape + sGTM, Elevar, Segment, Tealium, n8n/Zapier, Triple Whale, Hyros, Cometly, LeadJourney, Dreamdata) ed esempio di payload `action_source: "physical_store"`.
+- **`docs/02-pixel-dataset-capi-architettura.md`:** funzionamento tecnico di Meta Pixel e Dataset (`_fbp`, `_fbc`, Advanced Matching), architettura parallela **Pixel (browser) + CAPI (server/n8n)**, deduplicazione tramite `event_id` e `event_name` (finestra ~48 ore), vincoli privacy UE e documentazione ufficiale Google/Meta.
+- **`docs/03-lab-form-n8n-simulazione.md` *(To-do di integrazione)*:** specifica pratica da applicare ai moduli già esistenti (**Mod. 06 / 10 / 11 / 12**) senza richiedere un Business Portfolio reale (mock `fbqMock` in console + normalizzazione e hash SHA-256 in n8n + verifica verso `webhook.site` o Google Sheets).
 
 ---
 
@@ -69,20 +96,21 @@ Evita account falsi o "usa e getta" (spesso bloccati da Google e Meta). Usa inve
 ## Parte 4 — Roadmap progressiva per continuare ad apprendere
 
 ### Fase 1 — Analytics & Dashboard (GA4 + Looker Studio)
-- [ x] Attiva il **GA4 Demo Account**.
-- [ x] Esplora i report di *Acquisizione traffico* (sorgente/mezzo, campagne UTM) e crea una *Esplorazione funnel*.
-- [x ] Collega GA4 a **Looker Studio** e costruisci una dashboard con KPI principali (utenti, sessioni, conversioni, ricavi).
+- [x] Attiva il **GA4 Demo Account**.
+- [x] Esplora i report di *Acquisizione traffico* (sorgente/mezzo, campagne UTM) e crea una *Esplorazione funnel*.
+- [x] Collega GA4 a **Looker Studio** e costruisci una dashboard con KPI principali (utenti, sessioni, conversioni, ricavi).
 
 ### Fase 2 — Tag Management & Tracking Reale (GTM + GDPR)
-- [ x] Crea un container gratuito su **Google Tag Manager**.
-- [x ] Collegalo al tuo **Marketing Lab** su GitHub Pages e usa la modalità **Preview (Tag Assistant)**.
-- [ x] Configura attivatori e tag per clic, invii form e lettura dei parametri `utm_*` da `window.dataLayer`.
-- [ ] Approfondisci la logica del **Consenso GDPR / CMP** (*Consent Mode*).
+- [x] Crea un container gratuito su **Google Tag Manager**.
+- [x] Collegalo al tuo **Marketing Lab** su GitHub Pages e usa la modalità **Preview (Tag Assistant)**.
+- [x] Configura attivatori e tag per clic, invii form e lettura dei parametri `utm_*` da `window.dataLayer`.
+- [x] Approfondisci la logica del **Consenso GDPR / CMP** (*Consent Mode*).
+- [ ] **[To-do Mod. 15 → Form Mod. 06 / 10 / 11]** Aggiungere allo script del form la generazione di un `event_id` univoco (`lead_${crypto.randomUUID()}`), il mock locale `window.fbqMock()` condizionato al consenso cookie (`consent_marketing`) e la lettura opzionale dei cookie `_fbp` / `_fbc` (vedi `modulo-15-capi-offline-pos/docs/03-lab-form-n8n-simulazione.md`).
 
 ### Fase 3 — Piattaforme Ads & Certificazioni Gratuite
 - [ ] **Google Skillshop:** segui i corsi gratuiti su *Google Ads Search*, *Measurement* e *GA4*.
 - [ ] **Meta Blueprint:** studia le basi di *Ads Manager*, struttura delle campagne (Campagna → Gruppo di inserzioni → Inserzione) e *Media Buying*.
-- [ ] Riprendi e completa i moduli teorici rimasti in attesa nel laboratorio (**02 SEO/GEO**, **03 Paid Media/UTM**, **04 Dashboard Read-Only**).
+- [x] Riprendi e completa i moduli teorici rimasti in attesa nel laboratorio (**02 SEO/GEO**, **03 Paid Media/UTM**, **04 Dashboard Read-Only**).
 
 ### Fase 4 — Test reale con micro-budget (opzionale)
 - [ ] Lancia una piccola campagna reale (es. 20–50 € su un contenuto o progetto personale) per osservare:
@@ -91,14 +119,18 @@ Evita account falsi o "usa e getta" (spesso bloccati da Google e Meta). Usa inve
   - discrepanze tra i dati della piattaforma Ads e quelli di GA4;
   - fatturazione reale (IVA vs *reverse charge*).
 
-### Fase 5 — Automazione avanzata (n8n + API reali)
-- [ ] Aggiungi un ramo parallelo al workflow del Modulo 09 per salvare uno storico mensile su **Google Sheets**.
-- [ ] Passa dal *Test URL* al **Production URL** del Webhook n8n e sperimenta uno **Schedule Trigger** per report periodici automatici.
-- [ ] Prova a leggere dati reali in n8n tramite **GA4 Data API** o **Meta Marketing API (Sandbox)**.
+### Fase 5 — Automazione avanzata (n8n + API reali) — **Completata (Dicembre 2026) + To-do Mod. 15**
+- [x] Aggiungi un ramo parallelo al workflow del Modulo 09 per salvare uno storico mensile su **Google Sheets** (`Marketing Lab - Storico Mod 09`: schede `Storico` + `Riepilogo`).
+- [x] Passa dal *Test URL* al **Production URL** (`/webhook/`) del Webhook n8n e verifica lo **Schedule Trigger** per report periodici automatici (`Europe/Rome`).
+- [x] Leggi dati reali in n8n tramite **GA4 Data API (`getReport`)** e **Admin API** (OAuth2), unendoli ai dati economici in un unico report HTML su **Telegram**.
+- [ ] **[To-do Mod. 15 → n8n Webhook `lead-meta-capi`]** Creare o estendere il workflow di ricezione lead con nodo `IF` (`consent_marketing === true`), nodo `Code` (normalizzazione email/telefono + hash `SHA-256` + `event_time` Unix in secondi + supporto `website` e `physical_store` per Stripe Terminal) e nodo `HTTP Request` in modalità simulazione verso `webhook.site` o Google Sheets.
+- [ ] **[To-do Mod. 15 → Verifica deduplicazione]** Validare la checklist del payload JSON (`event_name`, `event_id` identico tra `fbqMock` e webhook n8n, `em`/`ph` hashati, assenza di token nel client-side); solo con un futuro Business Portfolio e Dataset ID, sostituire l'endpoint di test con `https://graph.facebook.com/v27.0/{DATASET_ID}/events` usando `test_event_code`.
 
 ---
 
 ## Checklist rapida per la manutenzione del progetto
 - Quando modifichi i dati di esempio nel codice, fai `Ctrl + F5` e clicca **Ripristina esempi** per sovrascrivere i vecchi dati rimasti in `localStorage`.
 - Tieni sempre separati i workflow n8n per funzioni diverse (lead in tempo reale vs report economici periodici).
-- Aggiorna il `README.md` principale man mano che attivi i moduli **02**, **03** e **04**.
+- Rimuovi eventuali righe di test dalla scheda `Storico` su Google Sheets per far calcolare a `Riepilogo` solo i dati reali.
+- Conserva il Client Secret OAuth2 di Google Cloud in un gestore di password.
+- Controlla occasionalmente la scheda **Executions** in n8n dopo il 1° del mese alle 09:00.
