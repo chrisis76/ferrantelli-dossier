@@ -102,6 +102,76 @@
       background: rgba(52, 211, 153, 0.12);
       border: 1px solid rgba(52, 211, 153, 0.35);
     }
+    .perms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .perm-chip {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      color: var(--ok);
+      background: rgba(52, 211, 153, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.30);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .token-line {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .token-line code {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.10);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .v { font-size: 24px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .kpi .h { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stats-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .stats-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .stat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+    }
     .video-stage {
       display: flex;
       flex-direction: column;
@@ -137,7 +207,51 @@
       body { padding: 14px 12px 40px; }
       section { padding: 14px; }
       h1 { font-size: 21px; }
-      .video-stage { min-height: auto; }
+      .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin: 12px 0 16px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .v { font-size: 24px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .kpi .h { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .stats-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .stats-status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .stat-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+    }
+    .video-stage { min-height: auto; }
       video { max-height: calc(100svh - 170px); }
     }
     .doc-list { list-style: none; display: grid; gap: 8px; }
@@ -181,23 +295,54 @@
       <div class="actions">
         <a class="btn btn-primary" href="modulo_16_doc_md.md">Leggi DOC</a>
         <a class="btn" href="../index.html">← Marketing Lab</a>
+        <a class="btn" href="../../../index.html">← Dossier</a>
       </div>
     </header>
 
     <section>
-      <h2>Canali collegati (verifica sola lettura completata)</h2>
+      <div class="stats-header">
+        <h2 style="margin-bottom:0;">Statistiche invio &amp; analisi (IG + FB)</h2>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnRefreshN8n">↻ Aggiorna da n8n (locale)</button>
+          <a class="btn" href="data/social_report.json" download>Scarica JSON</a>
+        </div>
+      </div>
+      <p class="stats-status" id="statsStatus">Caricamento da <code>data/social_report.json</code>…</p>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="grid-2" id="postDetailsGrid"></div>
+    </section>
+
+    <section>
+      <h2>Canali collegati (verifica permessi e token completata)</h2>
       <div class="grid-2">
         <div class="card-mini">
           <div class="k">Pagina Facebook</div>
           <div class="v">Labradoors</div>
           <div class="meta">ID: 540894953024301 · Sport e tempo libero</div>
-          <span class="pill">read_insights attivo</span>
+          <div class="token-line">
+            Token: <code>META_PAGE_ACCESS_TOKEN</code> (<code>PAGE</code> · scadenza: <strong>MAI</strong> · data_access: 2027-03-29)
+          </div>
+          <div class="perms">
+            <span class="perm-chip">pages_show_list</span>
+            <span class="perm-chip">pages_read_engagement</span>
+            <span class="perm-chip">pages_manage_posts</span>
+            <span class="perm-chip">read_insights</span>
+          </div>
+          <span class="pill">Pronto alla pubblicazione ✓</span>
         </div>
         <div class="card-mini">
           <div class="k">Instagram Creator</div>
           <div class="v">@ferrantellichristian</div>
           <div class="meta">IG User ID: 17841476275229230</div>
-          <span class="pill">Publishing &amp; Insights pronti</span>
+          <div class="token-line">
+            Token: <code>META_PAGE_ACCESS_TOKEN</code> (Facebook Login · scadenza: <strong>MAI</strong> · quota: 0/100)
+          </div>
+          <div class="perms">
+            <span class="perm-chip">instagram_basic</span>
+            <span class="perm-chip">instagram_content_publish</span>
+            <span class="perm-chip">instagram_manage_insights</span>
+          </div>
+          <span class="pill">Pronto alla pubblicazione ✓</span>
         </div>
       </div>
     </section>
@@ -250,13 +395,138 @@
             <span>modulo_16_checklist_di_collaudo_ed_errori.md</span>
           </a>
         </li>
+        <li>
+          <a href="modulo_16_implementazione_reale_e_metriche.md">
+            <strong>Implementazione reale, script &amp; workflow n8n attivi</strong>
+            <span>modulo_16_implementazione_reale_e_metriche.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="meta_get_permanent_page_token.py">
+            <strong>Script: ottieni Page Access Token permanente</strong>
+            <span>meta_get_permanent_page_token.py</span>
+          </a>
+        </li>
+        <li>
+          <a href="meta_debug_tokens.py">
+            <strong>Script: debugger validità, scadenza e permessi token</strong>
+            <span>meta_debug_tokens.py</span>
+          </a>
+        </li>
+        <li>
+          <a href="export_social_report.py">
+            <strong>Script: esporta metriche IG + FB in JSON</strong>
+            <span>export_social_report.py</span>
+          </a>
+        </li>
       </ul>
     </section>
 
     <footer>
       <span>Nessun token o credenziale è esposto in questa pagina (tutti i segreti restano in <code>x.env</code>).</span>
-      <span><a href="../index.html">← Torna alla home del Marketing Lab</a></span>
+      <span><a href="../index.html">← Marketing Lab</a> &middot; <a href="../../../index.html">← Indice Dossier</a></span>
     </footer>
   </div>
+
+  <script>
+    const N8N_STATS_URL = "http://localhost:5678/webhook/mod16-social-stats";
+    const statusEl = document.getElementById("statsStatus");
+    const kpiEl = document.getElementById("kpiGrid");
+    const detailsEl = document.getElementById("postDetailsGrid");
+    const refreshBtn = document.getElementById("btnRefreshN8n");
+
+    function esc(v) {
+      if (v === null || v === undefined || v === "") return "—";
+      return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? esc(iso) : d.toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function renderStats(data, labelSource) {
+      const meta = data.meta || {};
+      const s = data.summary || {};
+      const ig = (data.instagram && data.instagram.latest) || {};
+      const fb = (data.facebook && data.facebook.latest) || {};
+
+      statusEl.innerHTML = `Fonte: <code>${esc(labelSource || meta.source || "JSON")}</code> · Aggiornato: <strong>${fmtDate(meta.generated_at)}</strong>`;
+
+      kpiEl.innerHTML = [
+        { k: "Totale Views", v: s.total_views ?? 0, h: "IG + FB combinati" },
+        { k: "IG Views", v: s.ig_views ?? ig.views ?? 0, h: `Reach: ${s.ig_reach ?? ig.reach ?? 0}` },
+        { k: "IG Interazioni", v: s.ig_interactions ?? ig.total_interactions ?? 0, h: ig.engagement_rate_pct != null ? `ER: ${ig.engagement_rate_pct}%` : "ER: n/d (reach 0)" },
+        { k: "FB Views", v: s.fb_views ?? fb.views ?? 0, h: `Like: ${s.fb_likes ?? fb.likes ?? 0} · Comm: ${s.fb_comments ?? fb.comments ?? 0}` },
+      ].map((c) => `
+        <div class="kpi">
+          <div class="k">${esc(c.k)}</div>
+          <div class="v">${esc(c.v)}</div>
+          <div class="h">${esc(c.h)}</div>
+        </div>
+      `).join("");
+
+      detailsEl.innerHTML = `
+        <div class="card-mini">
+          <div class="k">Ultimo Reel Instagram</div>
+          <div class="v">@${esc(meta.ig_username || "ferrantellichristian")}</div>
+          <div class="meta">ID: ${esc(ig.id)}</div>
+          <div class="stat-row">
+            <span class="stat-chip">views: ${esc(ig.views ?? 0)}</span>
+            <span class="stat-chip">reach: ${esc(ig.reach ?? 0)}</span>
+            <span class="stat-chip">likes: ${esc(ig.likes ?? 0)}</span>
+            <span class="stat-chip">comments: ${esc(ig.comments ?? 0)}</span>
+            <span class="stat-chip">shares: ${esc(ig.shares ?? 0)}</span>
+            <span class="stat-chip">saved: ${esc(ig.saved ?? 0)}</span>
+          </div>
+          ${ig.permalink ? `<div style="margin-top:10px;"><a class="btn" href="${esc(ig.permalink)}" target="_blank" rel="noopener">Apri Reel su IG</a></div>` : ""}
+        </div>
+        <div class="card-mini">
+          <div class="k">Ultimo Video / Reel Facebook</div>
+          <div class="v">${esc(meta.fb_page_name || "Labradoors")}</div>
+          <div class="meta">ID: ${esc(fb.id)}</div>
+          <div class="stat-row">
+            <span class="stat-chip">views: ${esc(fb.views ?? 0)}</span>
+            <span class="stat-chip">likes: ${esc(fb.likes ?? 0)}</span>
+            <span class="stat-chip">comments: ${esc(fb.comments ?? 0)}</span>
+            ${fb.length_sec ? `<span class="stat-chip">durata: ${esc(Number(fb.length_sec).toFixed(1))}s</span>` : ""}
+          </div>
+          ${fb.permalink ? `<div style="margin-top:10px;"><a class="btn" href="${esc(fb.permalink)}" target="_blank" rel="noopener">Apri Reel su FB</a></div>` : ""}
+        </div>
+      `;
+    }
+
+    // Opzione A: caricamento automatico dello snapshot JSON (funziona anche su GitHub Pages)
+    fetch("data/social_report.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => renderStats(data, "data/social_report.json (snapshot statico)"))
+      .catch(() => {
+        statusEl.innerHTML = "Snapshot <code>data/social_report.json</code> non disponibile (apri con server locale o clicca Aggiorna da n8n).";
+      });
+
+    // Opzione B: aggiornamento live tramite Webhook GET di n8n locale
+    refreshBtn.addEventListener("click", () => {
+      refreshBtn.disabled = true;
+      const oldText = refreshBtn.textContent;
+      refreshBtn.textContent = "Aggiornamento…";
+      fetch(N8N_STATS_URL, { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((data) => renderStats(data, "n8n live webhook (localhost:5678)"))
+        .catch(() => {
+          statusEl.innerHTML = "n8n locale non raggiungibile (<code>localhost:5678</code>). Da GitHub Pages vengono mostrati i dati dello snapshot <code>data/social_report.json</code>.";
+        })
+        .finally(() => {
+          refreshBtn.disabled = false;
+          refreshBtn.textContent = oldText;
+        });
+    });
+  </script>
 </body>
 </html>

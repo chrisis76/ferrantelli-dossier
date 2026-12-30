@@ -49,7 +49,8 @@ Questo modulo estende il lavoro fatto nel **Modulo 14 (`modulo-14-meta-sandbox`)
 ---
 
 ## Struttura della documentazione del Modulo 16
-* [`docs/01-token-permessi-pages-ig.md`](docs/01-token-permessi-pages-ig.md) — Panoramica su token, scope, differenze Facebook vs Instagram e limiti API.
-* [`docs/02-workflow-n8n-publishing-insights.md`](docs/02-workflow-n8n-publishing-insights.md) — Schemi pratici dei workflow n8n (`POST` pubblicazione, `GET` metriche e Telegram).
-* [`docs/03-test-checklist-e-limiti-api.md`](docs/03-test-checklist-e-limiti-api.md) — Checklist di collaudo, errori tipici (`190`, `200/10`) e regole di sicurezza.
-* [`docs/04-instagram-api-setup-permessi-publishing.md`](docs/04-instagram-api-setup-permessi-publishing.md) — Guida completa dedicata a **Instagram API** (Instagram Login vs Facebook Login, setup, permessi, Reels/Caroselli/Storie e Insights).
+* [`modulo_16_token_permessi_e_api.md`](modulo_16_token_permessi_e_api.md) — Panoramica su token, scope, differenze Facebook vs Instagram e limiti API.
+* [`modulo_16_workflow_n8n_publishing_e_insights.md`](modulo_16_workflow_n8n_publishing_e_insights.md) — Schemi pratici dei workflow n8n (`POST` pubblicazione, `GET` metriche e Telegram).
+* [`modulo_16_checklist_di_collaudo_ed_errori.md`](modulo_16_checklist_di_collaudo_ed_errori.md) — Checklist di collaudo, errori tipici (`190`, `200/10`, `100`) e regole di sicurezza.
+* [`modulo_16_guida_completa_instagram_api_permessi_e_publishing.md`](modulo_16_guida_completa_instagram_api_permessi_e_publishing.md) — Guida completa dedicata a **Instagram API** (Instagram Login vs Facebook Login, setup, permessi, Reels/Caroselli/Storie e Insights).
+* [`modulo_16_implementazione_reale_e_metriche.md`](modulo_16_implementazione_reale_e_metriche.md) — **Implementazione reale verificata:** token permanente (`Labradoors` + `@ferrantellichristian`), script Python, i 3 workflow n8n (`qruik5By7l3FyZDN`, `6cx34zRoRsvThnMb`, `Hw1UfZ8WJSVqKxpC`), metriche `v27.0` e dashboard Opzione A + B.

@@ -5,21 +5,22 @@
 ---
 
 ## 1. Checklist di collaudo
-- [ ] Pagina Facebook di test creata (anche in bozza/non pubblicata).
-- [ ] `PAGE_ACCESS_TOKEN` salvato solo in `x.env` o nelle credenziali/variabili d'ambiente di n8n (mai committato su Git).
-- [ ] Permessi attivi verificati nel *Graph API Explorer* (`pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `read_insights`).
-- [ ] Test pubblicazione immediata riuscito (`{"id": "<page_post_id>"}`).
-- [ ] Test pubblicazione programmata riuscito (`published: false` + `scheduled_publish_time`).
-- [ ] Test `GET` metriche riuscito e inviato correttamente su Telegram.
-- [ ] Eventuale profilo Instagram convertito in **Creator** gratuito (consapevole che diventa pubblico).
+- [x] Pagina Facebook attiva verificata (`Labradoors`, `540894953024301`).
+- [x] `META_PAGE_ACCESS_TOKEN` permanente ottenuto via `meta_get_permanent_page_token.py` (scadenza: `MAI`, salvato solo in `x.env` e credenziale n8n `Meta Page Token`).
+- [x] Permessi attivi verificati con `meta_debug_tokens.py` (`pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `read_insights`, `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`).
+- [x] Profilo Instagram collegato in modalità **Creator** (`@ferrantellichristian`, `17841476275229230`, quota `0/100`).
+- [x] Pubblicazione reale Reel IG (`18131641321681417`) e Video/Reel FB (`1566724891955759`) verificata.
+- [x] Lettura metriche IG/FB `v27.0` + export `data/social_report.json` + Webhook live n8n (`Hw1UfZ8WJSVqKxpC`) + workflow `Post Stats Monitor` (`6cx34zRoRsvThnMb`).
+- [ ] Test pubblicazione programmata (`published: false` + `scheduled_publish_time`).
 
 ---
 
-## 2. Errori tipici della Graph API e cosa controllare
+## 2. Errori tipici della Graph API e riscontri reali
 
-| Codice errore | Significato comune | Cosa controllare per primo |
+| Codice / Problema | Significato comune | Cosa fare (verificato nel Mod. 16) |
 | :--- | :--- | :--- |
-| **190** (`OAuthException`) | Token scaduto, non valido o malformattato. | Rigenera il token nel Graph API Explorer; verifica di non aver lasciato spazi o virgolette in n8n. |
-| **200 / 10** (`Permissions error`) | Permessi insufficienti oppure stai usando uno User Token al posto del Page Token. | Verifica che il token sia quello specifico restituito da `GET /me/accounts` e che includa `pages_manage_posts` (per pubblicare) o `read_insights` (per gli insights). |
-| **100** (`Invalid parameter`) | Campo mancante/errato, `scheduled_publish_time` fuori finestra (min 10 min, max 30 giorni) o metrica Insights deprecata. | Controlla il payload JSON, il timestamp in **secondi** (non millisecondi) e i nomi esatti dei parametri per la versione `v27.0`. |
-| **Instagram URL error** | Meta non riesce a scaricare l'immagine per `/media`. | Assicurati che l'URL sia pubblico (HTTPS), diretto al file e in formato **JPEG**. |
+| **190 / subcode 463** (`OAuthException`) | Sessione token scaduta (tipico dei token *short-lived* del Graph API Explorer dopo ~1–2 ore). | Scambia il token in *long-lived* e ricava il Page Token permanente con `meta_get_permanent_page_token.py`. |
+| **200 / 10** (`Permissions error`) | Permessi insufficienti oppure uso di User Token al posto del Page Token. | Verifica con `meta_debug_tokens.py` che il token sia di tipo `PAGE` e includa tutti i 7 scope FB/IG. |
+| **100** (`Invalid parameter`) | Campo mancante/errato, `scheduled_publish_time` fuori finestra o metrica Insights deprecata. | Su `v27.0` `total_video_impressions` su `/video_insights` non è valida: usa i campi diretti `views`, `likes.summary(true)`, `comments.summary(true)` oppure `fb_reels_total_plays`. |
+| **n8n `=file_url`** | Nome del Query Parameter salvato con `=` davanti (modalità espressione). | Nei nodi HTTP Request scrivi sempre il **nome** del campo come testo fisso (`file_url`), mai `=file_url`. |
+| **Instagram URL error** | Meta non riesce a scaricare media per `/media`. | Verifica con `HEAD` che l'URL sia pubblico HTTPS diretto al file (`200 OK`, `video/mp4` per Reels o `image/jpeg` per foto). |
