@@ -1,20 +1,20 @@
 {
   "meta": {
     "title": "Statistiche Social Publishing & Organic Analytics (Modulo 16)",
-    "generated_at": "2026-12-29T22:27:36+01:00",
+    "generated_at": "2026-12-30T17:49:48+01:00",
     "source": "static_json (export_social_report.py)",
     "graph_api_version": "v27.0",
     "ig_username": "ferrantellichristian",
     "fb_page_name": "Labradoors"
   },
   "summary": {
-    "ig_views": 18,
-    "ig_reach": 0,
-    "ig_interactions": 0,
-    "fb_views": 4,
-    "fb_likes": 0,
-    "fb_comments": 0,
-    "total_views": 22
+    "ig_views": 171,
+    "ig_reach": 134,
+    "ig_interactions": 2,
+    "fb_views": 14,
+    "fb_likes": 1,
+    "fb_comments": null,
+    "total_views": 185
   },
   "instagram": {
     "username": "ferrantellichristian",
@@ -24,14 +24,14 @@
       "timestamp": "2026-12-29T21:01:27+0000",
       "permalink": "https://www.instagram.com/reel/Dhi_oCjThY8/",
       "caption": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"? Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-      "views": 18,
-      "reach": 0,
-      "likes": 0,
+      "views": 171,
+      "reach": 134,
+      "likes": 1,
       "comments": 0,
-      "shares": 0,
+      "shares": 1,
       "saved": 0,
-      "total_interactions": 0,
-      "engagement_rate_pct": null
+      "total_interactions": 2,
+      "engagement_rate_pct": 1.49
     },
     "posts": [
       {
@@ -40,14 +40,14 @@
         "timestamp": "2026-12-29T21:01:27+0000",
         "permalink": "https://www.instagram.com/reel/Dhi_oCjThY8/",
         "caption": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"? Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-        "views": 18,
-        "reach": 0,
-        "likes": 0,
+        "views": 171,
+        "reach": 134,
+        "likes": 1,
         "comments": 0,
-        "shares": 0,
+        "shares": 1,
         "saved": 0,
-        "total_interactions": 0,
-        "engagement_rate_pct": null
+        "total_interactions": 2,
+        "engagement_rate_pct": 1.49
       }
     ]
   },
@@ -55,23 +55,33 @@
     "page_name": "Labradoors",
     "page_id": "540894953024301",
     "latest": {
-      "id": "1566724891955759",
-      "created_time": "2026-12-29T21:01:38+0000",
+      "id": "1141486505556844",
+      "created_time": "2026-12-30T16:33:54+0000",
       "length_sec": 10.026,
-      "permalink": "https://www.facebook.com/reel/1566724891955759/",
+      "permalink": "https://www.facebook.com/reel/1141486505556844/",
       "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-      "views": 4,
-      "likes": 0,
-      "comments": 0
+      "views": 14,
+      "likes": 1,
+      "comments": null
     },
     "posts": [
+      {
+        "id": "1141486505556844",
+        "created_time": "2026-12-30T16:33:54+0000",
+        "length_sec": 10.026,
+        "permalink": "https://www.facebook.com/reel/1141486505556844/",
+        "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
+        "views": 14,
+        "likes": 1,
+        "comments": null
+      },
       {
         "id": "1566724891955759",
         "created_time": "2026-12-29T21:01:38+0000",
         "length_sec": 10.026,
         "permalink": "https://www.facebook.com/reel/1566724891955759/",
         "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-        "views": 4,
+        "views": 12,
         "likes": 0,
         "comments": 0
       },
@@ -81,7 +91,7 @@
         "length_sec": 10.026,
         "permalink": "https://www.facebook.com/reel/1198161396151833/",
         "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-        "views": 6,
+        "views": 7,
         "likes": 0,
         "comments": 0
       }

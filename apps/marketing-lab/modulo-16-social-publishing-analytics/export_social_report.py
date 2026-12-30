@@ -88,28 +88,47 @@ def main() -> None:
             "engagement_rate_pct": round((interactions / reach) * 100, 2) if reach > 0 else None,
         })
 
-    # 2. Facebook Video/Reel più recenti
+    # 2. Facebook Video/Reel più recenti (gestisce separatamente likes e comments per evitare #200)
     fb_vids_res = graph_get(
         f"{PAGE_ID}/videos",
         {
-            "fields": "id,description,created_time,length,views,permalink_url,likes.summary(true),comments.summary(true)",
+            "fields": "id,description,created_time,length,views,permalink_url",
             "limit": 5,
         },
     )
     fb_posts = []
     for v in fb_vids_res.get("data", []):
+        vid = v.get("id")
         plink = v.get("permalink_url") or ""
         if plink.startswith("/"):
             plink = f"https://www.facebook.com{plink}"
+
+        likes_res = graph_get(f"{vid}/likes", {"summary": "true"})
+        likes_count = int(((likes_res.get("summary") or {}).get("total_count", 0)))
+
+        comments_res = graph_get(f"{vid}/comments", {"summary": "true"})
+        if "error" in comments_res:
+            comments_count = None  # richiede pages_read_user_content
+        else:
+            comments_count = int(((comments_res.get("summary") or {}).get("total_count", 0)))
+
+        plays_res = graph_get(f"{vid}/video_insights", {"metric": "fb_reels_total_plays"})
+        plays_data = plays_res.get("data") or []
+        reels_plays = (
+            int((plays_data[0].get("values") or [{}])[0].get("value", 0))
+            if plays_data
+            else int(v.get("views", 0))
+        )
+
         fb_posts.append({
-            "id": v.get("id"),
+            "id": vid,
             "created_time": v.get("created_time"),
             "length_sec": v.get("length"),
             "permalink": plink,
             "description": v.get("description"),
-            "views": int(v.get("views", 0)),
-            "likes": int(((v.get("likes") or {}).get("summary") or {}).get("total_count", 0)),
-            "comments": int(((v.get("comments") or {}).get("summary") or {}).get("total_count", 0)),
+            "views": max(int(v.get("views", 0)), reels_plays),
+            "likes": likes_count,
+            "comments": comments_count,
         })
 
     latest_ig = ig_posts[0] if ig_posts else {}
@@ -130,7 +149,7 @@ def main() -> None:
             "ig_interactions": int(latest_ig.get("total_interactions", 0)),
             "fb_views": int(latest_fb.get("views", 0)),
             "fb_likes": int(latest_fb.get("likes", 0)),
-            "fb_comments": int(latest_fb.get("comments", 0)),
+            "fb_comments": latest_fb.get("comments"),
             "total_views": int(latest_ig.get("views", 0)) + int(latest_fb.get("views", 0)),
         },
         "instagram": {

@@ -458,7 +458,7 @@
         { k: "Totale Views", v: s.total_views ?? 0, h: "IG + FB combinati" },
         { k: "IG Views", v: s.ig_views ?? ig.views ?? 0, h: `Reach: ${s.ig_reach ?? ig.reach ?? 0}` },
         { k: "IG Interazioni", v: s.ig_interactions ?? ig.total_interactions ?? 0, h: ig.engagement_rate_pct != null ? `ER: ${ig.engagement_rate_pct}%` : "ER: n/d (reach 0)" },
-        { k: "FB Views", v: s.fb_views ?? fb.views ?? 0, h: `Like: ${s.fb_likes ?? fb.likes ?? 0} · Comm: ${s.fb_comments ?? fb.comments ?? 0}` },
+        { k: "FB Views", v: s.fb_views ?? fb.views ?? 0, h: `Like: ${s.fb_likes ?? fb.likes ?? 0} · Comm: ${(s.fb_comments ?? fb.comments) == null ? "n/d" : (s.fb_comments ?? fb.comments)}` },
       ].map((c) => `
         <div class="kpi">
           <div class="k">${esc(c.k)}</div>
