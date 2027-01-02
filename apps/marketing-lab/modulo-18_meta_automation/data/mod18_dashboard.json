@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T02:56:05.258+01:00",
+  "generated_at": "2027-01-02T03:09:59.764+01:00",
   "counts": {
     "DRAFT": 1,
     "EDITING": 0,
@@ -11,34 +11,118 @@
   "total_posts": 9,
   "to_publish_count": 6,
   "published_count": 1,
-  "total_views": 0,
-  "total_reach": 0,
-  "total_interactions": 3,
+  "total_views": 461,
+  "total_reach": 419,
+  "total_interactions": 4,
   "audience": {
     "ig": {
-      "followers_total": 115,
-      "followers_delta": 32,
-      "peak_hours_rome": "12:00, 18:00, 21:00",
-      "top_cities": "Torino, Piemonte (34) · Chieri, Piemonte (26) · Milano, Lombardia (14) · Roma, Lazio (11) · Asti, Piemonte (7)",
-      "top_age_gender": "25-34 M (31) · 35-44 M (26) · 25-34 F (22) · 35-44 F (18) · 18-24 M (10)",
-      "audit_id": "AUD_IG_SIM_20270102"
+      "followers_total": 83,
+      "followers_delta": -32,
+      "peak_hours_rome": "",
+      "top_cities": "",
+      "top_age_gender": "",
+      "audit_id": "AUD_IG_1798855670714"
     },
     "fb": {
       "followers_total": 2756,
       "followers_delta": 0,
       "peak_hours_rome": "",
-      "top_cities": "Chieri, Piemonte (222) | Torino, Piemonte (169) | Roma, Lazio (79) | Riva presso Chieri, Piemonte (79) | Milano, Lombardia (34)",
-      "top_countries": "IT (2267) | RO (96) | ES (27) | BR (26) | DE (25)",
-      "audit_id": "AUD_FB_1798681617494"
+      "top_cities": "Chieri, Piemonte (222) | Torino, Piemonte (170) | Roma, Lazio (79) | Riva presso Chieri, Piemonte (79) | Napoli, Campania (34)",
+      "top_countries": "IT (2265) | RO (97) | ES (27) | BR (26) | DE (25)",
+      "audit_id": "AUD_FB_1798855670714"
     }
   },
+  "audience_history": {
+    "ig": [
+      {
+        "audit_id": "AUD_IG_1798681133010",
+        "collected_at": "2026-12-31T02:38:53+01:00",
+        "ts": 1798681133000,
+        "followers": 83,
+        "delta": 0,
+        "simulated": false
+      },
+      {
+        "audit_id": "AUD_IG_1798681617494",
+        "collected_at": "2026-12-31T02:46:57+01:00",
+        "ts": 1798681617000,
+        "followers": 83,
+        "delta": 0,
+        "simulated": false
+      },
+      {
+        "audit_id": "AUD_IG_SIM_20270102",
+        "collected_at": "2027-01-02T02:20:00+01:00",
+        "ts": 1798852800000,
+        "followers": 115,
+        "delta": 32,
+        "simulated": true
+      },
+      {
+        "audit_id": "AUD_IG_1798855670714",
+        "collected_at": "2027-01-02T03:07:50.708+01:00",
+        "ts": 1798855670708,
+        "followers": 83,
+        "delta": -32,
+        "simulated": false
+      }
+    ],
+    "fb": [
+      {
+        "audit_id": "AUD_FB_1798681133010",
+        "collected_at": "2026-12-31T02:38:53+01:00",
+        "ts": 1798681133000,
+        "followers": 2756,
+        "delta": 0,
+        "simulated": false
+      },
+      {
+        "audit_id": "AUD_FB_1798681617494",
+        "collected_at": "2026-12-31T02:46:57+01:00",
+        "ts": 1798681617000,
+        "followers": 2756,
+        "delta": 0,
+        "simulated": false
+      },
+      {
+        "audit_id": "AUD_FB_1798855670714",
+        "collected_at": "2027-01-02T03:07:50.708+01:00",
+        "ts": 1798855670708,
+        "followers": 2756,
+        "delta": 0,
+        "simulated": false
+      }
+    ]
+  },
+  "post_follower_impact": [
+    {
+      "post_id": "POST_MOD16_BUONADIETA",
+      "channel": "BOTH",
+      "format": "REEL",
+      "publish_at": "2026-12-29T22:01:27+01:00",
+      "ig": {
+        "before": 83,
+        "after": 83,
+        "delta": 0,
+        "from_date": "2026-12-31T02:38:53+01:00",
+        "to_date": "2027-01-02T03:07:50.708+01:00"
+      },
+      "fb": {
+        "before": 2756,
+        "after": 2756,
+        "delta": 0,
+        "from_date": "2026-12-31T02:38:53+01:00",
+        "to_date": "2027-01-02T03:07:50.708+01:00"
+      }
+    }
+  ],
   "posts": [
     {
       "post_id": "POST_22",
       "status": "APPROVED",
       "channel": "—",
       "format": "—",
-      "publish_at": "",
+      "publish_at": "2026-12-31T00:06:50.427+01:00",
       "pillar": "",
       "hook_type": "",
       "views": 0,
@@ -53,7 +137,7 @@
       "status": "DRAFT",
       "channel": "—",
       "format": "—",
-      "publish_at": "",
+      "publish_at": "2026-12-31T00:31:25.163+01:00",
       "pillar": "",
       "hook_type": "",
       "views": 0,
@@ -68,7 +152,7 @@
       "status": "APPROVED",
       "channel": "—",
       "format": "—",
-      "publish_at": "",
+      "publish_at": "2026-12-31T00:46:32.997+01:00",
       "pillar": "",
       "hook_type": "",
       "views": 0,
@@ -83,7 +167,7 @@
       "status": "APPROVED",
       "channel": "—",
       "format": "—",
-      "publish_at": "",
+      "publish_at": "2026-12-31T00:51:10.036+01:00",
       "pillar": "",
       "hook_type": "",
       "views": 0,
@@ -98,7 +182,7 @@
       "status": "APPROVED",
       "channel": "—",
       "format": "—",
-      "publish_at": "",
+      "publish_at": "2026-12-31T00:54:45.82+01:00",
       "pillar": "",
       "hook_type": "",
       "views": 0,
@@ -113,7 +197,7 @@
       "status": "REJECTED",
       "channel": "—",
       "format": "—",
-      "publish_at": "",
+      "publish_at": "2026-12-31T00:55:49.367+01:00",
       "pillar": "",
       "hook_type": "",
       "views": 0,
@@ -128,7 +212,7 @@
       "status": "APPROVED",
       "channel": "—",
       "format": "—",
-      "publish_at": "",
+      "publish_at": "2026-12-31T01:12:51.016+01:00",
       "pillar": "",
       "hook_type": "",
       "views": 0,
@@ -146,19 +230,19 @@
       "publish_at": "2026-12-29T22:01:27+01:00",
       "pillar": "",
       "hook_type": "",
-      "views": 0,
-      "reach": 0,
-      "interactions": 3,
-      "engagement_rate_pct": null,
-      "ig_views": 0,
-      "fb_views": 0
+      "views": 461,
+      "reach": 419,
+      "interactions": 4,
+      "engagement_rate_pct": 0.95,
+      "ig_views": 199,
+      "fb_views": 262
     },
     {
       "post_id": "POST_39",
       "status": "APPROVED",
       "channel": "BOTH",
       "format": "IMAGE",
-      "publish_at": "",
+      "publish_at": "2026-12-31T03:35:34.856+01:00",
       "pillar": "Ironia",
       "hook_type": "Errore comune",
       "views": 0,
