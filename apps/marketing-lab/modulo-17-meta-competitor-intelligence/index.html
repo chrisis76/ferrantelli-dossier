@@ -206,6 +206,78 @@
       transition: width 0.4s ease;
     }
     .bar-fill.er { background: linear-gradient(90deg, #34d399, #38bdf8); }
+    .bar-fill.freq { background: linear-gradient(90deg, #fbbf24, #fb7185); }
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .editorial-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .editorial-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .editorial-head h3 { font-size: 15px; color: #f8fafc; }
+    .editorial-sub { font-size: 12px; color: var(--muted); }
+    .rhythm-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .rhythm-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warn);
+      border: 1px solid rgba(251, 191, 36, 0.25);
+    }
+    .rhythm-pill.fmt {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+    .editorial-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .topic-chip {
+      font-size: 11.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--ok);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .tag-chip {
+      font-size: 11.5px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(167, 139, 250, 0.12);
+      color: var(--info);
+      border: 1px solid rgba(167, 139, 250, 0.25);
+    }
+    .editorial-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      border-left: 2px solid var(--accent);
+      padding-left: 10px;
+    }
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -407,6 +479,11 @@
           <div class="kpi-val" id="kpiBestEr">—</div>
           <div class="kpi-sub" id="kpiBestErUser">—</div>
         </div>
+        <div class="kpi">
+          <div class="kpi-label">Ritmo Medio</div>
+          <div class="kpi-val" id="kpiAvgFreq">—</div>
+          <div class="kpi-sub" id="kpiTopFreq">Più attivo: —</div>
+        </div>
       </div>
 
       <div class="charts-grid">
@@ -415,8 +492,12 @@
           <div id="chartFollowers"></div>
         </div>
         <div class="chart-box">
-          <h3>Confronto Engagement Rate Stimato (Ultimi 10 Post)</h3>
+          <h3>Confronto Engagement Rate Stimato</h3>
           <div id="chartEr"></div>
+        </div>
+        <div class="chart-box">
+          <h3>Frequenza di Pubblicazione (Post / Giorno)</h3>
+          <div id="chartFreq"></div>
         </div>
       </div>
 
@@ -427,18 +508,29 @@
               <th>Profilo</th>
               <th>Categoria</th>
               <th>Follower</th>
-              <th>Delta</th>
-              <th>Post Totali</th>
+              <th>Post / Giorno</th>
+              <th>Formato Top</th>
               <th>Media Like</th>
               <th>Media Comm.</th>
               <th>ER Stimato</th>
-              <th>Top Post (10 recenti)</th>
+              <th>Top Post (25 recenti)</th>
             </tr>
           </thead>
           <tbody id="competitorTableBody">
             <tr><td colspan="9" style="color:var(--muted);">Caricamento tabella…</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- SEZIONE 2B: RITMO, ARGOMENTI E TAG AI -->
+    <section>
+      <h2>Ritmo Editoriale, Argomenti &amp; Tag Generati (Gemini AI)</h2>
+      <p class="plain-lead" style="font-size:13.5px; color:var(--muted);">
+        Analisi automatica degli ultimi 25 post pubblici per profilo: frequenza giornaliera/settimanale, intervallo medio tra un post e l'altro, formato prevalente, argomenti ricorrenti estratti dalle caption e hashtag strategici generati da Gemini.
+      </p>
+      <div class="editorial-grid" id="editorialGrid">
+        <div style="color:var(--muted); font-size:13px;">Caricamento analisi editoriale…</div>
       </div>
     </section>
 
@@ -541,6 +633,11 @@
       document.getElementById('kpiAvgEr').textContent = fmtPct(sum.avg_engagement_rate || 0);
       document.getElementById('kpiBestEr').textContent = fmtPct(sum.top_er_value || 0);
       document.getElementById('kpiBestErUser').textContent = sum.top_er_username ? `@${sum.top_er_username}` : '—';
+      const avgPpd = Number(sum.avg_posts_per_day || 0);
+      document.getElementById('kpiAvgFreq').textContent = avgPpd ? `${fmtDec(avgPpd)} /g` : '—';
+      document.getElementById('kpiTopFreq').textContent = sum.top_freq_username
+        ? `Più attivo: @${sum.top_freq_username} (${fmtDec(sum.top_freq_value)}/g)`
+        : '—';
 
       // Chart 1: Followers
       const maxFol = Math.max(...comps.map(c => Number(c.followers_count || 0)), 1);
@@ -570,32 +667,86 @@
             </div>`;
         }).join('');
 
+      // Chart 3: Frequency
+      const maxFreq = Math.max(...comps.map(c => Number(c.posts_per_day || 0)), 0.1);
+      document.getElementById('chartFreq').innerHTML = comps
+        .slice()
+        .sort((a, b) => Number(b.posts_per_day || 0) - Number(a.posts_per_day || 0))
+        .map(c => {
+          const ppd = Number(c.posts_per_day || 0);
+          const ppw = Number(c.posts_per_week || 0);
+          const pct = Math.max(4, Math.round((ppd / maxFreq) * 100));
+          return `
+            <div class="bar-row">
+              <div class="bar-head"><strong>@${c.username}</strong><span>${fmtDec(ppd)} post/g (${fmtDec(ppw)}/sett)</span></div>
+              <div class="bar-track"><div class="bar-fill freq" style="width:${pct}%"></div></div>
+            </div>`;
+        }).join('');
+
       // Table
       const tbody = document.getElementById('competitorTableBody');
       if (!comps.length) {
         tbody.innerHTML = '<tr><td colspan="9" style="color:var(--muted);">Nessun competitor disponibile nello storico.</td></tr>';
+        document.getElementById('editorialGrid').innerHTML = '<div style="color:var(--muted);">Nessun dato disponibile.</div>';
         return;
       }
       tbody.innerHTML = comps.map(c => {
-        const delta = Number(c.followers_delta || 0);
-        const deltaHtml = delta > 0
-          ? `<span style="color:var(--ok);">+${fmtInt(delta)}</span>`
-          : (delta < 0 ? `<span style="color:var(--rose);">${fmtInt(delta)}</span>` : '<span style="color:var(--muted);">0</span>');
         const linkHtml = c.top_post_permalink
           ? `<a class="ext-link" href="${c.top_post_permalink}" target="_blank" rel="noopener noreferrer">${fmtInt(c.top_post_likes)} like ↗</a>`
           : `${fmtInt(c.top_post_likes)} like`;
+        const ppd = Number(c.posts_per_day || 0);
+        const hrs = Number(c.avg_hours_between_posts || 0);
         return `
           <tr>
             <td><strong>@${c.username}</strong><br><span style="font-size:11px;color:var(--muted);">${c.name || ''}</span></td>
             <td><span class="tag">${c.category || 'Benchmark'}</span></td>
             <td><strong>${fmtInt(c.followers_count)}</strong></td>
-            <td>${deltaHtml}</td>
-            <td>${fmtInt(c.media_count)}</td>
+            <td><strong>${ppd ? fmtDec(ppd) : '—'}</strong><br><span style="font-size:11px;color:var(--muted);">${hrs ? `ogni ${fmtDec(hrs)}h` : ''}</span></td>
+            <td>${c.top_format || '—'}</td>
             <td>${fmtDec(c.avg_likes)}</td>
             <td>${fmtDec(c.avg_comments)}</td>
             <td><strong style="color:var(--ok);">${fmtPct(c.engagement_rate_est)}</strong></td>
             <td>${linkHtml}</td>
           </tr>`;
+      }).join('');
+
+      // Editorial cards (Topics & Tags)
+      document.getElementById('editorialGrid').innerHTML = comps.map(c => {
+        const topics = Array.isArray(c.topics) ? c.topics : String(c.topics || '').split('·').map(s => s.trim()).filter(Boolean);
+        const tags = Array.isArray(c.generated_tags) ? c.generated_tags : String(c.generated_tags || '').split(/\s+/).map(s => s.trim()).filter(Boolean);
+        const topicsHtml = topics.length
+          ? topics.map(t => `<span class="topic-chip">${t}</span>`).join('')
+          : '<span style="font-size:12px;color:var(--muted);">In attesa di analisi AI</span>';
+        const tagsHtml = tags.length
+          ? tags.map(t => `<span class="tag-chip">${t}</span>`).join('')
+          : '<span style="font-size:12px;color:var(--muted);">Nessun tag</span>';
+        const noteHtml = c.editorial_note ? `<p class="editorial-note">${c.editorial_note}</p>` : '';
+        const peakPill = c.peak_hour_rome && c.peak_hour_rome !== '—' ? `<span class="rhythm-pill fmt">Picco ${c.peak_hour_rome}</span>` : '';
+        return `
+          <article class="editorial-card">
+            <div class="editorial-head">
+              <div>
+                <h3>@${c.username}</h3>
+                <div class="editorial-sub">${c.name || ''} · ${c.category || 'Benchmark'}</div>
+              </div>
+              <span class="tag">${fmtDec(c.posts_per_week || 0)} post/sett</span>
+            </div>
+            <div class="rhythm-pills">
+              <span class="rhythm-pill">${fmtDec(c.posts_per_day || 0)} post/giorno</span>
+              <span class="rhythm-pill">Ogni ${fmtDec(c.avg_hours_between_posts || 0)} ore</span>
+              <span class="rhythm-pill fmt">${c.top_format || '—'}</span>
+              ${peakPill}
+            </div>
+            ${noteHtml}
+            <div>
+              <div class="editorial-label">Argomenti ricorrenti (ultimi 25 post)</div>
+              <div class="chip-list">${topicsHtml}</div>
+            </div>
+            <div>
+              <div class="editorial-label">Tag strategici generati da Gemini AI</div>
+              <div class="chip-list">${tagsHtml}</div>
+            </div>
+          </article>`;
       }).join('');
     }
 

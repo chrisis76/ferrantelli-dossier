@@ -1,21 +1,24 @@
 {
-  "source": "Instagram Business Discovery API v27.0 (snapshot statico)",
-  "generated_at": "2027-01-02T03:24:34+01:00",
+  "source": "Instagram Business Discovery API v27.0 + Gemini AI (snapshot statico)",
+  "generated_at": "2027-01-02T03:33:16+01:00",
   "timezone": "Europe/Rome",
-  "sample_window": "Ultimi 10 post pubblici per profilo",
+  "sample_window": "Ultimi 25 post pubblici per profilo",
   "summary": {
     "competitors_tracked": 3,
-    "total_followers_pool": 11651059,
-    "avg_engagement_rate": 0.00373,
+    "total_followers_pool": 11651057,
+    "avg_engagement_rate": 0.00469,
+    "avg_posts_per_day": 3.08,
     "top_er_username": "will_ita",
-    "top_er_value": 0.00878,
+    "top_er_value": 0.01062,
     "top_followers_username": "giallozafferano",
-    "top_followers_value": 5415613
+    "top_followers_value": 5415613,
+    "top_freq_username": "giallozafferano",
+    "top_freq_value": 4.82
   },
   "competitors": [
     {
       "snapshot_id": "COMP_giallozafferano_20270102",
-      "collected_at": "2027-01-02T03:24:34+01:00",
+      "collected_at": "2027-01-02T03:33:16+01:00",
       "username": "giallozafferano",
       "name": "GialloZafferano",
       "category": "Food & Media",
@@ -23,87 +26,184 @@
       "followers_count": 5415613,
       "followers_delta": 0,
       "media_count": 16049,
-      "sample_posts": 10,
-      "avg_likes": 3117.0,
-      "avg_comments": 46.4,
-      "engagement_rate_est": 0.00058,
-      "top_post_likes": 6544,
+      "sample_posts": 25,
+      "span_days": 5.2,
+      "avg_likes": 5186.4,
+      "avg_comments": 75.7,
+      "engagement_rate_est": 0.00097,
+      "top_post_likes": 19516,
       "top_post_type": "VIDEO",
-      "top_post_permalink": "https://www.instagram.com/reel/DhqSh_fh4Vi/",
+      "top_post_permalink": "https://www.instagram.com/reel/Dhf_TSwBcQl/",
+      "posts_per_day": 4.82,
+      "posts_per_week": 33.7,
+      "avg_hours_between_posts": 5.2,
+      "peak_hour_rome": "13:00–14:00",
+      "top_format": "Reel/Video 92%",
       "format_mix": {
-        "VIDEO": 10
-      }
+        "VIDEO": 23,
+        "CAROUSEL_ALBUM": 2
+      },
+      "existing_hashtags": [
+        "#giallozafferano",
+        "#foodvibes",
+        "#capodanno",
+        "#ricetta",
+        "#facile",
+        "#primipiatti"
+      ],
+      "topics": [
+        "Ricette delle feste",
+        "Tradizione regionale italiana",
+        "Menù di Capodanno",
+        "Collaborazioni con creator",
+        "Comfort food casalingo"
+      ],
+      "generated_tags": [
+        "#giallozafferano",
+        "#ricettedinatale",
+        "#capodanno2024",
+        "#cucinaitaliana",
+        "#ricettefacili",
+        "#foodbloggeritaliani",
+        "#tradizioneincucina",
+        "#cenonecapodanno"
+      ],
+      "editorial_note": "Focus su stagionalità e tradizione, con un mix di ricette classiche e rivisitazioni moderne presentate da creator e chef famosi."
     },
     {
       "snapshot_id": "COMP_will_ita_20270102",
-      "collected_at": "2027-01-02T03:24:34+01:00",
+      "collected_at": "2027-01-02T03:33:16+01:00",
       "username": "will_ita",
       "name": "WILL",
       "category": "News & Divulgazione",
       "notes": "Benchmark italiano info-tainment & caroselli",
-      "followers_count": 1965338,
+      "followers_count": 1965339,
       "followers_delta": 0,
       "media_count": 7183,
-      "sample_posts": 10,
-      "avg_likes": 16914.1,
-      "avg_comments": 350.2,
-      "engagement_rate_est": 0.00878,
-      "top_post_likes": 63633,
+      "sample_posts": 25,
+      "span_days": 11.6,
+      "avg_likes": 20563.0,
+      "avg_comments": 309.8,
+      "engagement_rate_est": 0.01062,
+      "top_post_likes": 100968,
       "top_post_type": "CAROUSEL_ALBUM",
-      "top_post_permalink": "https://www.instagram.com/p/DhoDFYkFgM2/",
+      "top_post_permalink": "https://www.instagram.com/p/DhUuSnWiPP2/",
+      "posts_per_day": 2.15,
+      "posts_per_week": 15.0,
+      "avg_hours_between_posts": 11.6,
+      "peak_hour_rome": "09:00–10:00",
+      "top_format": "Carosello 56%",
       "format_mix": {
-        "IMAGE": 4,
-        "CAROUSEL_ALBUM": 4,
-        "VIDEO": 2
-      }
+        "IMAGE": 8,
+        "CAROUSEL_ALBUM": 14,
+        "VIDEO": 3
+      },
+      "existing_hashtags": [
+        "#fuorisede",
+        "#politiche2027",
+        "#elezioni",
+        "#politica",
+        "#elezionipolitiche",
+        "#buffon"
+      ],
+      "topics": [
+        "Geopolitica internazionale",
+        "Politica italiana",
+        "Economia e società",
+        "Storia e cultura",
+        "Attualità e news"
+      ],
+      "generated_tags": [
+        "#willita",
+        "#geopolitica",
+        "#attualità",
+        "#politicaitaliana",
+        "#divulgazione",
+        "#informazione",
+        "#notizie",
+        "#approfondimento"
+      ],
+      "editorial_note": "Linguaggio chiaro e accessibile che unisce cronaca, approfondimento storico e temi economici con un approccio orientato alla community."
     },
     {
       "snapshot_id": "COMP_geopop_20270102",
-      "collected_at": "2027-01-02T03:24:34+01:00",
+      "collected_at": "2027-01-02T03:33:16+01:00",
       "username": "geopop",
       "name": "Geopop",
       "category": "Scienza & Divulgazione",
       "notes": "Benchmark italiano divulgazione scientifica",
-      "followers_count": 4270108,
+      "followers_count": 4270105,
       "followers_delta": 0,
       "media_count": 6651,
-      "sample_posts": 10,
-      "avg_likes": 7694.5,
-      "avg_comments": 137.3,
-      "engagement_rate_est": 0.00183,
-      "top_post_likes": 14950,
+      "sample_posts": 25,
+      "span_days": 11.0,
+      "avg_likes": 10396.8,
+      "avg_comments": 182.7,
+      "engagement_rate_est": 0.00248,
+      "top_post_likes": 31685,
       "top_post_type": "CAROUSEL_ALBUM",
-      "top_post_permalink": "https://www.instagram.com/p/DhilZ-hDvFq/",
+      "top_post_permalink": "https://www.instagram.com/p/DhfNGZFlb6R/",
+      "posts_per_day": 2.27,
+      "posts_per_week": 15.9,
+      "avg_hours_between_posts": 11.0,
+      "peak_hour_rome": "20:00–21:00",
+      "top_format": "Reel/Video 56%",
       "format_mix": {
-        "CAROUSEL_ALBUM": 4,
-        "VIDEO": 6
-      }
+        "CAROUSEL_ALBUM": 10,
+        "VIDEO": 14,
+        "IMAGE": 1
+      },
+      "existing_hashtags": [
+        "#adv",
+        "#erionweee"
+      ],
+      "topics": [
+        "Scienza del quotidiano",
+        "Geopolitica e attualità",
+        "Salute e biologia",
+        "Curiosità scientifiche",
+        "Educazione finanziaria"
+      ],
+      "generated_tags": [
+        "#geopop",
+        "#divulgazionescientifica",
+        "#scienza",
+        "#curiosità",
+        "#geopolitica",
+        "#impararesocial",
+        "#scienzadituttiigiorni",
+        "#cultura"
+      ],
+      "editorial_note": "Stile divulgativo pop che unisce rigore scientifico e attualità, usando un linguaggio accessibile e ganci narrativi quotidiani."
     }
   ],
   "history": [
     {
       "snapshot_id": "COMP_giallozafferano_20270102",
-      "collected_at": "2027-01-02T03:24:34+01:00",
+      "collected_at": "2027-01-02T03:33:16+01:00",
       "username": "giallozafferano",
       "followers_count": 5415613,
       "followers_delta": 0,
-      "engagement_rate_est": 0.00058
+      "engagement_rate_est": 0.00097,
+      "posts_per_day": 4.82
     },
     {
       "snapshot_id": "COMP_will_ita_20270102",
-      "collected_at": "2027-01-02T03:24:34+01:00",
+      "collected_at": "2027-01-02T03:33:16+01:00",
       "username": "will_ita",
-      "followers_count": 1965338,
+      "followers_count": 1965339,
       "followers_delta": 0,
-      "engagement_rate_est": 0.00878
+      "engagement_rate_est": 0.01062,
+      "posts_per_day": 2.15
     },
     {
       "snapshot_id": "COMP_geopop_20270102",
-      "collected_at": "2027-01-02T03:24:34+01:00",
+      "collected_at": "2027-01-02T03:33:16+01:00",
       "username": "geopop",
-      "followers_count": 4270108,
+      "followers_count": 4270105,
       "followers_delta": 0,
-      "engagement_rate_est": 0.00183
+      "engagement_rate_est": 0.00248,
+      "posts_per_day": 2.27
     }
   ]
 }
