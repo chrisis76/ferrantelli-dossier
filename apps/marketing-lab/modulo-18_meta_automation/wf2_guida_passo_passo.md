@@ -111,3 +111,15 @@ Il nodo **`Code`** elabora le risposte per generare 2 righe (una `IG`, una `FB`)
 ## 5. Verifica rapida
 1. **Ramo B:** premi **Execute workflow**; anche senza post in `1_Calendario`, controlla che compaiano subito 2 righe (`IG` e `FB`) in `3_Audience_Audit`.
 2. **Ramo A:** per un test immediato senza pubblicare nulla di nuovo, puoi inserire una riga temporanea in `1_Calendario` con `status = PUBLISHED` e l'ID di un tuo vecchio post IG/FB già online.
+
+
+---
+
+## 6. Aggiornamenti & Fix Applicati in Produzione (`D5vfFLISWEM0MfDI` — 30 nodi, `v27.0`)
+1. **Ramo B anti-duplicazione (`Extract Last Followers`):** inserito tra `Get Previous Audit` e `IG Profile (GET)` in modalità `runOnceForAllItems`; tutti i 7 nodi HTTP del Ramo B usano `$('Parse Config').first().json`.
+2. **Allineamento colonne `2_Metrics_Log`:** rinominate `saves` → `saved` e `clicks` → `post_clicks` su entrambe le piattaforme.
+3. **Supporto multi-post:** `Normalize Post Metrics (IG)` e `(FB)` impostati in modalità `runOnceForEachItem` con `.item.json`.
+4. **Timezone & percentuali:** `collected_at = $now.setZone('Europe/Rome').toISO()` (ora solare/legale automatica) e `safePct` in scala decimale `0–1` (`toFixed(4)`).
+5. **Fix metriche Reel `v27.0` (sbloccate `461` views reali):**
+   - `IG Media Insights (GET)` aggiornato a `v27.0` con le 7 metriche valide sui Reel (`views,reach,likes,comments,shares,saved,total_interactions`, rimuovendo `profile_visits,follows` che invalidavano la chiamata).
+   - `FB Video Insights (GET)` aggiornato a `v27.0` includendo `fb_reels_total_plays` mappata su `views` in `Normalize Post Metrics (FB)`.

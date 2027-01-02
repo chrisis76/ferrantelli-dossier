@@ -68,3 +68,14 @@ A destra dei nodi Meta (o dopo un nodo `Merge`), aggiungi **`Google Sheets` → 
 - Prevedere nel database `1_Calendario` una colonna dedicata (es. `external_link`) oppure gestire `format = LINK`.
 - **Facebook:** usa il parametro `link` nativo di Graph API.
 - **Instagram:** usare media + testo con rimando al link in bio (o sticker link nelle Storie).
+
+
+---
+
+## 8. Versione Finale Implementata in n8n (`ydpWFk23p9vMXDdL` — 25 nodi, `v27.0`)
+- **ID reali & versione API:** sostituiti tutti i placeholder con `540894953024301` (*Labradoors*), `17841476275229230` (*`@ferrantellichristian`*) e `/v27.0/` con credenziale `Meta Page Token`.
+- **Filtro temporale intelligente:** legge le righe `status = SCHEDULED`, applica `Filter Due Posts (publish_at <= now)` (non salta mai nessun post anche dopo riavvii) e include `Schedule (15 min)` in standby accanto al `Manual Trigger`.
+- **Supporto `BOTH` parallelo e multi-formato:**
+  - **Facebook (`Switch FB Format`):** `VIDEO/REEL` (`graph-video.facebook.com/v27.0/540894953024301/videos`), `IMAGE` (`/photos`), `LINK` (`/feed` con `link = external_link`), `TEXT` (`/feed`).
+  - **Instagram (`IG Is Reel`):** `REEL` con ciclo di polling (`Wait 20s` → `status_code` → `FINISHED` / `ERROR` o `EXPIRED` → `Stop and Error` dinamico) e `IMAGE` (`/media` → `/media_publish`).
+- **Sicurezza attiva:** workflow `active=False` e tutti gli **11 nodi HTTP e Update Sheets** mantenuti **`disabled: true`** fino al go-live.

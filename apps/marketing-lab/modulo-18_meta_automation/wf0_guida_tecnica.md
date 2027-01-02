@@ -99,3 +99,12 @@ Titolo: {{ JSON.parse($('Message a model').item.json.content.parts[0].text).tito
 ~~~text
 Aggiornamento completato: {{ $('Telegram Trigger').item.json.callback_query.data.split('|')[1] }} è ora {{ $('Telegram Trigger').item.json.callback_query.data.startsWith('APPROVE') ? 'APPROVED' : 'REJECTED' }}.
 ~~~
+
+
+---
+
+## Aggiornamento Finale Implementato (`KtLggnWIUyH8ZjQ0` — 39 nodi, `active=True`)
+- **Intake Multi-Formato:** legge `0_Config` e classifica automaticamente `PHOTO`, `VIDEO <= 20 MB`, `VIDEO_TOO_LARGE` (avviso limite 20 MB), `URL` (con conversione GitHub `/blob/` → `raw` e distinzione `IMAGE` / `REEL` / `LINK` in `external_link`) e `TEXT`.
+- **Upload automatico su GitHub Media:** i file `PHOTO` e `VIDEO <= 20 MB` scaricati da Telegram vengono caricati su `chrisis76/marketinglab-media` (credenziale `GitHub account (chrisis76)`) generando l'URL `raw.githubusercontent.com`.
+- **3 Varianti Gemini + Modifica manuale in chat (`✏️ Modifica testo/tag`):** al clic imposta `status = EDITING`; il messaggio successivo aggiorna `caption_final` (e `tags` se l'ultima riga inizia con `#`) senza creare un nuovo post.
+- **Smart Schedule consigliato da `3_Audience_Audit`:** dopo `1️⃣/2️⃣/3️⃣` o dopo modifica manuale, propone **`⚡ Pubblica subito`**, **`🤖 Momenti migliori (per social)`** (con split automatico su `POST_XX` per FB e `POST_XX_IG` per IG), **`⭐ Consigliato`** e **`🕒 Alternativa`**, salvando `publish_at` e `status = SCHEDULED`.
