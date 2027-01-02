@@ -1,0 +1,109 @@
+{
+  "source": "Instagram Business Discovery API v27.0 (snapshot statico)",
+  "generated_at": "2027-01-02T03:24:34+01:00",
+  "timezone": "Europe/Rome",
+  "sample_window": "Ultimi 10 post pubblici per profilo",
+  "summary": {
+    "competitors_tracked": 3,
+    "total_followers_pool": 11651059,
+    "avg_engagement_rate": 0.00373,
+    "top_er_username": "will_ita",
+    "top_er_value": 0.00878,
+    "top_followers_username": "giallozafferano",
+    "top_followers_value": 5415613
+  },
+  "competitors": [
+    {
+      "snapshot_id": "COMP_giallozafferano_20270102",
+      "collected_at": "2027-01-02T03:24:34+01:00",
+      "username": "giallozafferano",
+      "name": "GialloZafferano",
+      "category": "Food & Media",
+      "notes": "Benchmark italiano food / video ricette",
+      "followers_count": 5415613,
+      "followers_delta": 0,
+      "media_count": 16049,
+      "sample_posts": 10,
+      "avg_likes": 3117.0,
+      "avg_comments": 46.4,
+      "engagement_rate_est": 0.00058,
+      "top_post_likes": 6544,
+      "top_post_type": "VIDEO",
+      "top_post_permalink": "https://www.instagram.com/reel/DhqSh_fh4Vi/",
+      "format_mix": {
+        "VIDEO": 10
+      }
+    },
+    {
+      "snapshot_id": "COMP_will_ita_20270102",
+      "collected_at": "2027-01-02T03:24:34+01:00",
+      "username": "will_ita",
+      "name": "WILL",
+      "category": "News & Divulgazione",
+      "notes": "Benchmark italiano info-tainment & caroselli",
+      "followers_count": 1965338,
+      "followers_delta": 0,
+      "media_count": 7183,
+      "sample_posts": 10,
+      "avg_likes": 16914.1,
+      "avg_comments": 350.2,
+      "engagement_rate_est": 0.00878,
+      "top_post_likes": 63633,
+      "top_post_type": "CAROUSEL_ALBUM",
+      "top_post_permalink": "https://www.instagram.com/p/DhoDFYkFgM2/",
+      "format_mix": {
+        "IMAGE": 4,
+        "CAROUSEL_ALBUM": 4,
+        "VIDEO": 2
+      }
+    },
+    {
+      "snapshot_id": "COMP_geopop_20270102",
+      "collected_at": "2027-01-02T03:24:34+01:00",
+      "username": "geopop",
+      "name": "Geopop",
+      "category": "Scienza & Divulgazione",
+      "notes": "Benchmark italiano divulgazione scientifica",
+      "followers_count": 4270108,
+      "followers_delta": 0,
+      "media_count": 6651,
+      "sample_posts": 10,
+      "avg_likes": 7694.5,
+      "avg_comments": 137.3,
+      "engagement_rate_est": 0.00183,
+      "top_post_likes": 14950,
+      "top_post_type": "CAROUSEL_ALBUM",
+      "top_post_permalink": "https://www.instagram.com/p/DhilZ-hDvFq/",
+      "format_mix": {
+        "CAROUSEL_ALBUM": 4,
+        "VIDEO": 6
+      }
+    }
+  ],
+  "history": [
+    {
+      "snapshot_id": "COMP_giallozafferano_20270102",
+      "collected_at": "2027-01-02T03:24:34+01:00",
+      "username": "giallozafferano",
+      "followers_count": 5415613,
+      "followers_delta": 0,
+      "engagement_rate_est": 0.00058
+    },
+    {
+      "snapshot_id": "COMP_will_ita_20270102",
+      "collected_at": "2027-01-02T03:24:34+01:00",
+      "username": "will_ita",
+      "followers_count": 1965338,
+      "followers_delta": 0,
+      "engagement_rate_est": 0.00878
+    },
+    {
+      "snapshot_id": "COMP_geopop_20270102",
+      "collected_at": "2027-01-02T03:24:34+01:00",
+      "username": "geopop",
+      "followers_count": 4270108,
+      "followers_delta": 0,
+      "engagement_rate_est": 0.00183
+    }
+  ]
+}
