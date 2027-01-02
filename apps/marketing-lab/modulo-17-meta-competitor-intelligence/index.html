@@ -278,6 +278,86 @@
       border-left: 2px solid var(--accent);
       padding-left: 10px;
     }
+    .preview-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .preview-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .preview-head h3 { font-size: 14px; color: #f8fafc; }
+    .preview-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .preview-input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      padding: 8px 12px;
+      min-width: 170px;
+      flex: 1 1 180px;
+    }
+    .preview-input:focus { outline: none; border-color: var(--accent); }
+    .preview-input.pin { flex: 0 1 140px; min-width: 120px; }
+    .preview-msg {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+      min-height: 18px;
+    }
+    .preview-msg.ok { color: var(--ok); }
+    .preview-msg.err { color: var(--rose); }
+    .preview-msg.warn { color: var(--warn); }
+    .endpoint-details {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .endpoint-details summary { cursor: pointer; color: var(--accent); }
+    .endpoint-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+      align-items: center;
+    }
+    .session-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--warn);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .btn-remove {
+      background: transparent;
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      color: var(--rose);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-left: 6px;
+    }
+    .btn-remove:hover { background: rgba(251, 113, 133, 0.14); }
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -458,6 +538,31 @@
       </div>
       <div class="stats-meta" id="statsMeta">Caricamento dati in corso…</div>
 
+      <!-- FORM TEST COMPETITOR SOLO SESSIONE -->
+      <div class="preview-box">
+        <div class="preview-head">
+          <h3>Testa un Competitor al volo (Solo Sessione · Non salva su Google Sheets)</h3>
+          <span class="status-pill" id="quotaBadge">Quota protetta: max 10 / giorno</span>
+        </div>
+        <p style="font-size:12.5px; color:var(--muted);">
+          Inserisci uno <code>@username</code> Instagram Business/Creator pubblico e il <strong>PIN</strong> configurato su n8n. Il profilo viene analizzato in tempo reale (25 post + tag Gemini AI), mostrato nei grafici solo per questa sessione e messo in cache giornaliera per non sprecare quota.
+        </p>
+        <form class="preview-form" id="previewForm">
+          <input class="preview-input" id="previewUsername" type="text" placeholder="@username (es. corriere)" autocomplete="off" required>
+          <input class="preview-input pin" id="previewPin" type="password" placeholder="PIN di sicurezza" autocomplete="off" required>
+          <button class="btn btn-primary" id="btnRunPreview" type="submit">+ Analizza (Sessione)</button>
+        </form>
+        <div class="preview-msg" id="previewMsg"></div>
+        <details class="endpoint-details">
+          <summary>Impostazioni endpoint n8n (Locale o Online via ngrok)</summary>
+          <div class="endpoint-row">
+            <input class="preview-input" id="n8nBaseUrl" type="url" placeholder="http://localhost:5678 oppure https://tuo-dominio.ngrok-free.app">
+            <button class="btn" id="btnSaveEndpoint" type="button">Salva endpoint</button>
+          </div>
+          <p style="margin-top:6px;">Salvato solo nel browser locale (<code>localStorage</code>). In locale usa <code>http://localhost:5678</code>; da sito online inserisci il tuo URL pubblico ngrok.</p>
+        </details>
+      </div>
+
       <div class="kpi-grid">
         <div class="kpi">
           <div class="kpi-label">Profili Monitorati</div>
@@ -610,11 +715,71 @@
 
   <script>
     const STATIC_URL = './data/competitor_report.json';
-    const LIVE_WEBHOOK_URL = 'http://localhost:5678/webhook/mod17-competitor-stats';
+    const DEFAULT_N8N_BASE = 'http://localhost:5678';
+    const STORAGE_ENDPOINT_KEY = 'mod17_n8n_base_url';
+    const SESSION_COMPS_KEY = 'mod17_session_competitors';
+
+    let baseReport = null;
+    let currentMode = 'static';
+    let sessionCompetitors = [];
+
+    try {
+      sessionCompetitors = JSON.parse(sessionStorage.getItem(SESSION_COMPS_KEY) || '[]');
+      if (!Array.isArray(sessionCompetitors)) sessionCompetitors = [];
+    } catch (_e) {
+      sessionCompetitors = [];
+    }
+
+    function getN8nBase() {
+      const saved = (localStorage.getItem(STORAGE_ENDPOINT_KEY) || '').trim().replace(/\/+$/, '');
+      return saved || DEFAULT_N8N_BASE;
+    }
+
+    function saveSessionCompetitors() {
+      try { sessionStorage.setItem(SESSION_COMPS_KEY, JSON.stringify(sessionCompetitors)); } catch (_e) {}
+    }
+
+    window.removeSessionCompetitor = function (username) {
+      sessionCompetitors = sessionCompetitors.filter(c => String(c.username).toLowerCase() !== String(username).toLowerCase());
+      saveSessionCompetitors();
+      if (baseReport) renderCombinedReport();
+    };
 
     const fmtInt = (n) => Number(n || 0).toLocaleString('it-IT');
     const fmtDec = (n) => Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const fmtPct = (n) => (Number(n || 0) * 100).toFixed(2).replace('.', ',') + '%';
+
+    function renderCombinedReport() {
+      if (!baseReport) return;
+      const baseList = Array.isArray(baseReport.competitors) ? baseReport.competitors : [];
+      const seen = new Set(baseList.map(c => String(c.username).toLowerCase()));
+      const merged = baseList.concat(sessionCompetitors.filter(c => !seen.has(String(c.username).toLowerCase())));
+
+      const totalFollowers = merged.reduce((s, c) => s + Number(c.followers_count || 0), 0);
+      const avgEr = merged.length ? merged.reduce((s, c) => s + Number(c.engagement_rate_est || 0), 0) / merged.length : 0;
+      const avgPpd = merged.length ? merged.reduce((s, c) => s + Number(c.posts_per_day || 0), 0) / merged.length : 0;
+      const topEr = merged.reduce((b, c) => (!b || Number(c.engagement_rate_est || 0) > Number(b.engagement_rate_est || 0)) ? c : b, null);
+      const topFol = merged.reduce((b, c) => (!b || Number(c.followers_count || 0) > Number(b.followers_count || 0)) ? c : b, null);
+      const topFreq = merged.reduce((b, c) => (!b || Number(c.posts_per_day || 0) > Number(b.posts_per_day || 0)) ? c : b, null);
+
+      const combinedData = {
+        ...baseReport,
+        summary: {
+          competitors_tracked: merged.length,
+          total_followers_pool: totalFollowers,
+          avg_engagement_rate: avgEr,
+          avg_posts_per_day: avgPpd,
+          top_er_username: topEr ? topEr.username : '',
+          top_er_value: topEr ? topEr.engagement_rate_est : 0,
+          top_followers_username: topFol ? topFol.username : '',
+          top_followers_value: topFol ? topFol.followers_count : 0,
+          top_freq_username: topFreq ? topFreq.username : '',
+          top_freq_value: topFreq ? topFreq.posts_per_day : 0,
+        },
+        competitors: merged,
+      };
+      renderReport(combinedData, currentMode);
+    }
 
     function renderReport(data, mode) {
       const comps = Array.isArray(data.competitors) ? data.competitors : [];
@@ -696,9 +861,12 @@
           : `${fmtInt(c.top_post_likes)} like`;
         const ppd = Number(c.posts_per_day || 0);
         const hrs = Number(c.avg_hours_between_posts || 0);
+        const sessionTag = c.session_only
+          ? `<span class="session-badge">Test Sessione</span><button type="button" class="btn-remove" onclick="removeSessionCompetitor('${c.username}')">✕ Rimuovi</button>`
+          : '';
         return `
           <tr>
-            <td><strong>@${c.username}</strong><br><span style="font-size:11px;color:var(--muted);">${c.name || ''}</span></td>
+            <td><strong>@${c.username}</strong>${sessionTag}<br><span style="font-size:11px;color:var(--muted);">${c.name || ''}</span></td>
             <td><span class="tag">${c.category || 'Benchmark'}</span></td>
             <td><strong>${fmtInt(c.followers_count)}</strong></td>
             <td><strong>${ppd ? fmtDec(ppd) : '—'}</strong><br><span style="font-size:11px;color:var(--muted);">${hrs ? `ogni ${fmtDec(hrs)}h` : ''}</span></td>
@@ -722,11 +890,12 @@
           : '<span style="font-size:12px;color:var(--muted);">Nessun tag</span>';
         const noteHtml = c.editorial_note ? `<p class="editorial-note">${c.editorial_note}</p>` : '';
         const peakPill = c.peak_hour_rome && c.peak_hour_rome !== '—' ? `<span class="rhythm-pill fmt">Picco ${c.peak_hour_rome}</span>` : '';
+        const sessionBadge = c.session_only ? `<span class="session-badge">Test Sessione</span>` : '';
         return `
           <article class="editorial-card">
             <div class="editorial-head">
               <div>
-                <h3>@${c.username}</h3>
+                <h3>@${c.username}${sessionBadge}</h3>
                 <div class="editorial-sub">${c.name || ''} · ${c.category || 'Benchmark'}</div>
               </div>
               <span class="tag">${fmtDec(c.posts_per_week || 0)} post/sett</span>
@@ -754,8 +923,9 @@
       try {
         const res = await fetch(STATIC_URL, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        renderReport(data, mode);
+        baseReport = await res.json();
+        currentMode = mode;
+        renderCombinedReport();
       } catch (err) {
         document.getElementById('statsMeta').textContent = 'Impossibile caricare lo snapshot statico (' + err.message + ').';
       }
@@ -766,10 +936,11 @@
       btn.disabled = true;
       btn.textContent = '⏳ Lettura da n8n…';
       try {
-        const res = await fetch(LIVE_WEBHOOK_URL, { cache: 'no-store' });
+        const res = await fetch(`${getN8nBase()}/webhook/mod17-competitor-stats`, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        renderReport(data, 'live');
+        baseReport = await res.json();
+        currentMode = 'live';
+        renderCombinedReport();
       } catch (_err) {
         await loadStatic('fallback');
       } finally {
@@ -777,6 +948,75 @@
         btn.textContent = '↻ Aggiorna da n8n (locale)';
       }
     }
+
+    // Init endpoint field
+    const endpointInput = document.getElementById('n8nBaseUrl');
+    endpointInput.value = getN8nBase();
+    document.getElementById('btnSaveEndpoint').addEventListener('click', () => {
+      const val = endpointInput.value.trim().replace(/\/+$/, '');
+      if (val) localStorage.setItem(STORAGE_ENDPOINT_KEY, val);
+      else localStorage.removeItem(STORAGE_ENDPOINT_KEY);
+      const msg = document.getElementById('previewMsg');
+      msg.className = 'preview-msg ok';
+      msg.textContent = `Endpoint n8n impostato su: ${getN8nBase()}`;
+    });
+
+    // Session-only competitor preview form
+    document.getElementById('previewForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const userEl = document.getElementById('previewUsername');
+      const pinEl = document.getElementById('previewPin');
+      const msgEl = document.getElementById('previewMsg');
+      const quotaEl = document.getElementById('quotaBadge');
+      const btn = document.getElementById('btnRunPreview');
+
+      const username = userEl.value.trim().replace(/^@+/, '').toLowerCase();
+      const pin = pinEl.value.trim();
+      if (!username || !pin) return;
+
+      btn.disabled = true;
+      btn.textContent = '⏳ Analisi Meta + Gemini…';
+      msgEl.className = 'preview-msg';
+      msgEl.textContent = `Interrogazione Business Discovery API + Gemini per @${username}…`;
+
+      try {
+        const res = await fetch(`${getN8nBase()}/webhook/mod17-competitor-preview`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify({ username, pin, with_ai: true }),
+        });
+        const data = await res.json();
+
+        if (typeof data.quota_used === 'number' && typeof data.quota_limit === 'number') {
+          quotaEl.textContent = `Quota oggi: ${data.quota_used} / ${data.quota_limit}`;
+          quotaEl.className = data.quota_used >= data.quota_limit ? 'status-pill warn' : 'status-pill live';
+        }
+
+        if (!res.ok || !data.ok) {
+          msgEl.className = res.status === 429 ? 'preview-msg warn' : 'preview-msg err';
+          msgEl.textContent = data.error || `Errore HTTP ${res.status}`;
+          return;
+        }
+
+        const comp = { ...data.competitor, session_only: true };
+        sessionCompetitors = sessionCompetitors.filter(c => String(c.username).toLowerCase() !== String(comp.username).toLowerCase());
+        sessionCompetitors.push(comp);
+        saveSessionCompetitors();
+        renderCombinedReport();
+
+        msgEl.className = 'preview-msg ok';
+        msgEl.textContent = data.cached
+          ? `✓ @${comp.username} aggiunto alla sessione (risultato da cache giornaliera · nessuna quota scalata).`
+          : `✓ @${comp.username} analizzato e aggiunto alla sessione (non salvato su Google Sheets).`;
+        userEl.value = '';
+      } catch (_err) {
+        msgEl.className = 'preview-msg err';
+        msgEl.textContent = `Impossibile raggiungere n8n su ${getN8nBase()}. Verifica che n8n locale (o il tunnel ngrok) sia attivo.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Analizza (Sessione)';
+      }
+    });
 
     document.getElementById('btnRefreshLive').addEventListener('click', loadLive);
     loadStatic('static');
