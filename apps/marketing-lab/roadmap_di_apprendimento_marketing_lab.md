@@ -7,7 +7,7 @@ Documento di riferimento completo che raccoglie:
 
 ---
 
-## Parte 1 — Cosa abbiamo già costruito (Moduli 01–18)
+## Parte 1 — Cosa abbiamo già costruito (Moduli 01–19)
 
 Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basato su HTML, CSS e JavaScript puro (ospitabile su GitHub Pages e testabile in locale con VS Code + Live Server), integrato con **n8n**, **Google Sheets** e **Google Analytics 4 Data API**.
 
@@ -26,10 +26,11 @@ Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basa
 | **11 - GDPR, CMP & Consent Mode v2** | Banner cookie simulato, 4 segnali Consent Mode v2, Basic vs Advanced Mode e tag `consent_updated` | Attivo | `modulo-11-gdpr-consent-mode/index.html`, `DOC.md`, `metriche-consent-mode.md` |
 | **12 - Automazione Avanzata n8n & GA4** | Storico automatico su Google Sheets, report mensile schedulato (`Schedule Trigger`) e lettura dati reali tramite **GA4 Data API (`getReport`)** | Attivo | `12-automazione-avanzata-n8n-ga4/DOC.md`, `index.html` (copertina) |
 | **14 - Meta Ads Sandbox & MCP Server** | Integrazione **Meta Marketing API** in sandbox (`Campaign` + `Ad Set` in `PAUSED`), server **MCP** (`12 tool`), esploratore endpoint/targeting, dashboard HTML report/explorer, simulatore *What-If* con esportazione `adset_config.json`, storico CSV + alert **Telegram** e workflow demo n8n | Attivo | `modulo-14-meta-sandbox/` (`index.html`, `explore.html`, `simulator.html`, `meta_mcp_server.py`, `DOC.md`), `GUIDA_CAPI_N8N_PRODUZIONE.md` |
-| **15 - Pixel, CAPI, Dati Offline & POS** | Architettura **Pixel vs CAPI**, deduplicazione `event_id`, flusso **Stripe Terminal** (`physical_store`), confronto con **Shopify/Shopline** e specifica di integrazione simulata Form → n8n → CAPI | Documentato / Da integrare | `modulo-15-capi-offline-pos/docs/` (`01-offline-pos-stripe-vs-shopify.md`, `02-pixel-dataset-capi-architettura.md`, `03-lab-form-n8n-simulazione.md`) |
+| **15 - Pixel Opt-in, CAPI v27.0 & GA4 MP** | Tracking parallelo reale a 0 €: consenso condiviso (`shared/consent.js`), Meta Pixel opt-in (`1760443222373617`), **Meta CAPI v27.0** (`Test Events`), **Google GA4 Measurement Protocol** (`mp/collect`), workflow n8n `Modulo15_Meta_GA4_CAPI_Bridge` (hash `SHA-256`, `website` + `physical_store` POS/Stripe), log su `6_CAPI_Log` e verifica deduplicazione `event_id` | Attivo | `modulo-15-meta-pixel/` (`index.html`, `DOC.md`, `01-*.md`, `02-*.md`, `03-*.md`), `shared/consent.js` |
 | **16 - Social Publishing & Organic Analytics** | Pubblicazione reale FB (`Labradoors`) + IG Creator (`@ferrantellichristian`) via Graph API `v27.0`, token permanente (`PAGE`, 13 permessi), script Python, 3 workflow n8n (`Meta_publish_trigger`, `Post Stats Monitor`, `Stats API Webhook GET`) e dashboard HTML live/statica | Attivo | `modulo-16-social-publishing-analytics/` (`index.html`, `modulo_16_implementazione_reale_e_metriche.md`, script `.py`) |
 | **17 - Competitor Intelligence & Benchmark** | Business Discovery API `v27.0` (25 post/profilo) + **Gemini AI** (temi e hashtag) su 3 benchmark IT (`@giallozafferano`, `@will_ita`, `@geopop`), schede `4_Competitor_Target` + `5_Competitor_Storico` (18 col.), **3 workflow n8n** (`Monitor`, `Dashboard Webhook GET`, `Preview Webhook POST` protetto da PIN + tetto 10/giorno + cache), ultimi 10 post con titolo/caption e mappa Build vs Buy | Attivo | `modulo-17-meta-competitor-intelligence/` (`index.html`, `DOC.md`, `data/competitor_report.json`) |
 | **18 - Meta Editorial Automation Pipeline** | Pipeline editoriale end-to-end su n8n (**WF #0 Intake AI multi-formato**, **WF #1 Publisher Auto** protetto in bozza, **WF #2 Analytics Sync** 2 rami), database `MarketingLab_Meta_DB` (4 schede) e upload automatico media su `chrisis76/marketinglab-media` | Attivo | `modulo-18_meta_automation/` (`index.html`, `DOC.md`, `wf0_*.md`, `wf1_*.md`, `wf2_*.md`) |
+| **19 - Osservatorio Paragoni Software (Build vs Buy)** | Confronto aggiornabile tra tutti i 18 moduli del Marketing Lab (0 €/mese) e 14 software SaaS di mercato (**Adspirer**, **Adalysis**, **Metricool**, **Sprout Social**, **Zapier**, **Supermetrics**, **Stape**, **Semrush**, ecc.) con database JSON, report MD e dashboard comparatore testa-a-testa | Attivo | `modulo-19-paragoni_software/` (`index.html`, `DOC.md`, `paragoni_software_report.md`, `data/software_comparisons.json`) |
 
 ### Architettura dati e automazioni attive
 - **Persistenza locale (`localStorage`):**
@@ -81,6 +82,11 @@ Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basa
   - [x] **WF #3 (Report settimanale AI) + WF #3b (Webhook live) + `index.html` completa** (spiegazione semplice + diagrammi SVG con icone sistemi + cruscotto live/statico + grafico timeline follower e tabella impatto post → delta).
   - [ ] **Attivazione finale in produzione (quando pronta):** accendere lo `Schedule` su WF #2 (giornaliero) e WF #3 (lunedì 09:00) e riabilitare i nodi di pubblicazione di WF #1 solo al momento del go-live.
 
+### Dettaglio Modulo 19 — Osservatorio Paragoni Software (Build vs Buy — Gennaio 2027)
+- **Database aggiornabile (`data/software_comparisons.json`):** raccoglie la mappatura dei moduli (`Mod. 01`–`Mod. 18`) e le schede di **14 software SaaS di mercato** (inclusi **Adspirer**, **Adalysis**, **Metricool**, **Meta Business Suite**, **Buffer/Later/PostPickr**, **Sprout Social/Hootsuite**, **Manychat**, **Zapier/Make**, **Supermetrics/Funnel.io**, **Triple Whale/Hyros**, **Stape/Elevar**, **Cookiebot/Iubenda**, **HubSpot/ActiveCampaign**, **Semrush/Ahrefs**).
+- **Dashboard interattiva (`index.html`, 0 tracker, 0 CDN):** KPI economici di risparmio stimato, comparatore diretto **Testa a Testa** (SaaS vs Marketing Lab), filtri per categoria/modulo/ricerca e matrice completa cliccabile Moduli 01–18.
+- **Report analitico (`paragoni_software_report.md` + `DOC.md`):** approfondimento su Adspirer e Adalysis, tabella comparativa completa e procedura per aggiungere nuovi software al JSON.
+
 ### Dettaglio Modulo 15 — Pixel, CAPI, Dati Offline & POS
 - **`docs/01-offline-pos-stripe-vs-shopify.md`:** unificazione della vecchia Offline Conversions API dentro la CAPI verso un unico Dataset, confronto costi/integrazione **Stripe Terminal (POS)** vs **Shopify / Shopline**, panoramica strumenti di terze parti (Stape + sGTM, Elevar, Segment, Tealium, n8n/Zapier, Triple Whale, Hyros, Cometly, LeadJourney, Dreamdata) ed esempio di payload `action_source: "physical_store"`.
 - **`docs/02-pixel-dataset-capi-architettura.md`:** funzionamento tecnico di Meta Pixel e Dataset (`_fbp`, `_fbc`, Advanced Matching), architettura parallela **Pixel (browser) + CAPI (server/n8n)**, deduplicazione tramite `event_id` e `event_name` (finestra ~48 ore), vincoli privacy UE e documentazione ufficiale Google/Meta.
@@ -129,7 +135,7 @@ Evita account falsi o "usa e getta" (spesso bloccati da Google e Meta). Usa inve
 - [x] Collegalo al tuo **Marketing Lab** su GitHub Pages e usa la modalità **Preview (Tag Assistant)**.
 - [x] Configura attivatori e tag per clic, invii form e lettura dei parametri `utm_*` da `window.dataLayer`.
 - [x] Approfondisci la logica del **Consenso GDPR / CMP** (*Consent Mode*).
-- [ ] **[To-do Mod. 15 → Form Mod. 06 / 10 / 11]** Aggiungere allo script del form la generazione di un `event_id` univoco (`lead_${crypto.randomUUID()}`), il mock locale `window.fbqMock()` condizionato al consenso cookie (`consent_marketing`) e la lettura opzionale dei cookie `_fbp` / `_fbc` (vedi `modulo-15-capi-offline-pos/docs/03-lab-form-n8n-simulazione.md`).
+- [x] **[Mod. 15 → Consenso condiviso & Pixel Opt-in]** Creato `apps/marketing-lab/shared/consent.js` (Consent Mode v2 valido per tutto il Marketing Lab) e `modulo-15-meta-pixel/index.html` con generazione `event_id` univoco (`lead_<uuid>` / `pos_<uuid>`), caricamento opt-in del Meta Pixel reale (`1760443222373617`) solo dopo consenso marketing e lettura `_fbp` / `_fbc`.
 
 ### Fase 3 — Piattaforme Ads & Certificazioni Gratuite
 - [ ] **Google Skillshop:** segui i corsi gratuiti su *Google Ads Search*, *Measurement* e *GA4*.
@@ -143,12 +149,12 @@ Evita account falsi o "usa e getta" (spesso bloccati da Google e Meta). Usa inve
   - discrepanze tra i dati della piattaforma Ads e quelli di GA4;
   - fatturazione reale (IVA vs *reverse charge*).
 
-### Fase 5 — Automazione avanzata (n8n + API reali) — **Completata (Dicembre 2026) + To-do Mod. 15**
+### Fase 5 — Automazione avanzata (n8n + API reali) — **Completata (Gennaio 2027)**
 - [x] Aggiungi un ramo parallelo al workflow del Modulo 09 per salvare uno storico mensile su **Google Sheets** (`Marketing Lab - Storico Mod 09`: schede `Storico` + `Riepilogo`).
 - [x] Passa dal *Test URL* al **Production URL** (`/webhook/`) del Webhook n8n e verifica lo **Schedule Trigger** per report periodici automatici (`Europe/Rome`).
 - [x] Leggi dati reali in n8n tramite **GA4 Data API (`getReport`)** e **Admin API** (OAuth2), unendoli ai dati economici in un unico report HTML su **Telegram**.
-- [ ] **[To-do Mod. 15 → n8n Webhook `lead-meta-capi`]** Creare o estendere il workflow di ricezione lead con nodo `IF` (`consent_marketing === true`), nodo `Code` (normalizzazione email/telefono + hash `SHA-256` + `event_time` Unix in secondi + supporto `website` e `physical_store` per Stripe Terminal) e nodo `HTTP Request` in modalità simulazione verso `webhook.site` o Google Sheets.
-- [ ] **[To-do Mod. 15 → Verifica deduplicazione]** Validare la checklist del payload JSON (`event_name`, `event_id` identico tra `fbqMock` e webhook n8n, `em`/`ph` hashati, assenza di token nel client-side); solo con un futuro Business Portfolio e Dataset ID, sostituire l'endpoint di test con `https://graph.facebook.com/v27.0/{DATASET_ID}/events` usando `test_event_code`.
+- [x] **[Mod. 15 → n8n Webhook `lead-meta-capi` REALE]** Creato `Modulo15_Meta_GA4_CAPI_Bridge (POST)` (`WzjQJMYQnxDWahXZ`, attivo): controllo GDPR `IF consent_marketing === true`, hash `SHA-256` pure-JS, invio reale a **Meta CAPI `v27.0`** (`Test Events`, `events_received=1`) e **Google GA4 Measurement Protocol** (`HTTP 204`), supporto `website` e `physical_store` (Stripe Terminal) e log su `6_CAPI_Log`.
+- [x] **[Mod. 15 → Verifica deduplicazione reale]** Validata la checklist a 7 punti (consenso bloccato `GDPR OK`, `event_id` identico Browser/Server, `em`/`ph` SHA-256, zero segreti client-side) su eventi reali ricevuti da Meta Events Manager e GA4.
 
 ---
 

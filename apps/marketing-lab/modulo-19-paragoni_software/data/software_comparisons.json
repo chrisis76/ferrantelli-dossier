@@ -1,0 +1,313 @@
+{
+  "updated_at": "2027-01-02",
+  "currency": "EUR/USD",
+  "lab_monthly_cost_eur": 0,
+  "modules": [
+    { "id": "Mod. 01", "name": "Fondamenta & Tracking", "area": "Tracking & GDPR", "status": "Attivo", "saass": ["Stape / Elevar", "Cookiebot / Iubenda"] },
+    { "id": "Mod. 02", "name": "SEO, GEO & Dati Strutturati", "area": "SEO & Content", "status": "Attivo", "saass": ["Semrush / Ahrefs"] },
+    { "id": "Mod. 03", "name": "Paid Media, UTM & Calcolatori", "area": "PPC & Ads", "status": "Attivo", "saass": ["Adalysis", "Adspirer"] },
+    { "id": "Mod. 04", "name": "Dashboard Read-Only", "area": "BI & Reporting", "status": "Attivo", "saass": ["Supermetrics / Funnel.io"] },
+    { "id": "Mod. 05", "name": "CRM, Email & Automation", "area": "CRM & Automation", "status": "Attivo", "saass": ["HubSpot / ActiveCampaign", "Zapier / Make"] },
+    { "id": "Mod. 06", "name": "Lead, Attribution & Funnel", "area": "CRM & Attribution", "status": "Attivo", "saass": ["Triple Whale / Hyros", "HubSpot / ActiveCampaign", "Zapier / Make"] },
+    { "id": "Mod. 07", "name": "Monetizzazione & AdSense (IVA)", "area": "BI & Reporting", "status": "Attivo", "saass": ["Supermetrics / Funnel.io"] },
+    { "id": "Mod. 08", "name": "Costi Campagne & Operativi (IVA)", "area": "PPC & Ads", "status": "Attivo", "saass": ["Adspirer", "Adalysis", "Supermetrics / Funnel.io", "Triple Whale / Hyros"] },
+    { "id": "Mod. 09", "name": "Report Costi/Ricavi, ROI & n8n", "area": "BI & Reporting", "status": "Attivo", "saass": ["Supermetrics / Funnel.io", "Triple Whale / Hyros", "Zapier / Make"] },
+    { "id": "Mod. 10", "name": "DataLayer Lead & GTM/GA4", "area": "Tracking & GDPR", "status": "Attivo", "saass": ["Stape / Elevar", "HubSpot / ActiveCampaign"] },
+    { "id": "Mod. 11", "name": "GDPR, CMP & Consent Mode v2", "area": "Tracking & GDPR", "status": "Attivo", "saass": ["Cookiebot / Iubenda"] },
+    { "id": "Mod. 12", "name": "Automazione Avanzata n8n & GA4", "area": "BI & Automation", "status": "Attivo", "saass": ["Zapier / Make", "Supermetrics / Funnel.io", "Adspirer"] },
+    { "id": "Mod. 14", "name": "Meta Ads Sandbox & MCP Server", "area": "PPC & Ads", "status": "Attivo", "saass": ["Adspirer", "Adalysis"] },
+    { "id": "Mod. 15", "name": "Meta Pixel, Dataset, CAPI & POS", "area": "Tracking & GDPR", "status": "In studio", "saass": ["Stape / Elevar", "Triple Whale / Hyros"] },
+    { "id": "Mod. 16", "name": "Social Publishing & Organic Analytics", "area": "Social & Publishing", "status": "Attivo", "saass": ["Meta Business Suite", "Metricool", "Buffer / Later / PostPickr", "Sprout Social / Hootsuite"] },
+    { "id": "Mod. 17", "name": "Competitor Intelligence IG + Gemini AI", "area": "Competitor & Social", "status": "Attivo", "saass": ["Metricool", "Sprout Social / Hootsuite", "Semrush / Ahrefs"] },
+    { "id": "Mod. 18", "name": "Meta Editorial Automation Pipeline (AI)", "area": "Social & Automation", "status": "Attivo", "saass": ["Metricool", "Buffer / Later / PostPickr", "Sprout Social / Hootsuite", "Zapier / Make", "Manychat"] }
+  ],
+  "software": [
+    {
+      "id": "adspirer",
+      "name": "Adspirer",
+      "category": "PPC & Ads AI",
+      "free_plan": "Sì (max 15 tool call/mese)",
+      "paid_from": "da $49/mese ($49–$199/m)",
+      "est_monthly_eur": 45,
+      "modules": ["Mod. 03", "Mod. 08", "Mod. 09", "Mod. 12", "Mod. 14"],
+      "verdict": "Build (Lab) per uso continuo; Buy solo se gestisci 4+ piattaforme Ads insieme",
+      "verdict_type": "build",
+      "saas_plus": [
+        "Connettori MCP già pronti via OAuth per Google Ads, Meta Ads, LinkedIn Ads, TikTok Ads, Amazon Ads, GA4, Search Console e Klaviyo.",
+        "Analisi cross-channel in linguaggio naturale senza dover scrivere script o nodi n8n per ogni nuova piattaforma.",
+        "Zero manutenzione su refresh token e cambi di versione delle API pubblicitarie."
+      ],
+      "lab_plus": [
+        "Nessun limite mensile (il piano Free di Adspirer si esaurisce in 2–3 domande complesse con 15 call/mese).",
+        "Copre tutto il mondo organico/editoriale (Mod. 16 e 18) e la Competitor Intelligence Instagram con Gemini (Mod. 17).",
+        "Storico proprietario su Google Sheets, report schedulati Telegram e dashboard HTML senza abbonamenti."
+      ],
+      "notes": "Disponibile anche come plugin read-only sul Marketplace Antigravity (Adspirer Marketing Analytics)."
+    },
+    {
+      "id": "adalysis",
+      "name": "Adalysis",
+      "category": "PPC & Ads AI",
+      "free_plan": "No (solo trial 30gg, min $2k/m ad spend)",
+      "paid_from": "da $149/mese (scala su ad spend)",
+      "est_monthly_eur": 139,
+      "modules": ["Mod. 03", "Mod. 08", "Mod. 14"],
+      "verdict": "Buy solo per agenzie con alto budget Google/Microsoft Ads; Build (Lab) per tutto il resto",
+      "verdict_type": "agency",
+      "saas_plus": [
+        "Oltre 100 audit automatici 24/7 su Google Ads e Microsoft Ads (link rotti, sprechi budget, conflitti keyword negative, Quality Score, PMax).",
+        "A/B testing statistico su annunci RSA multi-campagna e Budget Pacing con forecast.",
+        "50+ report white-label per clienti, account/utenti illimitati e proprio server MCP."
+      ],
+      "lab_plus": [
+        "Costo 0 €/mese e nessun requisito di spesa pubblicitaria minima.",
+        "Gestione completa social organico, intake Telegram, bozze/tag Gemini AI e Smart Schedule (Mod. 16–18).",
+        "Tracking GDPR, Consent Mode v2, calcoli IVA/ROI e architettura proprietaria (Mod. 01–12)."
+      ],
+      "notes": "Co-pilota PPC professionale pensato per team/agenzie Search, non per social organico."
+    },
+    {
+      "id": "metricool",
+      "name": "Metricool",
+      "category": "Social & Competitor",
+      "free_plan": "Sì (1 brand, limiti su competitor e storico)",
+      "paid_from": "da ~18–22 €/mese",
+      "est_monthly_eur": 20,
+      "modules": ["Mod. 16", "Mod. 17", "Mod. 18"],
+      "verdict": "Ibrido: ottimo per clienti non tecnici; Lab superiore per AI custom e 0 €/mese",
+      "verdict_type": "hybrid",
+      "saas_plus": [
+        "Interfaccia grafica pronta multi-canale (IG, FB, TikTok, LinkedIn, YouTube, Pinterest, Google Business Profile).",
+        "Report PDF automatici pronti da inviare ai clienti e calendario visuale drag-and-drop.",
+        "Gestione inbox commenti/DM centralizzata."
+      ],
+      "lab_plus": [
+        "Pipeline editoriale AI end-to-end da Telegram con 3 varianti Gemini, modifica in chat e Smart Schedule FB/IG (Mod. 18).",
+        "Analisi competitor IG con estrazione temi/tag Gemini AI, ultimi 10 post e form di test con PIN (Mod. 17).",
+        "Storico illimitato e 100% proprietario su Google Sheets senza limiti di piano."
+      ],
+      "notes": "È il riferimento di mercato più vicino ai Moduli 16–18 per PMI e creator."
+    },
+    {
+      "id": "meta-business-suite",
+      "name": "Meta Business Suite",
+      "category": "Social & Publishing",
+      "free_plan": "Sì (100% gratuito, nativo Meta)",
+      "paid_from": "0 €/mese",
+      "est_monthly_eur": 0,
+      "modules": ["Mod. 16", "Mod. 18"],
+      "verdict": "Complementare: utile per inbox/storie manuali; Lab superiore per automazione AI e storico",
+      "verdict_type": "complement",
+      "saas_plus": [
+        "Strumento ufficiale gratuito per pubblicare Storie, Reel, post e rispondere a DM/commenti FB+IG.",
+        "Accesso immediato a tutte le funzioni native senza token o app Meta Developers."
+      ],
+      "lab_plus": [
+        "Generazione automatica di 3 bozze AI + hashtag da Telegram (Mod. 18).",
+        "Storicizzazione su Google Sheets, correlazione post → delta follower e report AI settimanali su Telegram.",
+        "Competitor intelligence esterna (Mod. 17) non presente in Business Suite."
+      ],
+      "notes": "Resta utile in affiancamento per attività manuali rapide o gestione DM."
+    },
+    {
+      "id": "buffer-later",
+      "name": "Buffer / Later / PostPickr",
+      "category": "Social & Publishing",
+      "free_plan": "Sì (molto limitato per canali/post)",
+      "paid_from": "da ~15–25 €/mese",
+      "est_monthly_eur": 19,
+      "modules": ["Mod. 16", "Mod. 18"],
+      "verdict": "Build (Lab): copri le stesse funzioni con più AI e 0 €/mese",
+      "verdict_type": "build",
+      "saas_plus": [
+        "Anteprima visuale della griglia Instagram (Later) e rubriche ricorrenti pronte (PostPickr).",
+        "Supporto rapido a più social (LinkedIn, X, Threads, TikTok) senza configurare nuove API."
+      ],
+      "lab_plus": [
+        "Nessun limite di post programmati mensili né costi per canale aggiuntivo.",
+        "Integrazione diretta con Telegram, GitHub Media, Gemini AI e analytics in un unico DB Google Sheets."
+      ],
+      "notes": "Soluzioni leggere di scheduling; non offrono analisi competitor o BI economica."
+    },
+    {
+      "id": "sprout-hootsuite",
+      "name": "Sprout Social / Hootsuite",
+      "category": "Social & Competitor",
+      "free_plan": "No (solo trial 14–30gg)",
+      "paid_from": "da $99–$199/mese per utente",
+      "est_monthly_eur": 150,
+      "modules": ["Mod. 16", "Mod. 17", "Mod. 18"],
+      "verdict": "Build (Lab): sproporzionato per PMI/solo; Buy solo per grandi team/enterprise",
+      "verdict_type": "build",
+      "saas_plus": [
+        "Social listening cross-web (menzioni brand, sentiment su news/forum/X/TikTok) e crisis management.",
+        "Flussi di approvazione multi-team, SLA di customer care e CRM integrato per decine di operatori."
+      ],
+      "lab_plus": [
+        "Risparmio di 1.200–2.400 €/anno per singolo utente.",
+        "Automazioni AI completamente personalizzabili su n8n senza vincoli di interfaccia o licenze per seat."
+      ],
+      "notes": "Fascia enterprise; costi molto elevati per singolo professionista o piccola azienda."
+    },
+    {
+      "id": "manychat",
+      "name": "Manychat",
+      "category": "CRM & Automation",
+      "free_plan": "Sì (fino a 1.000 contatti base)",
+      "paid_from": "da $15/mese (scala sui contatti)",
+      "est_monthly_eur": 15,
+      "modules": ["Mod. 16", "Mod. 18"],
+      "verdict": "Complementare (Buy se servono DM automatici massivi su commenti IG)",
+      "verdict_type": "complement",
+      "saas_plus": [
+        "Flussi visuali pronti per rispondere automaticamente ai commenti Instagram/Messenger e inviare link in DM.",
+        "Gestione opt-in, tag contatti e sequenze conversazionali certificate Meta."
+      ],
+      "lab_plus": [
+        "Il Marketing Lab copre pubblicazione, analytics, competitor e lead web/CRM, mentre i DM conversazionali sono un'estensione separata.",
+        "Con n8n si possono comunque gestire webhook commenti custom senza limiti di contatti."
+      ],
+      "notes": "Ottimo candidato da integrare in futuro se servirà lead generation via DM Instagram."
+    },
+    {
+      "id": "zapier-make",
+      "name": "Zapier / Make",
+      "category": "CRM & Automation",
+      "free_plan": "Sì (100 task/m Zapier · 1.000 op/m Make)",
+      "paid_from": "da ~10–29 €/mese",
+      "est_monthly_eur": 25,
+      "modules": ["Mod. 05", "Mod. 06", "Mod. 09", "Mod. 12", "Mod. 16", "Mod. 17", "Mod. 18"],
+      "verdict": "Build (n8n self-hosted): enormemente superiore per libertà, privacy e costi",
+      "verdict_type": "build",
+      "saas_plus": [
+        "Hosting cloud gestito (nessun Docker locale o tunnel ngrok da mantenere).",
+        "Catalogo di migliaia di connettori SaaS pronti con 1 clic."
+      ],
+      "lab_plus": [
+        "n8n locale ha esecuzioni illimitate a 0 €/mese (i nostri 10+ workflow consumerebbero migliaia di task su Zapier).",
+        "Supporto nativo a nodi Code JS complessi, polling Video/Reel, staticData per rate-limit/cache e controllo totale dei dati."
+      ],
+      "notes": "n8n è il cuore dell'intero Marketing Lab e sostituisce direttamente Zapier/Make."
+    },
+    {
+      "id": "supermetrics-funnel",
+      "name": "Supermetrics / Funnel.io",
+      "category": "BI & Reporting",
+      "free_plan": "No (solo trial 14gg)",
+      "paid_from": "da ~39–99 €/mese",
+      "est_monthly_eur": 69,
+      "modules": ["Mod. 04", "Mod. 07", "Mod. 08", "Mod. 09", "Mod. 12"],
+      "verdict": "Build (Lab): n8n + GA4 API + Sheets copre bene il reporting a 0 €",
+      "verdict_type": "build",
+      "saas_plus": [
+        "Decine di connettori ETL pronti verso Looker Studio, BigQuery, Power BI e Google Sheets.",
+        "Normalizzazione automatica di valute, campi e schemi tra decine di sorgenti marketing."
+      ],
+      "lab_plus": [
+        "Mod. 07–09 e 12 integrano già ricavi, costi, scorporo IVA (22%), ROI/ROAS, GA4 Data API e invio Telegram mensile.",
+        "Zero costi mensili ricorrenti e logica fiscale italiana già incorporata."
+      ],
+      "notes": "Ha senso solo quando si superano 5–10 fonti dati aziendali eterogenee."
+    },
+    {
+      "id": "triplewhale-hyros",
+      "name": "Triple Whale / Hyros",
+      "category": "Tracking & Attribution",
+      "free_plan": "No",
+      "paid_from": "da $129–$199/mese",
+      "est_monthly_eur": 150,
+      "modules": ["Mod. 06", "Mod. 08", "Mod. 09", "Mod. 15"],
+      "verdict": "Build (Lab) per PMI; Buy solo per e-commerce con spesa Ads elevata",
+      "verdict_type": "agency",
+      "saas_plus": [
+        "Attribuzione multi-touch server-side proprietaria (first-party pixel) per e-commerce Shopify/WooCommerce.",
+        "Calcolo automatico MER, LTV, margini per SKU e ri-attribuzione conversioni verso Meta/Google."
+      ],
+      "lab_plus": [
+        "Mod. 06, 09 e 15 coprono attribuzione UTM, margine netto/IVA e architettura Pixel + CAPI con deduplicazione event_id.",
+        "Costo 0 €/mese invece di 1.500–2.400 €/anno."
+      ],
+      "notes": "Giustificato solo su e-commerce con volumi d'ordine e budget pubblicitari importanti."
+    },
+    {
+      "id": "stape-elevar",
+      "name": "Stape.io / Elevar",
+      "category": "Tracking & Attribution",
+      "free_plan": "Sì (Stape fino a 10k req/m)",
+      "paid_from": "da ~20–150 €/mese",
+      "est_monthly_eur": 20,
+      "modules": ["Mod. 01", "Mod. 10", "Mod. 15"],
+      "verdict": "Ibrido: n8n basta per lead/CAPI; Stape utile se vai in produzione con sGTM",
+      "verdict_type": "hybrid",
+      "saas_plus": [
+        "Hosting gestito per Server-Side Google Tag Manager (sGTM) con dominio custom e gestione cookie first-party.",
+        "Template pronti per Meta CAPI, TikTok Events API e Google Enhanced Conversions."
+      ],
+      "lab_plus": [
+        "Per siti lead-gen e flussi POS/Stripe (Mod. 10 e 15), inviare eventi CAPI direttamente da n8n (con hash SHA-256) evita un ulteriore intermediario.",
+        "Controllo completo del dataLayer e dei payload JSON."
+      ],
+      "notes": "Stape resta la scelta più economica se in futuro servirà un vero container sGTM."
+    },
+    {
+      "id": "cookiebot-iubenda",
+      "name": "Cookiebot / Iubenda",
+      "category": "Tracking & Attribution",
+      "free_plan": "Sì (siti piccoli / funzioni base)",
+      "paid_from": "da ~6–15 €/mese",
+      "est_monthly_eur": 12,
+      "modules": ["Mod. 01", "Mod. 11"],
+      "verdict": "Buy in produzione legale (se usi cookie di terze parti); Lab 0-tracker non ne ha bisogno",
+      "verdict_type": "complement",
+      "saas_plus": [
+        "CMP certificata Google per Consent Mode v2, scansione automatica cookie e registro consensi legalmente opponibile.",
+        "Documenti legali aggiornati (Privacy/Cookie Policy) in più lingue."
+      ],
+      "lab_plus": [
+        "Mod. 11 insegna e simula tutta la logica tecnica Consent Mode v2 (4 segnali, Basic vs Advanced).",
+        "Il tuo sito principale adotta approccio Privacy-by-Design (0 tracker, 0 cookie di profilazione), azzerando il bisogno di CMP a pagamento."
+      ],
+      "notes": "Indispensabile solo su siti commerciali che attivano Pixel/GA4/Ads di profilazione."
+    },
+    {
+      "id": "hubspot-activecampaign",
+      "name": "HubSpot / ActiveCampaign",
+      "category": "CRM & Automation",
+      "free_plan": "Sì (HubSpot CRM base gratis)",
+      "paid_from": "da ~20–45 €/mese (automation)",
+      "est_monthly_eur": 35,
+      "modules": ["Mod. 05", "Mod. 06", "Mod. 10"],
+      "verdict": "Ibrido: HubSpot Free ottimo per team vendite; Lab + n8n/EspoCRM per 0 lock-in",
+      "verdict_type": "hybrid",
+      "saas_plus": [
+        "Pipeline vendite visuale, email marketing con deliverability gestita, lead scoring e tracciamento aperture/clic.",
+        "App mobile CRM pronta per commerciali."
+      ],
+      "lab_plus": [
+        "Acquisizione lead con UTM, payload JSON, webhook n8n e collegamento a Google Sheets o EspoCRM open-source senza costi per contatto.",
+        "Zero vendor lock-in e piena personalizzazione dei campi."
+      ],
+      "notes": "HubSpot Free è un buon complemento se serve una UI CRM pronta per un team."
+    },
+    {
+      "id": "semrush-ahrefs",
+      "name": "Semrush / Ahrefs",
+      "category": "SEO & Competitor",
+      "free_plan": "Molto limitato (poche query/giorno)",
+      "paid_from": "da $129–$139/mese",
+      "est_monthly_eur": 125,
+      "modules": ["Mod. 02", "Mod. 17"],
+      "verdict": "Complementare (Buy solo per SEO/backlink avanzati su larga scala)",
+      "verdict_type": "agency",
+      "saas_plus": [
+        "Database proprietario enorme di keyword, volumi di ricerca, backlink, audit tecnici SEO e traffico organico stimato dei competitor web.",
+        "Monitoraggio posizionamento SERP e visibilità sui motori AI (GEO)."
+      ],
+      "lab_plus": [
+        "Mod. 02 copre fondamenti tecnici SEO/GEO (JSON-LD, sitemap, robots.txt, llms.txt) e Mod. 17 copre la competitor intelligence su Instagram.",
+        "Non richiede 1.500 €/anno per siti portfolio o piccoli progetti."
+      ],
+      "notes": "Disponibile anche plugin Semrush nel Marketplace Antigravity (richiede account Semrush)."
+    }
+  ]
+}

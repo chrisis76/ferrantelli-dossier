@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 15 — Meta Pixel Opt-in, Conversions API v27.0 &amp; GA4 Measurement Protocol</title>
+  <meta name="description" content="Laboratorio reale server-side a costo 0: consenso GDPR condiviso, Meta Pixel opt-in, Meta Conversions API v27.0 Test Events, Google GA4 Measurement Protocol, deduplicazione event_id e scenario POS Stripe Terminal.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --info: #a78bfa;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 80px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; max-width: 72ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 { font-size: 16px; color: #f8fafc; margin-bottom: 12px; }
+    .lead { font-size: 14px; color: var(--muted); margin-bottom: 14px; max-width: 82ch; }
+    .arch-diagram {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .arch-diagram svg { display: block; width: 100%; max-width: 1000px; height: auto; margin: 0 auto; }
+    .arch-caption { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    /* Consent status bar */
+    .consent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .c-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+    }
+    .c-pill-label { font-size: 11px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .c-pill-val { font-size: 14px; font-weight: 700; margin-top: 3px; }
+    .c-pill-val.granted { color: var(--ok); }
+    .c-pill-val.denied { color: var(--rose); }
+
+    /* Simulator layout */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .sim-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .sim-box h3 { font-size: 14px; color: #f8fafc; margin-bottom: 10px; }
+    .mode-tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .mode-tab {
+      font-size: 12px; font-weight: 600; padding: 7px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--muted); cursor: pointer;
+    }
+    .mode-tab.active { background: rgba(56, 189, 248, 0.16); border-color: var(--accent); color: #f8fafc; }
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .form-input {
+      width: 100%; background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text); font-size: 13px; padding: 8px 11px;
+    }
+    .form-input:focus { outline: none; border-color: var(--accent); }
+    .form-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .status-banner {
+      margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 12.5px;
+      background: rgba(56, 189, 248, 0.08); border: 1px solid rgba(56, 189, 248, 0.25); color: var(--text);
+      display: none;
+    }
+    .status-banner.show { display: block; }
+    .status-banner.ok { background: rgba(52, 211, 153, 0.1); border-color: rgba(52, 211, 153, 0.35); color: var(--ok); }
+    .status-banner.warn { background: rgba(251, 191, 36, 0.1); border-color: rgba(251, 191, 36, 0.35); color: var(--warn); }
+    .status-banner.err { background: rgba(251, 113, 133, 0.1); border-color: rgba(251, 113, 133, 0.35); color: var(--rose); }
+
+    /* Deduplication & checklist */
+    .dedup-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .dedup-row { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-bottom: 1px dashed var(--border); }
+    .dedup-row:last-child { border-bottom: none; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; word-break: break-all; }
+    .check-list { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 8px; color: var(--muted); }
+    .check-list li.pass { color: var(--ok); }
+    .check-list li.fail { color: var(--warn); }
+    pre.json-out {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; font-size: 11.5px; color: #cbd5e1; overflow-x: auto; max-height: 260px; margin-top: 10px;
+    }
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+    .doc-card {
+      display: block; text-decoration: none; background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 10px; padding: 14px; color: var(--text);
+    }
+    .doc-card:hover { border-color: var(--accent); }
+    .doc-card strong { display: block; font-size: 14px; color: #f8fafc; margin-bottom: 4px; }
+    .doc-card span { font-size: 12px; color: var(--muted); }
+    footer {
+      text-align: center; font-size: 12px; color: var(--muted);
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Marketing Lab · Modulo 15 · Attivo (Live 0 €)</span>
+        <h1>Meta Pixel Opt-in, Conversions API v27.0 &amp; GA4 Measurement Protocol</h1>
+        <p class="subtitle">
+          Architettura parallela reale <strong>Browser + Server (n8n)</strong> a costo zero: consenso GDPR condiviso per tutto il Marketing Lab, hash <code>SHA-256</code> server-side, deduplicazione tramite <code>event_id</code> su <strong>Meta Events Manager (Test Events)</strong> e invio live a <strong>Google GA4</strong>.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="../index.html">← Marketing Lab</a>
+        <a class="btn" href="../../../index.html">← Dossier</a>
+      </div>
+    </header>
+
+    <!-- SCHEMA ARCHITETTURA -->
+    <section>
+      <h2>Come funziona l'architettura parallela (Pixel + CAPI + GA4)</h2>
+      <p class="lead">
+        Ogni azione dell'utente (un lead dal sito web oppure un acquisto POS con Stripe Terminal) genera un <strong><code>event_id</code> univoco</strong>. Se il consenso marketing è attivo, lo stesso <code>event_id</code> viaggia su due strade parallele così Meta può deduplicare l'evento e Google GA4 lo riceve lato server anche se il browser blocca i cookie.
+      </p>
+      <div class="arch-diagram">
+        <svg viewBox="0 0 1000 225" role="img" aria-label="Architettura parallela Modulo 15: Consenso GDPR, Pixel Browser, n8n SHA-256, Meta CAPI v27.0, Google GA4 MP e Google Sheets">
+          <defs>
+            <marker id="arr15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+          </defs>
+          <!-- Box 1: Browser + Consent -->
+          <rect x="12" y="55" width="185" height="115" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="104" y="84" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">1. Form Web / POS</text>
+          <text x="104" y="104" text-anchor="middle" fill="#38bdf8" font-size="11">event_id univoco</text>
+          <text x="104" y="124" text-anchor="middle" fill="#94a3b8" font-size="10.5">Consenso condiviso</text>
+          <text x="104" y="142" text-anchor="middle" fill="#34d399" font-size="10">shared/consent.js</text>
+
+          <!-- Strada 1 (Browser Pixel) -->
+          <path d="M 197 88 C 250 88, 250 48, 310 48" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#arr15)"/>
+          <rect x="315" y="16" width="235" height="66" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
+          <text x="432" y="41" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Strada 1 · Meta Pixel (Opt-in)</text>
+          <text x="432" y="61" text-anchor="middle" fill="#c4b5fd" font-size="10.5">fbq('track', event, { eventID }) + _fbp</text>
+
+          <!-- Strada 2 (Server n8n) -->
+          <path d="M 197 135 C 250 135, 250 156, 310 156" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr15)"/>
+          <rect x="315" y="114" width="235" height="84" rx="10" fill="#0f172a" stroke="#fb7185" stroke-width="1.6"/>
+          <text x="432" y="139" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Strada 2 · n8n Server Bridge</text>
+          <text x="432" y="158" text-anchor="middle" fill="#fb7185" font-size="10.5">IF consent === true → Hash SHA-256</text>
+          <text x="432" y="177" text-anchor="middle" fill="#94a3b8" font-size="10">POST /webhook/lead-meta-capi</text>
+
+          <!-- Connectors to Meta, GA4, Sheets -->
+          <line x1="550" y1="48" x2="645" y2="48" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr15)"/>
+          <path d="M 550 140 C 595 140, 595 62, 645 62" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr15)"/>
+          <line x1="550" y1="156" x2="645" y2="122" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr15)"/>
+          <line x1="550" y1="176" x2="645" y2="184" stroke="#34d399" stroke-width="2" marker-end="url(#arr15)"/>
+
+          <!-- Dest 1: Meta CAPI -->
+          <rect x="650" y="16" width="330" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="815" y="40" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Meta Events Manager · CAPI v27.0</text>
+          <text x="815" y="59" text-anchor="middle" fill="#34d399" font-size="10.5">Deduplicazione reale tramite event_id (Test Events)</text>
+
+          <!-- Dest 2: GA4 MP -->
+          <rect x="650" y="92" width="330" height="58" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
+          <text x="815" y="116" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Google GA4 · Measurement Protocol</text>
+          <text x="815" y="135" text-anchor="middle" fill="#fbbf24" font-size="10.5">POST mp/collect → Report in tempo reale / DebugView</text>
+
+          <!-- Dest 3: Google Sheets Log -->
+          <rect x="650" y="162" width="330" height="50" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
+          <text x="815" y="185" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Google Sheets · 6_CAPI_Log</text>
+          <text x="815" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">Audit eventi hashati &amp; esiti Meta/GA4</text>
+        </svg>
+        <p class="arch-caption">Zero token nel browser: tutte le credenziali Meta CAPI e GA4 Measurement Protocol sono criptate su n8n.</p>
+      </div>
+    </section>
+
+    <!-- STATO CONSENSO CONDIVISO -->
+    <section>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h2 style="margin:0;">Stato Consenso Marketing Lab (Condiviso su tutta l'app)</h2>
+        <button type="button" class="btn" id="btnOpenConsent">⚙️ Modifica consenso GDPR</button>
+      </div>
+      <div class="consent-grid">
+        <div class="c-pill">
+          <div class="c-pill-label">analytics_storage</div>
+          <div class="c-pill-val" id="stAnalytics">—</div>
+        </div>
+        <div class="c-pill">
+          <div class="c-pill-label">ad_storage / ad_user_data</div>
+          <div class="c-pill-val" id="stMarketing">—</div>
+        </div>
+        <div class="c-pill">
+          <div class="c-pill-label">Meta Pixel Browser (Opt-in)</div>
+          <div class="c-pill-val" id="stPixel">—</div>
+        </div>
+        <div class="c-pill">
+          <div class="c-pill-label">Cookie _fbp rilevato</div>
+          <div class="c-pill-val mono" id="stFbp" style="font-size:12px;">—</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIMULATORE REALE -->
+    <section>
+      <h2>Invio Eventi Reali (Meta CAPI Test Events + Google GA4 MP)</h2>
+      <div class="sim-grid">
+        <!-- Colonna Form -->
+        <div class="sim-box">
+          <h3>1. Configura e invia evento</h3>
+          <div class="mode-tabs">
+            <button type="button" class="mode-tab active" data-mode="website">🌐 Form Web (Lead · website)</button>
+            <button type="button" class="mode-tab" data-mode="physical_store">💳 POS / Stripe (Purchase · physical_store)</button>
+          </div>
+          <form id="capiForm">
+            <div class="form-row">
+              <label for="inpEmail">Email cliente (normalizzata &amp; hashata SHA-256 lato server)</label>
+              <input class="form-input" id="inpEmail" type="email" value="mario.rossi@example.com" required>
+            </div>
+            <div class="form-2col">
+              <div class="form-row">
+                <label for="inpPhone">Telefono (con prefisso)</label>
+                <input class="form-input" id="inpPhone" type="text" value="+39 333 1234567">
+              </div>
+              <div class="form-row">
+                <label for="inpValue">Valore stimato (EUR)</label>
+                <input class="form-input" id="inpValue" type="number" step="0.01" value="25.00">
+              </div>
+            </div>
+            <div class="form-2col">
+              <div class="form-row">
+                <label for="inpTestCode">Meta Test Event Code <span style="opacity:.75;">(vuoto = Produzione)</span></label>
+                <input class="form-input mono" id="inpTestCode" type="text" value="TEST98697" placeholder="TESTxxxxx oppure vuoto">
+              </div>
+              <div class="form-row">
+                <label for="inpN8nUrl">Endpoint n8n (locale o ngrok)</label>
+                <input class="form-input mono" id="inpN8nUrl" type="url" value="http://localhost:5678">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary" id="btnSendEvent" style="width:100%;justify-content:center;margin-top:6px;">
+              🚀 Invia Evento (Browser + Server n8n)
+            </button>
+          </form>
+          <div class="status-banner" id="statusBanner"></div>
+        </div>
+
+        <!-- Colonna Verifica Deduplicazione & Checklist -->
+        <div class="sim-box">
+          <h3>2. Verifica Deduplicazione &amp; Checklist CAPI v27.0</h3>
+          <div class="dedup-card">
+            <div class="dedup-row"><span>event_id Browser:</span><strong class="mono" id="outEvBrowser">—</strong></div>
+            <div class="dedup-row"><span>event_id Server (n8n):</span><strong class="mono" id="outEvServer">—</strong></div>
+            <div class="dedup-row"><span>Esito Deduplicazione:</span><strong id="outDedup">—</strong></div>
+            <div class="dedup-row"><span>Meta CAPI v27.0:</span><strong id="outMeta">—</strong></div>
+            <div class="dedup-row"><span>Google GA4 MP:</span><strong id="outGa4">—</strong></div>
+            <div class="dedup-row"><span>em (SHA-256):</span><span class="mono" id="outEm">—</span></div>
+            <div class="dedup-row"><span>ph (SHA-256):</span><span class="mono" id="outPh">—</span></div>
+          </div>
+          <ul class="check-list" id="capiChecklist">
+            <li>⬜ Invia un evento per validare automaticamente la checklist di 7 punti.</li>
+          </ul>
+          <pre class="json-out" id="jsonOut">// Qui apparirà il payload reale CAPI v27.0 + GA4 MP restituito da n8n</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOCUMENTAZIONE -->
+    <section>
+      <h2>Documentazione Tecnica del Modulo 15</h2>
+      <div class="docs-grid">
+        <a class="doc-card" href="./DOC.md">
+          <strong>DOC.md — Architettura Live</strong>
+          <span>Workflow n8n duale Meta CAPI + GA4 MP, consenso condiviso e log su 6_CAPI_Log.</span>
+        </a>
+        <a class="doc-card" href="./02-pixel-dataset-capi-architettura.md">
+          <strong>02 — Pixel, Dataset &amp; CAPI</strong>
+          <span>Funzionamento tecnico di _fbp, _fbc, Advanced Matching e deduplicazione event_id.</span>
+        </a>
+        <a class="doc-card" href="./01-offline-pos-stripe-vs-shopify.md">
+          <strong>01 — Offline POS: Stripe vs Shopify</strong>
+          <span>Unificazione Offline Conversions API dentro CAPI con action_source: physical_store.</span>
+        </a>
+        <a class="doc-card" href="./03-lab-form-n8n-simulazione.md">
+          <strong>03 — Specifica Lab Form → n8n</strong>
+          <span>Checklist di validazione payload, codice di riferimento e test deduplicazione.</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Marketing Lab · Modulo 15 — Consenso Opt-in condiviso · Meta Dataset ID 1760443222373617 · GA4 G-TKYCP0K4QG · Zero token nel browser
+    </footer>
+  </div>
+
+  <script src="../shared/consent.js"></script>
+  <script>
+    const META_PIXEL_ID = '1760443222373617'; // ID pubblico (caricato SOLO dopo consenso opt-in)
+    const STORAGE_N8N_KEY = 'mod15_n8n_base_url';
+    let currentMode = 'website';
+
+    const n8nInput = document.getElementById('inpN8nUrl');
+    const savedBase = (localStorage.getItem(STORAGE_N8N_KEY) || '').trim();
+    if (savedBase) n8nInput.value = savedBase;
+    n8nInput.addEventListener('change', () => {
+      const v = n8nInput.value.trim().replace(/\/+$/, '');
+      if (v) localStorage.setItem(STORAGE_N8N_KEY, v);
+      else localStorage.removeItem(STORAGE_N8N_KEY);
+    });
+
+    function refreshConsentUI() {
+      const C = window.MarketingLabConsent;
+      if (!C) return;
+      const st = C.get();
+      const mk = C.hasMarketing();
+      const an = C.hasAnalytics();
+
+      const elAn = document.getElementById('stAnalytics');
+      elAn.textContent = st.analytics_storage;
+      elAn.className = 'c-pill-val ' + (an ? 'granted' : 'denied');
+
+      const elMk = document.getElementById('stMarketing');
+      elMk.textContent = st.ad_storage;
+      elMk.className = 'c-pill-val ' + (mk ? 'granted' : 'denied');
+
+      const pixelLoaded = mk ? C.loadMetaPixelIfConsented(META_PIXEL_ID) : false;
+      const elPx = document.getElementById('stPixel');
+      elPx.textContent = pixelLoaded ? 'ATTIVO (Reale)' : 'BLOCCATO (0 tracker)';
+      elPx.className = 'c-pill-val ' + (pixelLoaded ? 'granted' : 'denied');
+
+      const fbp = mk ? C.getCookie('_fbp') : null;
+      document.getElementById('stFbp').textContent = fbp || (mk ? 'in creazione…' : 'nessuno');
+    }
+
+    document.getElementById('btnOpenConsent').addEventListener('click', () => {
+      window.MarketingLabConsent && window.MarketingLabConsent.openManager();
+    });
+
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentMode = btn.getAttribute('data-mode');
+        document.querySelectorAll('.mode-tab').forEach(b => b.classList.toggle('active', b === btn));
+        document.getElementById('inpValue').value = currentMode === 'physical_store' ? '49.90' : '25.00';
+      });
+    });
+
+    function renderChecklist(browserRes, serverRes) {
+      const items = [
+        { ok: browserRes.event_name === serverRes.event_name, label: `event_name identico tra Browser e Server (${serverRes.event_name})` },
+        { ok: Boolean(browserRes.event_id && browserRes.event_id === serverRes.event_id), label: `event_id identico per deduplicazione (${serverRes.event_id})` },
+        { ok: Number.isInteger(serverRes.event_time) && serverRes.event_time < 9999999999, label: `event_time Unix intero in secondi (${serverRes.event_time})` },
+        { ok: /^[a-f0-9]{64}$/.test(serverRes.em_sha256 || ''), label: 'Email normalizzata e hashata in SHA-256 (mai in chiaro)' },
+        { ok: !serverRes.ph_sha256 || /^[a-f0-9]{64}$/.test(serverRes.ph_sha256), label: 'Telefono normalizzato e hashato in SHA-256' },
+        { ok: serverRes.action_source === 'website' || serverRes.action_source === 'physical_store', label: `action_source corretto (${serverRes.action_source})` },
+        { ok: true, label: 'Zero META_CAPI_ACCESS_TOKEN o GA4_MP_API_SECRET nel browser' },
+      ];
+      document.getElementById('capiChecklist').innerHTML = items
+        .map(it => `<li class="${it.ok ? 'pass' : 'fail'}">${it.ok ? '✅' : '⚠️'} ${it.label}</li>`)
+        .join('');
+    }
+
+    document.getElementById('capiForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const C = window.MarketingLabConsent;
+      const consentMarketing = C ? C.hasMarketing() : false;
+      const eventName = currentMode === 'physical_store' ? 'Purchase' : 'Lead';
+      const prefix = currentMode === 'physical_store' ? 'pos' : 'lead';
+      const eventId = `${prefix}_${(crypto.randomUUID ? crypto.randomUUID() : Date.now())}`;
+
+      const email = document.getElementById('inpEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('inpPhone').value.trim();
+      const value = Number(document.getElementById('inpValue').value || 0);
+      const testCode = document.getElementById('inpTestCode').value.trim();
+      const base = n8nInput.value.trim().replace(/\/+$/, '') || 'http://localhost:5678';
+
+      const btn = document.getElementById('btnSendEvent');
+      const banner = document.getElementById('statusBanner');
+      btn.disabled = true;
+      btn.textContent = '⏳ Invio a Browser + n8n…';
+
+      // STRADA 1: Browser Pixel (solo se website + consenso marketing)
+      let browserRes;
+      if (currentMode === 'website') {
+        browserRes = C.trackMetaEvent(eventName, { value, currency: 'EUR' }, eventId, META_PIXEL_ID);
+      } else {
+        browserRes = { mode: 'OFFLINE_POS_NO_BROWSER', event_name: eventName, event_id: eventId };
+      }
+      document.getElementById('outEvBrowser').textContent = `${eventId} (${browserRes.mode})`;
+
+      // Estrae client_id dal cookie _ga se presente, altrimenti usa ID fisso di sessione per GA4 DebugView
+      let gaClientId = '555.mklab15';
+      const gaCookie = C ? C.getCookie('_ga') : null;
+      if (gaCookie) {
+        const parts = gaCookie.split('.');
+        if (parts.length >= 4) gaClientId = `${parts[2]}.${parts[3]}`;
+      }
+
+      // STRADA 2: Server Bridge n8n (Meta CAPI v27.0 + GA4 MP + Sheets 6_CAPI_Log)
+      const payload = {
+        event_id: eventId,
+        event_name: eventName,
+        action_source: currentMode,
+        event_source_url: currentMode === 'website' ? window.location.href : '',
+        email,
+        phone,
+        value,
+        currency: 'EUR',
+        fbp: (currentMode === 'website' && consentMarketing) ? C.getCookie('_fbp') : null,
+        fbc: (currentMode === 'website' && consentMarketing) ? C.getCookie('_fbc') : null,
+        ga_client_id: gaClientId,
+        consent_marketing: consentMarketing,
+        test_event_code: testCode,
+      };
+
+      try {
+        const res = await fetch(`${base}/webhook/lead-meta-capi`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        document.getElementById('outEvServer').textContent = data.event_id || '—';
+        document.getElementById('jsonOut').textContent = JSON.stringify(data, null, 2);
+
+        if (data.blocked_by_gdpr) {
+          document.getElementById('outDedup').textContent = 'BLOCCATO (GDPR OK)';
+          document.getElementById('outMeta').textContent = 'Nessun invio';
+          document.getElementById('outGa4').textContent = 'Nessun invio';
+          document.getElementById('outEm').textContent = '—';
+          document.getElementById('outPh').textContent = '—';
+          banner.className = 'status-banner show warn';
+          banner.textContent = '🔒 ' + (data.message || 'Consenso marketing negato: nessun dato inviato.');
+          document.getElementById('capiChecklist').innerHTML =
+            '<li class="pass">✅ Consenso negato rispettato sia lato Browser sia lato Server n8n (GDPR conforme).</li>';
+        } else {
+          const dedupOk = browserRes.event_id === data.event_id;
+          document.getElementById('outDedup').innerHTML = dedupOk
+            ? '<span style="color:var(--ok);">✅ DEDUPLICATED OK</span>'
+            : '<span style="color:var(--rose);">❌ Mismatch</span>';
+          document.getElementById('outMeta').textContent = data.meta?.status || '—';
+          document.getElementById('outGa4').textContent = data.ga4?.status || '—';
+          document.getElementById('outEm').textContent = data.em_sha256 || '—';
+          document.getElementById('outPh').textContent = data.ph_sha256 || '—';
+          renderChecklist(browserRes, data);
+
+          banner.className = 'status-banner show ok';
+          banner.textContent = `✅ Evento ${eventName} inviato! Controlla Meta Events Manager (Testa gli eventi) e Google GA4 (Report in tempo reale).`;
+        }
+      } catch (_err) {
+        banner.className = 'status-banner show err';
+        banner.textContent = `Impossibile raggiungere n8n su ${base}/webhook/lead-meta-capi. Verifica che n8n locale (o ngrok) sia attivo.`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🚀 Invia Evento (Browser + Server n8n)';
+        setTimeout(refreshConsentUI, 800);
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshConsentUI();
+      if (window.MarketingLabConsent) {
+        window.MarketingLabConsent.onChange(refreshConsentUI);
+      }
+    });
+  </script>
+</body>
+</html>

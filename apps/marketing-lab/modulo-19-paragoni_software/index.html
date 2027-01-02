@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 19 — Osservatorio Paragoni Software (Marketing Lab vs SaaS)</title>
+  <meta name="description" content="Confronto aggiornato tra i 18 moduli del Marketing Lab e i principali software SaaS di marketing (Adspirer, Adalysis, Metricool, Sprout Social, Zapier, Supermetrics, Stape, HubSpot, Semrush).">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --info: #a78bfa;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 60px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; max-width: 72ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #f8fafc;
+    }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 { font-size: 16px; color: #f8fafc; margin-bottom: 12px; }
+    .lead { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; max-width: 82ch; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-val { font-size: 22px; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+    .kpi-val.ok { color: var(--ok); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Head-to-Head Comparator */
+    .quick-picks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .select-input, .search-input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+    .select-input:focus, .search-input:focus { outline: none; border-color: var(--accent); }
+    .h2h-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .h2h-meta strong { font-size: 16px; color: #f8fafc; margin-right: 4px; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.14);
+      color: var(--info);
+    }
+    .pill.price { background: rgba(251, 191, 36, 0.14); color: var(--warn); }
+    .pill.free { background: rgba(52, 211, 153, 0.14); color: var(--ok); }
+    .pill.mod { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .h2h-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .h2h-col {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .h2h-col.saas { border-top: 3px solid var(--warn); }
+    .h2h-col.lab { border-top: 3px solid var(--ok); }
+    .h2h-col h3 { font-size: 14px; color: #f8fafc; margin-bottom: 10px; }
+    .h2h-col ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; font-size: 13px; color: var(--text); }
+    .verdict-bar {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #f1f5f9;
+    }
+
+    /* Filter toolbar & cards */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .search-input { flex: 1 1 220px; }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 14px;
+    }
+    .sw-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .sw-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .sw-card h3 { font-size: 15px; color: #f8fafc; }
+    .sw-price { font-size: 12px; color: var(--warn); font-weight: 600; margin-top: 2px; }
+    .sw-free { font-size: 11.5px; color: var(--muted); }
+    .sw-mods { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sw-list { font-size: 12.5px; color: var(--muted); }
+    .sw-list strong { color: #f1f5f9; }
+    .sw-verdict {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-mini {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-mini:hover { background: rgba(56, 189, 248, 0.22); color: #f8fafc; }
+
+    /* Matrix table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-2); }
+    tr:hover td { background: rgba(56, 189, 248, 0.04); }
+    .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; }
+    .doc-card {
+      display: block;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      color: var(--text);
+    }
+    .doc-card:hover { border-color: var(--accent); }
+    .doc-card strong { display: block; font-size: 14px; color: #f8fafc; margin-bottom: 4px; }
+    .doc-card span { font-size: 12px; color: var(--muted); }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Marketing Lab · Modulo 19 · Osservatorio Build vs Buy</span>
+        <h1>Paragoni Software: Marketing Lab vs Mercato SaaS</h1>
+        <p class="subtitle">
+          Sistema aggiornabile che confronta tutti i <strong>18 moduli del Marketing Lab</strong> (0 €/mese, proprietari) con i principali software di mercato (<strong>Adspirer</strong>, <strong>Adalysis</strong>, <strong>Metricool</strong>, <strong>Sprout Social</strong>, <strong>Zapier</strong>, <strong>Supermetrics</strong>, <strong>Stape</strong>, <strong>Semrush</strong> e altri).
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn" href="../index.html">← Marketing Lab</a>
+        <a class="btn" href="../../../index.html">← Dossier</a>
+      </div>
+    </header>
+
+    <!-- KPI RIEPILOGO -->
+    <section>
+      <h2>Sintesi Economica &amp; Copertura</h2>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Moduli Lab Mappati</div>
+          <div class="kpi-val" id="kpiMods">—</div>
+          <div class="kpi-sub">Da Mod. 01 a Mod. 18</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Software Confrontati</div>
+          <div class="kpi-val" id="kpiSw">—</div>
+          <div class="kpi-sub">Aggiornabili da JSON</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Costo Stack SaaS Equivalente</div>
+          <div class="kpi-val" id="kpiSaasCost">—</div>
+          <div class="kpi-sub" id="kpiSaasYear">Stima combinata piani entry</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Costo Marketing Lab</div>
+          <div class="kpi-val ok">0 € / mese</div>
+          <div class="kpi-sub">100% proprietario · 0 lock-in</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARATORE TESTA A TESTA -->
+    <section id="headToHead">
+      <h2>Confronto Diretto "Testa a Testa": SaaS vs Marketing Lab</h2>
+      <p class="lead">Seleziona un software di mercato per vedere subito cosa fa in più rispetto ai tuoi moduli, dove il Marketing Lab è più forte e quando conviene comprare vs costruire.</p>
+      <div class="quick-picks">
+        <select class="select-input" id="h2hSelect" aria-label="Scegli un software da confrontare"></select>
+        <button class="btn" type="button" data-pick="adspirer">Adspirer</button>
+        <button class="btn" type="button" data-pick="adalysis">Adalysis</button>
+        <button class="btn" type="button" data-pick="metricool">Metricool</button>
+        <button class="btn" type="button" data-pick="sprout-hootsuite">Sprout / Hootsuite</button>
+        <button class="btn" type="button" data-pick="zapier-make">Zapier / Make</button>
+      </div>
+      <div id="h2hContainer"></div>
+    </section>
+
+    <!-- ARCHIVIO FILTRABILE -->
+    <section>
+      <h2>Catalogo Completo dei Paragoni Software</h2>
+      <p class="lead">Filtra per categoria, per singolo modulo del Marketing Lab o cerca per nome/funzione (es. <em>MCP</em>, <em>Google Ads</em>, <em>GDPR</em>, <em>Telegram</em>).</p>
+      <div class="filter-bar">
+        <input class="search-input" id="searchInput" type="search" placeholder="Cerca software, piattaforma o funzione…">
+        <select class="select-input" id="categoryFilter" aria-label="Filtra per categoria">
+          <option value="ALL">Tutte le categorie</option>
+        </select>
+        <select class="select-input" id="moduleFilter" aria-label="Filtra per modulo Marketing Lab">
+          <option value="ALL">Tutti i moduli (01–18)</option>
+        </select>
+      </div>
+      <div class="cards-grid" id="softwareGrid"></div>
+    </section>
+
+    <!-- MATRICE MODULI 01-18 -->
+    <section>
+      <h2>Matrice Completa: Moduli Marketing Lab (01–18) → Servizi Equivalenti</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modulo</th>
+              <th>Funzione nel Marketing Lab</th>
+              <th>Area</th>
+              <th>Stato</th>
+              <th>Software / Servizi Paragonabili</th>
+            </tr>
+          </thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DOCUMENTAZIONE -->
+    <section>
+      <h2>Report Markdown &amp; Documentazione Collegata</h2>
+      <div class="docs-grid">
+        <a class="doc-card" href="./paragoni_software_report.md">
+          <strong>paragoni_software_report.md</strong>
+          <span>Report completo con focus Adspirer &amp; Adalysis, tabella 14 software e matrice Moduli 01–18.</span>
+        </a>
+        <a class="doc-card" href="./DOC.md">
+          <strong>DOC.md — Specifiche Modulo 19</strong>
+          <span>Struttura del database JSON aggiornabile e guida alla manutenzione dell'osservatorio.</span>
+        </a>
+        <a class="doc-card" href="./data/software_comparisons.json">
+          <strong>data/software_comparisons.json</strong>
+          <span>File dati strutturato: aggiungi qui un nuovo software per aggiornare la pagina in automatico.</span>
+        </a>
+        <a class="doc-card" href="../modulo-17-meta-competitor-intelligence/modulo_17_mappa_build_vs_buy.md">
+          <strong>Mappa Build vs Buy (Modulo 17)</strong>
+          <span>Analisi originale social media tool (Metricool, Buffer, Manychat, Meta Business Suite).</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      Marketing Lab · Modulo 19 — Aggiornato al <span id="updatedAt">—</span> · Privacy-by-Design (0 tracker, 0 CDN esterne)
+    </footer>
+  </div>
+
+  <script>
+    let db = null;
+    let selectedId = 'adspirer';
+
+    const esc = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    function renderH2H(id) {
+      if (!db) return;
+      const item = db.software.find(s => s.id === id) || db.software[0];
+      if (!item) return;
+      selectedId = item.id;
+      document.getElementById('h2hSelect').value = item.id;
+      document.querySelectorAll('[data-pick]').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-pick') === item.id);
+      });
+
+      const modsHtml = (item.modules || []).map(m => `<span class="pill mod">${esc(m)}</span>`).join(' ');
+      const saasItems = (item.saas_plus || []).map(x => `<li>${esc(x)}</li>`).join('');
+      const labItems = (item.lab_plus || []).map(x => `<li>${esc(x)}</li>`).join('');
+
+      document.getElementById('h2hContainer').innerHTML = `
+        <div class="h2h-meta">
+          <strong>${esc(item.name)}</strong>
+          <span class="pill">${esc(item.category)}</span>
+          <span class="pill free">Free: ${esc(item.free_plan)}</span>
+          <span class="pill price">Prezzo: ${esc(item.paid_from)}</span>
+          ${modsHtml}
+        </div>
+        <div class="h2h-grid">
+          <div class="h2h-col saas">
+            <h3>Cosa fa ${esc(item.name)} in più del Marketing Lab</h3>
+            <ul>${saasItems}</ul>
+          </div>
+          <div class="h2h-col lab">
+            <h3>Cosa fa in più il tuo Marketing Lab (0 €/mese)</h3>
+            <ul>${labItems}</ul>
+          </div>
+        </div>
+        <div class="verdict-bar">
+          <strong>Verdetto Build vs Buy:</strong> ${esc(item.verdict)}
+          ${item.notes ? `<div style="margin-top:4px;font-size:12px;color:var(--muted);">Nota: ${esc(item.notes)}</div>` : ''}
+        </div>
+      `;
+    }
+
+    window.selectSoftware = function (id) {
+      renderH2H(id);
+      document.getElementById('headToHead').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    };
+
+    function renderGrid() {
+      if (!db) return;
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const cat = document.getElementById('categoryFilter').value;
+      const mod = document.getElementById('moduleFilter').value;
+
+      const filtered = db.software.filter(s => {
+        if (cat !== 'ALL' && s.category !== cat) return false;
+        if (mod !== 'ALL' && !(s.modules || []).includes(mod)) return false;
+        if (q) {
+          const hay = [s.name, s.category, s.free_plan, s.paid_from, s.verdict, s.notes, ...(s.modules || []), ...(s.saas_plus || []), ...(s.lab_plus || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('softwareGrid');
+      if (!filtered.length) {
+        grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">Nessun software corrisponde ai filtri selezionati.</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(s => `
+        <article class="sw-card">
+          <div class="sw-card-head">
+            <div>
+              <h3>${esc(s.name)}</h3>
+              <div class="sw-price">${esc(s.paid_from)}</div>
+              <div class="sw-free">Piano Free: ${esc(s.free_plan)}</div>
+            </div>
+            <span class="pill">${esc(s.category)}</span>
+          </div>
+          <div class="sw-mods">
+            ${(s.modules || []).map(m => `<span class="pill mod">${esc(m)}</span>`).join('')}
+          </div>
+          <div class="sw-list"><strong>Punto di forza SaaS:</strong> ${esc((s.saas_plus || [])[0] || '')}</div>
+          <div class="sw-list"><strong>Vantaggio Lab:</strong> ${esc((s.lab_plus || [])[0] || '')}</div>
+          <div class="sw-verdict">
+            <span>${esc(s.verdict)}</span>
+            <button type="button" class="btn-mini" onclick="selectSoftware('${esc(s.id)}')">Confronta ↑</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderMatrix() {
+      if (!db) return;
+      const byName = {};
+      for (const s of db.software) byName[s.name] = s.id;
+
+      document.getElementById('matrixBody').innerHTML = db.modules.map(m => {
+        const swLinks = (m.saass || []).map(name => {
+          const match = db.software.find(s => s.name.toLowerCase().includes(name.split('/')[0].trim().toLowerCase()));
+          if (match) {
+            return `<button type="button" class="btn-mini" style="margin:2px 4px 2px 0;" onclick="selectSoftware('${esc(match.id)}')">${esc(name)}</button>`;
+          }
+          return `<span class="pill" style="margin:2px 4px 2px 0;">${esc(name)}</span>`;
+        }).join('');
+        return `
+          <tr>
+            <td><strong>${esc(m.id)}</strong></td>
+            <td>${esc(m.name)}</td>
+            <td><span class="pill">${esc(m.area)}</span></td>
+            <td><span class="pill free">${esc(m.status)}</span></td>
+            <td>${swLinks}</td>
+          </tr>`;
+      }).join('');
+    }
+
+    async function init() {
+      try {
+        const res = await fetch('./data/software_comparisons.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        db = await res.json();
+
+        document.getElementById('updatedAt').textContent = db.updated_at || '—';
+        document.getElementById('kpiMods').textContent = db.modules.length;
+        document.getElementById('kpiSw').textContent = db.software.length;
+
+        const monthlyTotal = db.software.reduce((sum, s) => sum + Number(s.est_monthly_eur || 0), 0);
+        document.getElementById('kpiSaasCost').textContent = `~${monthlyTotal.toLocaleString('it-IT')} € / mese`;
+        document.getElementById('kpiSaasYear').textContent = `~${(monthlyTotal * 12).toLocaleString('it-IT')} € / anno (somma piani base)`;
+
+        // Populate selects
+        const h2hSel = document.getElementById('h2hSelect');
+        h2hSel.innerHTML = db.software.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${esc(s.category)})</option>`).join('');
+        h2hSel.addEventListener('change', (e) => renderH2H(e.target.value));
+
+        const cats = [...new Set(db.software.map(s => s.category))];
+        const catSel = document.getElementById('categoryFilter');
+        cats.forEach(c => {
+          const opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          catSel.appendChild(opt);
+        });
+
+        const modSel = document.getElementById('moduleFilter');
+        db.modules.forEach(m => {
+          const opt = document.createElement('option');
+          opt.value = m.id;
+          opt.textContent = `${m.id} — ${m.name}`;
+          modSel.appendChild(opt);
+        });
+
+        document.querySelectorAll('[data-pick]').forEach(btn => {
+          btn.addEventListener('click', () => renderH2H(btn.getAttribute('data-pick')));
+        });
+
+        document.getElementById('searchInput').addEventListener('input', renderGrid);
+        catSel.addEventListener('change', renderGrid);
+        modSel.addEventListener('change', renderGrid);
+
+        renderH2H(selectedId);
+        renderGrid();
+        renderMatrix();
+      } catch (err) {
+        document.getElementById('h2hContainer').innerHTML = `<div style="color:var(--rose);font-size:13px;">Errore nel caricamento di data/software_comparisons.json (${esc(err.message)}). Apri la pagina tramite Live Server o GitHub Pages.</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
