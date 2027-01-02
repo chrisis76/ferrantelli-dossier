@@ -392,6 +392,56 @@
       margin-left: 6px;
     }
     .btn-remove:hover { background: rgba(251, 113, 133, 0.14); }
+    .posts-details {
+      margin-top: 6px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .posts-details summary {
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      list-style: none;
+    }
+    .posts-details summary::-webkit-details-marker { display: none; }
+    .posts-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+    .post-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .post-item-title {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      text-decoration: none;
+      margin-bottom: 3px;
+    }
+    .post-item-title:hover { color: var(--accent); text-decoration: underline; }
+    .post-item-cap {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+    .post-item-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
     .table-wrap { overflow-x: auto; }
     table {
       width: 100%;
@@ -826,6 +876,11 @@
     const fmtInt = (n) => Number(n || 0).toLocaleString('it-IT');
     const fmtDec = (n) => Number(n || 0).toLocaleString('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const fmtPct = (n) => (Number(n || 0) * 100).toFixed(2).replace('.', ',') + '%';
+    const escHtml = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
 
     function renderCombinedReport() {
       if (!baseReport) return;
@@ -969,6 +1024,34 @@
         const noteHtml = c.editorial_note ? `<p class="editorial-note">${c.editorial_note}</p>` : '';
         const peakPill = c.peak_hour_rome && c.peak_hour_rome !== '—' ? `<span class="rhythm-pill fmt">Picco ${c.peak_hour_rome}</span>` : '';
         const sessionBadge = c.session_only ? `<span class="session-badge">Test Sessione</span>` : '';
+        const recentPosts = Array.isArray(c.recent_posts) ? c.recent_posts : [];
+        const postsHtml = recentPosts.length
+          ? `<details class="posts-details">
+              <summary>▸ Vedi gli ultimi ${recentPosts.length} post (titolo e caption)</summary>
+              <div class="posts-list">
+                ${recentPosts.map((p, idx) => {
+                  const dtPost = p.timestamp ? new Date(p.timestamp).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+                  const titleTxt = escHtml(p.title || 'Post senza caption');
+                  const capTxt = escHtml(p.caption_excerpt || '');
+                  const showCap = capTxt && capTxt !== titleTxt ? `<div class="post-item-cap">${capTxt}</div>` : '';
+                  const titleLink = p.permalink
+                    ? `<a class="post-item-title" href="${p.permalink}" target="_blank" rel="noopener noreferrer">${idx + 1}. ${titleTxt} ↗</a>`
+                    : `<span class="post-item-title">${idx + 1}. ${titleTxt}</span>`;
+                  return `
+                    <div class="post-item">
+                      ${titleLink}
+                      ${showCap}
+                      <div class="post-item-meta">
+                        <span>${escHtml(p.media_type || 'Post')}</span>
+                        <span>· ${dtPost}</span>
+                        <span>· ❤️ ${fmtInt(p.like_count)}</span>
+                        <span>· 💬 ${fmtInt(p.comments_count)}</span>
+                      </div>
+                    </div>`;
+                }).join('')}
+              </div>
+            </details>`
+          : '';
         return `
           <article class="editorial-card">
             <div class="editorial-head">
@@ -993,6 +1076,7 @@
               <div class="editorial-label">Tag strategici generati da Gemini AI</div>
               <div class="chip-list">${tagsHtml}</div>
             </div>
+            ${postsHtml}
           </article>`;
       }).join('');
     }
