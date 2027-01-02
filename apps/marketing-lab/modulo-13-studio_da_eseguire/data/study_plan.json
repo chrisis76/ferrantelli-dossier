@@ -1,0 +1,267 @@
+{
+  "updated_at": "2027-01-02",
+  "courses": [
+    {
+      "id": "gs-ga4",
+      "track": "Google Skillshop",
+      "title": "Google Analytics 4 (GA4) Certification",
+      "duration": "~4 ore",
+      "exam_info": "Esame gratuito online (validità 1 anno)",
+      "summary": "Modello a eventi, proprietà/stream, esplorazioni funnel, attribuzione data-driven, Consent Mode v2 e collegamento a Google Ads.",
+      "lab_modules": ["Mod. 01", "Mod. 10", "Mod. 11", "Mod. 12", "Mod. 15"],
+      "url": "https://skillshop.exceedlms.com/student/catalog/list?category_ids=2844-google-ads-certifications&locale=it",
+      "search_query": "Google Analytics 4 Certification Skillshop programma esame guida",
+      "gemini_prompt": "Agisci da tutor per la certificazione Google Analytics 4 (GA4) aggiornata al {YEAR}. Spiegami in modo sintetico i 5 argomenti più chiesti all'esame (eventi, conversioni/key events, attribuzione data-driven, Consent Mode v2, esplorazioni) e fammi 3 domande di prova una alla volta."
+    },
+    {
+      "id": "gs-measurement",
+      "track": "Google Skillshop",
+      "title": "Google Ads Measurement Certification",
+      "duration": "~3,5 ore",
+      "exam_info": "Esame gratuito online (validità 1 anno)",
+      "summary": "Tracciamento conversioni, Enhanced Conversions, Measurement Protocol, finestre di attribuzione e lettura del ROAS reale.",
+      "lab_modules": ["Mod. 03", "Mod. 08", "Mod. 09", "Mod. 15"],
+      "url": "https://skillshop.exceedlms.com/student/catalog/list?category_ids=2844-google-ads-certifications&locale=it",
+      "search_query": "Google Ads Measurement Certification Skillshop Enhanced Conversions attribuzione",
+      "gemini_prompt": "Agisci da tutor per la certificazione Google Ads Measurement aggiornata al {YEAR}. Chiariscimi la differenza tra Enhanced Conversions, GA4 Measurement Protocol e attribuzione data-driven, poi fammi 3 domande stile esame."
+    },
+    {
+      "id": "gs-search",
+      "track": "Google Skillshop",
+      "title": "Google Ads Search Certification",
+      "duration": "~4 ore",
+      "exam_info": "Esame gratuito online (validità 1 anno)",
+      "summary": "Logica Intent: keyword e match type (Broad/Phrase/Exact), Quality Score, Ad Rank, annunci RSA e Smart Bidding (tCPA/tROAS).",
+      "lab_modules": ["Mod. 02", "Mod. 03", "Mod. 08"],
+      "url": "https://skillshop.exceedlms.com/student/catalog/list?category_ids=2844-google-ads-certifications&locale=it",
+      "search_query": "Google Ads Search Certification Skillshop Quality Score Smart Bidding RSA",
+      "gemini_prompt": "Agisci da tutor per Google Ads Search aggiornato al {YEAR}. Spiegami con un esempio pratico come funzionano aste Search, Ad Rank, Quality Score, Broad Match + Smart Bidding e RSA, poi fammi 3 domande stile esame."
+    },
+    {
+      "id": "mb-buying",
+      "track": "Meta Blueprint",
+      "title": "Media Buying & Aste Meta (Advantage+ e Learning Phase)",
+      "duration": "~3 ore",
+      "exam_info": "Corsi gratuiti · Esame proctored opzionale a pagamento",
+      "summary": "Struttura Campagna → Gruppo inserzioni → Inserzione, meccanismo d'asta (offerta × stima azione × qualità), Learning Phase (~50 eventi/sett) e Advantage+.",
+      "lab_modules": ["Mod. 14", "Mod. 16"],
+      "url": "https://www.facebookblueprint.com/student/catalog/list?locale=it",
+      "search_query": "Meta Blueprint Media Buying aste Meta Learning Phase Advantage+",
+      "gemini_prompt": "Agisci da tutor Meta Blueprint aggiornato al {YEAR}. Spiegami con chiarezza la formula d'asta di Meta, cos'è la Learning Phase (perché servono ~50 conversioni/settimana) e quando usare Advantage+, poi fammi 3 domande di verifica."
+    },
+    {
+      "id": "mb-creative",
+      "track": "Meta Blueprint",
+      "title": "Creative Strategy (Hook, Reels & Creative Fatigue)",
+      "duration": "~2,5 ore",
+      "exam_info": "Corsi gratuiti ufficiali Meta Blueprint",
+      "summary": "Creatività mobile-first 9:16, hook nei primi 3 secondi, A/B test creativi, diversificazione formati e gestione della creative fatigue.",
+      "lab_modules": ["Mod. 16", "Mod. 17", "Mod. 18"],
+      "url": "https://www.facebookblueprint.com/student/catalog/list?locale=it",
+      "search_query": "Meta Blueprint Creative Strategy Reels hook creative fatigue",
+      "gemini_prompt": "Agisci da tutor Meta Creative Strategy aggiornato al {YEAR}. Spiegami i principi pratici per creare Reel e inserzioni ad alto rendimento (hook, ritmo, creative fatigue) e come testarli con budget ridotto."
+    },
+    {
+      "id": "mb-science",
+      "track": "Meta Blueprint",
+      "title": "Marketing Science, Attribution & Conversions API",
+      "duration": "~3 ore",
+      "exam_info": "Corsi gratuiti · Certificazione proctored opzionale",
+      "summary": "Attribuzione click-through (7gg) vs view-through (1gg), Conversion Lift Studies, Event Match Quality (EMQ) e deduplicazione Pixel + CAPI.",
+      "lab_modules": ["Mod. 06", "Mod. 15"],
+      "url": "https://www.facebookblueprint.com/student/catalog/list?locale=it",
+      "search_query": "Meta Blueprint Attribution click-through view-through Conversion Lift CAPI",
+      "gemini_prompt": "Agisci da tutor Meta Marketing Science aggiornato al {YEAR}. Spiegami la differenza tra attribuzione 7-day click e 1-day view su Meta, cos'è l'Event Match Quality in CAPI e perché i numeri di Meta differiscono da GA4."
+    },
+    {
+      "id": "mb-policy",
+      "track": "Meta Blueprint",
+      "title": "Policy Pubblicitarie, Special Ad Categories & DSA UE",
+      "duration": "~1,5 ore",
+      "exam_info": "Corso gratuito ufficiale Meta",
+      "summary": "Categorie speciali (credito, lavoro, alloggi, politica), obblighi EU Digital Services Act (beneficiary/payor) e prevenzione blocchi account.",
+      "lab_modules": ["Mod. 11", "Mod. 14"],
+      "url": "https://www.facebookblueprint.com/student/catalog/list?locale=it",
+      "search_query": "Meta Ads Special Ad Categories EU Digital Services Act DSA beneficiary payor",
+      "gemini_prompt": "Spiegami con le regole aggiornate al {YEAR} come funzionano le Special Ad Categories su Meta e gli obblighi del Digital Services Act (DSA) in Unione Europea (beneficiary e payor) che abbiamo incontrato nella Sandbox API."
+    },
+    {
+      "id": "li-fundamentals",
+      "track": "LinkedIn Marketing Labs",
+      "title": "LinkedIn Marketing Fundamentals",
+      "duration": "~2,5 ore",
+      "exam_info": "Corso + esame di certificazione gratuito online",
+      "summary": "Ecosistema B2B, Campaign Manager, targeting professionale (ruolo, seniority, azienda, settore, dimensioni) e formati Sponsored Content / Lead Gen Forms.",
+      "lab_modules": ["Mod. 03", "Mod. 05", "Mod. 06"],
+      "url": "https://training.marketing.linkedin.com/",
+      "search_query": "LinkedIn Marketing Fundamentals certification LinkedIn Marketing Labs",
+      "gemini_prompt": "Agisci da tutor per la certificazione LinkedIn Marketing Fundamentals aggiornata al {YEAR}. Spiegami le basi del targeting B2B su LinkedIn (Job Title vs Job Function + Seniority), i Lead Gen Forms nativi e fammi 3 domande stile esame."
+    },
+    {
+      "id": "li-strategy",
+      "track": "LinkedIn Marketing Labs",
+      "title": "LinkedIn Marketing Strategy (Full-Funnel B2B & ABM)",
+      "duration": "~3 ore",
+      "exam_info": "Corso + certificazione gratuita online",
+      "summary": "Strategia full-funnel B2B (Brand Awareness → Demand Generation → Lead Capture), Account-Based Marketing (Matched Audiences) e budget minimo.",
+      "lab_modules": ["Mod. 06", "Mod. 08", "Mod. 19"],
+      "url": "https://training.marketing.linkedin.com/",
+      "search_query": "LinkedIn Marketing Strategy certification B2B ABM Matched Audiences",
+      "gemini_prompt": "Agisci da tutor per LinkedIn Marketing Strategy aggiornato al {YEAR}. Spiegami come impostare un funnel B2B su LinkedIn usando Matched Audiences / Account-Based Marketing e perché il CPC è più alto rispetto a Meta ma spesso più qualificato."
+    },
+    {
+      "id": "li-capi",
+      "track": "LinkedIn Marketing Labs",
+      "title": "LinkedIn Insight Tag, Conversion Tracking & Conversions API",
+      "duration": "~2 ore",
+      "exam_info": "Modulo gratuito su LinkedIn Marketing Labs",
+      "summary": "Installazione Insight Tag (via GTM / consenso GDPR), LinkedIn Conversions API server-side (hash SHA-256), Website Demographics e attribuzione B2B.",
+      "lab_modules": ["Mod. 10", "Mod. 11", "Mod. 15"],
+      "url": "https://training.marketing.linkedin.com/",
+      "search_query": "LinkedIn Insight Tag Conversions API server side LinkedIn Marketing Labs",
+      "gemini_prompt": "Spiegami con la documentazione aggiornata al {YEAR} come funzionano LinkedIn Insight Tag e LinkedIn Conversions API (confrontandoli con Meta CAPI che ho già costruito su n8n) e come gestire il consenso GDPR."
+    }
+  ],
+  "comparison": [
+    { "dimension": "Logica di domanda", "google": "Intent (domanda esplicita: l'utente sta cercando attivamente).", "meta": "Discovery (domanda latente: interrompi lo scroll con una creatività).", "linkedin": "Professional B2B (intercetti decisori aziendali per ruolo, settore e azienda)." },
+    { "dimension": "Leva di targeting", "google": "Keyword, match type, intenti di ricerca, remarketing.", "meta": "Algoritmo Broad/Advantage+, Custom & Lookalike Audiences, interessi.", "linkedin": "Job Title/Function, Seniority, Dimensione azienda, Settore, liste ABM." },
+    { "dimension": "Leva creativa", "google": "Testi RSA pertinenti alla query + qualità landing page.", "meta": "Video 9:16 (Reels), hook nei primi 3s, caroselli ad alta ritenzione.", "linkedin": "Document Ads (PDF), Thought Leader Ads, Lead Gen Forms nativi." },
+    { "dimension": "Costo medio (CPC/CPM)", "google": "Medio-alto (dipende dalla competizione sulla keyword).", "meta": "Basso-medio (ideale per scalare volumi e test creativi).", "linkedin": "Alto (CPC spesso 4–10+ €), giustificato da ticket medio B2B elevato." },
+    { "dimension": "Attribuzione tipica", "google": "Data-driven (GA4 / Google Ads) basata sui percorsi di clic.", "meta": "7-day click + 1-day view (include anche visualizzazioni senza clic).", "linkedin": "Click-through + view-through + Company Engagement Report (multi-decisore)." },
+    { "dimension": "Certificazioni", "google": "Gratuite su Skillshop (rinnovo annuale).", "meta": "Corsi gratuiti · Esami proctored ufficiali a pagamento.", "linkedin": "Gratuite su LinkedIn Marketing Labs." }
+  ],
+  "quiz": [
+    {
+      "track": "Google Skillshop",
+      "q": "In Google Ads Search, cosa determina principalmente la posizione (Ad Rank) di un annuncio nell'asta?",
+      "options": [
+        "Solo l'offerta massima (Max CPC) impostata dall'inserzionista.",
+        "La combinazione di offerta, qualità dell'annuncio/landing (Quality Score), contesto della ricerca e impatto atteso degli asset.",
+        "Esclusivamente il budget giornaliero totale della campagna."
+      ],
+      "answer": 1,
+      "explain": "L'Ad Rank non premia solo chi paga di più: un annuncio molto pertinente con buona landing page (alto Quality Score) può superare un concorrente che offre un CPC più alto."
+    },
+    {
+      "track": "Google Skillshop",
+      "q": "Qual è il modello di attribuzione predefinito in Google Analytics 4 (GA4)?",
+      "options": [
+        "Last-click puro (100% all'ultimo clic).",
+        "First-click (100% al primo punto di contatto).",
+        "Data-driven (distribuisce il credito tra i touchpoint in base ai dati reali di conversione)."
+      ],
+      "answer": 2,
+      "explain": "GA4 utilizza l'attribuzione Data-Driven come standard, stimando il contributo marginale di ciascun canale lungo il percorso dell'utente."
+    },
+    {
+      "track": "Google Skillshop",
+      "q": "Perché il GA4 Measurement Protocol (usato nel Modulo 15) è utile insieme al tag nel browser?",
+      "options": [
+        "Permette di inviare eventi server-to-server (es. lead confermati nel CRM o acquisti POS offline) anche senza browser.",
+        "Sostituisce completamente il consenso GDPR.",
+        "Serve solo per modificare il CSS del sito."
+      ],
+      "answer": 0,
+      "explain": "Il Measurement Protocol consente di registrare conversioni lato server (CRM, Stripe POS, backend n8n) collegandole al client_id, sempre nel rispetto del consenso."
+    },
+    {
+      "track": "Google Skillshop",
+      "q": "Quando un utente rifiuta i cookie in Consent Mode v2 (Advanced), cosa succede ai ping verso Google?",
+      "options": [
+        "Vengono impostati comunque tutti i cookie pubblicitari _gcl_au.",
+        "Non vengono scritti cookie di profilazione; vengono inviati solo ping anonimi senza cookie per la modellazione statistica (se Advanced Mode è attivo).",
+        "Il sito smette di caricarsi."
+      ],
+      "answer": 1,
+      "explain": "In Advanced Consent Mode i cookie restano bloccati ('denied'), mentre in Basic Mode (come nel nostro Marketing Lab) non parte neppure alcun ping prima del consenso."
+    },
+    {
+      "track": "Meta Blueprint",
+      "q": "Cosa significa la 'Learning Phase' (Fase di apprendimento) su Meta Ads?",
+      "options": [
+        "Il periodo iniziale in cui l'algoritmo esplora chi converte meglio; tipicamente si stabilizza dopo circa 50 eventi di ottimizzazione a settimana per Ad Set.",
+        "Un corso obbligatorio prima di aprire Ads Manager.",
+        "Un blocco permanente dell'account pubblicitario."
+      ],
+      "answer": 0,
+      "explain": "Durante la Learning Phase le performance oscillano di più. Modifiche frequenti al budget o al targeting la resettano; serve consolidare gli Ad Set per raggiungere ~50 eventi/settimana."
+    },
+    {
+      "track": "Meta Blueprint",
+      "q": "Perché Meta Ads riporta spesso più conversioni rispetto a Google Analytics 4 per la stessa campagna?",
+      "options": [
+        "Perché GA4 non riesce a tracciare il traffico da mobile.",
+        "Perché Meta di default conta anche le conversioni '1-day view' (utenti che hanno visto l'annuncio senza cliccarlo e poi sono entrati da Google/Direct) oltre a '7-day click'.",
+        "Perché Meta raddoppia volontariamente tutti i numeri."
+      ],
+      "answer": 1,
+      "explain": "La differenza tra view-through (Meta) e click-based/data-driven (GA4) è la causa numero uno delle discrepanze tra le due piattaforme."
+    },
+    {
+      "track": "Meta Blueprint",
+      "q": "Quale coppia di parametri garantisce la deduplicazione corretta tra Meta Pixel (browser) e Meta CAPI (server)?",
+      "options": [
+        "Stesso event_name e stesso event_id univoco per ogni azione (inviati entro ~48 ore).",
+        "Stessa password dell'account Facebook.",
+        "Stesso titolo della pagina HTML."
+      ],
+      "answer": 0,
+      "explain": "È esattamente ciò che abbiamo implementato nel Modulo 15: Pixel e CAPI inviano lo stesso event_name e lo stesso event_id (es. lead_<uuid>) così Meta conta 1 sola conversione."
+    },
+    {
+      "track": "Meta Blueprint",
+      "q": "In Unione Europea, quando crei un Ad Set con targeting Italia su Meta Marketing API (come visto nel Modulo 14), cosa richiede il Digital Services Act (DSA)?",
+      "options": [
+        "Solo il numero di follower della pagina Instagram.",
+        "I campi obbligatori dsa_beneficiary e dsa_payor (chi beneficia e chi paga l'inserzione).",
+        "La pubblicazione obbligatoria di almeno 3 Reel al giorno."
+      ],
+      "answer": 1,
+      "explain": "Nel Modulo 14 la Sandbox Meta ci ha restituito l'errore reale (subcode 3858081) proprio perché il DSA UE impone trasparenza su beneficiario e pagatore degli annunci."
+    },
+    {
+      "track": "LinkedIn Marketing Labs",
+      "q": "Qual è il principale errore nel targeting B2B su LinkedIn usando solo i 'Job Title'?",
+      "options": [
+        "I Job Title sono spesso troppo frammentati o creativi: combinare 'Job Function' + 'Seniority' (e dimensione azienda) raggiunge un pubblico molto più completo e meno costoso.",
+        "LinkedIn non permette di selezionare i Job Title.",
+        "I Job Title funzionano solo per campagne B2C."
+      ],
+      "answer": 0,
+      "explain": "Molti professionisti usano titoli atipici; usare Funzione lavorativa + Livello di anzianità evita di perdere decisori reali e riduce la competizione d'asta."
+    },
+    {
+      "track": "LinkedIn Marketing Labs",
+      "q": "Quale vantaggio offrono i 'LinkedIn Lead Gen Forms' nativi rispetto a una landing page esterna?",
+      "options": [
+        "Non richiedono alcuna informazione di contatto.",
+        "Si pre-compilano automaticamente con i dati del profilo LinkedIn dell'utente riducendo l'attrito (tasso di compilazione più alto), pur richiedendo poi un buon follow-up CRM.",
+        "Azzerrano completamente il costo per clic."
+      ],
+      "answer": 1,
+      "explain": "I moduli nativi riducono l'abbandono su mobile; vanno però collegati via webhook/n8n al CRM per qualificare e ricontattare subito il lead."
+    },
+    {
+      "track": "LinkedIn Marketing Labs",
+      "q": "Cos'è l'Account-Based Marketing (ABM) su LinkedIn tramite Matched Audiences?",
+      "options": [
+        "Caricare una lista di aziende target (es. CSV con nomi e domini aziendali) e incrociarla con seniority/ruoli specifici per mostrare annunci solo ai decisori di quelle aziende.",
+        "Pubblicare post organici ogni ora sulla pagina aziendale.",
+        "Inviare messaggi spam automatici a tutti i contatti."
+      ],
+      "answer": 0,
+      "explain": "L'ABM è la vera arma distintiva di LinkedIn nel B2B: concentra il budget solo sulle aziende ad alto potenziale."
+    },
+    {
+      "track": "LinkedIn Marketing Labs",
+      "q": "Come si chiama il tag di tracciamento browser di LinkedIn (equivalente al Meta Pixel) che si affianca alla LinkedIn Conversions API?",
+      "options": [
+        "LinkedIn Search Console.",
+        "LinkedIn Insight Tag.",
+        "LinkedIn Tag Manager."
+      ],
+      "answer": 1,
+      "explain": "Il LinkedIn Insight Tag (caricabile via GTM dopo consenso GDPR) traccia conversioni, crea pubblici di retargeting e sblocca i Website Demographics B2B, integrabile con LinkedIn CAPI lato server."
+    }
+  ]
+}

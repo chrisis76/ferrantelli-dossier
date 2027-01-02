@@ -67,6 +67,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://ferrantelli-dossier.netlify.app/apps/marketing-lab/setup-e-link/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ferrantelli-dossier.netlify.app/apps/marketing-lab/modulo-01-tracking/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
@@ -135,6 +141,12 @@
   <url>
     <loc>https://ferrantelli-dossier.netlify.app/apps/marketing-lab/modulo-12-automazione-avanzata-n8n-ga4/</loc>
     <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ferrantelli-dossier.netlify.app/apps/marketing-lab/modulo-13-studio_da_eseguire/</loc>
+    <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

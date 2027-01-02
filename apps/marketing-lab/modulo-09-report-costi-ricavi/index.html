@@ -26,26 +26,57 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modulo 09 — Report Costi/Ricavi &amp; Automazione n8n</title>
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <p class="back-link"><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-      <div class="header-row">
-        <div>
-          <div class="eyebrow">Modulo 09 · Consolidamento &amp; Automazione</div>
-          <h1>Report Costi / Ricavi &amp; Webhook n8n</h1>
-          <p class="subtitle">Aggrega in automatico i dati dei Moduli 06, 07 e 08, calcola ROI, ROAS, Margine e Saldo IVA, e invia il riepilogo a n8n.</p>
-        </div>
-        <div class="nav-links">
-          <a class="btn-link" href="../modulo-07-monetizzazione-adsense/index.html">Mod. 07 Ricavi</a>
-          <a class="btn-link" href="../modulo-08-costi-campagne/index.html">Mod. 08 Costi</a>
-          <a class="btn-link active" href="index.html">Mod. 09 Report</a>
-          <button type="button" id="btn-reload">Ricarica dati</button>
-          <a class="btn-link" href="DOC.md">DOC.md</a>
-        </div>
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 09</span>
+        <h1>Report Costi/Ricavi, ROI &amp; n8n</h1>
+        <p class="subtitle">Consolidamento Mod. 06/07/08, Margine netto, ROI, ROAS, Saldo IVA e invio automatico a Google Sheets e Telegram.</p>
       </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-tools">
+          <span class="mklab-nav-label">Strumenti collegati</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn tool" href="../modulo-07-monetizzazione-adsense/index.html">💶 Ricavi (Mod. 07)</a>
+            <a class="mklab-nav-btn tool" href="../modulo-08-costi-campagne/index.html">🧾 Costi (Mod. 08)</a>
+            <a class="mklab-nav-btn tool" href="../modulo-12-automazione-avanzata-n8n-ga4/index.html">⏰ Automazione GA4 (Mod. 12)</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+            <a class="mklab-nav-btn" href="./WORKFLOW_N8N.md">⚙️ Workflow n8n JSON</a>
+          </div>
+        </div>
+      </nav>
     </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>È il cruscotto economico centrale: unisce automaticamente i lead (Mod. 06), i ricavi (Mod. 07) e i costi (Mod. 08), calcola Margine netto, ROI, ROAS e Saldo IVA, e con un clic invia il report su Google Sheets e Telegram tramite n8n.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🧩</div><div class="mklab-flow-title">1. Unione Dati</div><div class="mklab-flow-sw">Mod. 06 + 07 + 08</div><div class="mklab-flow-desc">Legge lead, ricavi netti e costi netti.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step ai"><div class="mklab-flow-icon">🧮</div><div class="mklab-flow-title">2. KPI Economici</div><div class="mklab-flow-sw">Margine · ROI · IVA</div><div class="mklab-flow-desc">Calcola redditività reale in tempo reale.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">⚙️</div><div class="mklab-flow-title">3. Automazione</div><div class="mklab-flow-sw">n8n Webhook POST</div><div class="mklab-flow-desc">Riceve il riepilogo e lo instrada.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📨</div><div class="mklab-flow-title">4. Storico & Chat</div><div class="mklab-flow-sw">Google Sheets + Telegram</div><div class="mklab-flow-desc">Salva la riga mensile e invia il report.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
     <!-- Stato sorgenti lette da localStorage -->
     <section class="card" aria-label="Stato sorgenti dati">
@@ -447,5 +478,9 @@
 
     buildReport();
   </script>
+
+  <div class="mklab-ext-links" data-module="Mod. 09"></div>
+  <script src="../shared/platform-links.js"></script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

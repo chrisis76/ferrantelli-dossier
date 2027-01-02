@@ -24,25 +24,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modulo 08 — Costi Campagne &amp; Operativi</title>
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <p class="back-link"><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-      <div class="header-row">
-        <div>
-          <div class="eyebrow">Modulo 08 · Simulazione Locale</div>
-          <h1>Costi Campagne &amp; Operativi</h1>
-          <p class="subtitle">Registro spese con scorporo IVA automatico, calcolo CPL medio e ripartizione per categoria per il Modulo 09.</p>
-        </div>
-        <div class="nav-links">
-          <a class="btn-link" href="../modulo-07-monetizzazione-adsense/index.html">Mod. 07 Ricavi</a>
-          <a class="btn-link active" href="index.html">Mod. 08 Costi</a>
-          <a class="btn-link" href="../modulo-09-report-costi-ricavi/index.html">Mod. 09 Report</a>
-          <a class="btn-link" href="DOC.md">DOC.md</a>
-        </div>
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 08</span>
+        <h1>Costi Campagne &amp; Operativi (IVA)</h1>
+        <p class="subtitle">Registro spese Meta Ads, Google Ads e Tool/SaaS con scorporo IVA automatico e calcolo CPL.</p>
       </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-tools">
+          <span class="mklab-nav-label">Strumenti collegati</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn tool" href="../modulo-07-monetizzazione-adsense/index.html">💶 Monetizzazione (Mod. 07)</a>
+            <a class="mklab-nav-btn tool" href="../modulo-09-report-costi-ricavi/index.html">📊 Report Costi/Ricavi (Mod. 09)</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
     </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Un registro ordinato per tenere sotto controllo tutte le spese di marketing (Meta Ads, Google Ads e abbonamenti software) con scorporo IVA automatico e calcolo del costo per clic (CPC) e per contatto (CPL).</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🧾</div><div class="mklab-flow-title">1. Registro Spese</div><div class="mklab-flow-sw">Form HTML</div><div class="mklab-flow-desc">Inserisci costi Ads, tool, clic e lead.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step ai"><div class="mklab-flow-icon">🧮</div><div class="mklab-flow-title">2. Calcolo Netto</div><div class="mklab-flow-sw">Scorporo IVA + CPL</div><div class="mklab-flow-desc">Ricava costo netto e costo per lead.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">💾</div><div class="mklab-flow-title">3. Archivio Locale</div><div class="mklab-flow-sw">localStorage</div><div class="mklab-flow-desc">Persiste le spese e le passa al Mod. 09.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">📉</div><div class="mklab-flow-title">4. Controllo Budget</div><div class="mklab-flow-sw">Modulo 09</div><div class="mklab-flow-desc">Confronta costi e ricavi sullo stesso piano.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
     <!-- Sezione 1: KPI sintetici -->
     <section class="kpi-grid" aria-label="Riepilogo costi">
@@ -528,5 +558,6 @@
     updateVatPreview();
     render();
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

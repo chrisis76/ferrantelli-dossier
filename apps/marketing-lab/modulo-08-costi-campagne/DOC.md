@@ -1,5 +1,20 @@
 # Modulo 08 — Costi Campagne & Operativi
 
+<!-- MKLAB:DIDACTIC:START -->
+## In parole semplici: cos'è e a cosa serve
+
+Un registro ordinato per tenere sotto controllo tutte le spese di marketing (Meta Ads, Google Ads e abbonamenti software) con scorporo IVA automatico e calcolo del costo per clic (CPC) e per contatto (CPL).
+
+## Come ricrearlo passo passo (Guida Didattica)
+
+1. Crea il form spese diviso per categoria (Meta Ads, Google Ads, Tool/SaaS) con aliquota IVA.
+2. Calcola automaticamente imponibile netto, IVA a credito, CPC e CPL.
+3. Salva le voci in `localStorage` (`m08_costs_entries`) con filtri ed export.
+4. Collega il totale costi al Modulo 09 per calcolare il ROI reale.
+<!-- MKLAB:DIDACTIC:END -->
+
+---
+
 ## Obiettivo
 Registrare, classificare e analizzare i costi pubblicitari (**Meta Ads**, **Google Ads**) e operativi (**Tool / SaaS / Hosting**, **Altro**) con **scorporo automatico dell'IVA**, calcolando **CPL medio** e incidenza per categoria per preparare i dati destinati al report di bilancio del **Modulo 09**.
 
@@ -22,3 +37,12 @@ Registrare, classificare e analizzare i costi pubblicitari (**Meta Ads**, **Goog
 2. Nel form verifica il funzionamento di **Modalità importo**: inserisci `122,00 €` con `Totale lordo (scorpora IVA)` e `22%` → l'anteprima deve mostrare **Imponibile `100,00 €` + IVA `22,00 €` = Totale `122,00 €`**.
 3. Clicca **Compila esempio rapido** → **Aggiungi voce** e controlla che i 5 KPI in alto, le barre di ripartizione per categoria e la tabella si aggiornino subito.
 4. Testa i filtri per categoria/ricerca e il pulsante **Esporta JSON** (il file scaricato include `amount_net`, `vat_rate`, `vat_amount` e `amount_gross`).
+
+---
+
+## Sotto il cofano: Anatomia di `index.html`
+
+- **Cosa c'è dentro `index.html`:** Registro spese Meta Ads, Google Ads e Tool/SaaS con scorporo IVA automatico, calcolo CPL e persistenza in `localStorage` (`m08_costs_entries`) + `../shared/consent.js`.
+- **Da dove arrivano i dati:** Inserimenti manuali salvati in `localStorage` (letti poi dal Modulo 09 per calcolare margine, ROI e ROAS).
+- **Perché l'abbiamo costruito così:** Centralizza costi pubblicitari e costi fissi software in un formato omogeneo sull'imponibile netto, pronto per il consolidamento economico.
+- **Alternative possibili:** Usare connettori automatici di spesa come Supermetrics, Funnel.io o Adspirer verso BigQuery/Sheets.

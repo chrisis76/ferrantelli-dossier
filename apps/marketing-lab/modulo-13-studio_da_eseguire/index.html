@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 13 — Studio &amp; Certificazioni (Google Skillshop, Meta Blueprint, LinkedIn Marketing Labs)</title>
+  <meta name="description" content="Hub interattivo di studio e certificazioni ufficiali per Google Skillshop, Meta Blueprint e LinkedIn Marketing Labs: tracker progressi, confronto strategico, quiz stile esame e aiuti evergreen Google/Gemini.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --info: #a78bfa;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 90px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; max-width: 74ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn.active { background: rgba(56, 189, 248, 0.18); border-color: var(--accent); color: #f8fafc; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 { font-size: 16px; color: #f8fafc; margin-bottom: 10px; }
+    .lead { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; max-width: 84ch; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kpi-val { font-size: 21px; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+    .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .prog-track { height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #34d399, #38bdf8); width: 0%; transition: width 0.35s ease; }
+
+    /* Track filter & course cards */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 12px;
+    }
+    .course-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .course-card.done { border-color: rgba(52, 211, 153, 0.45); opacity: 0.85; }
+    .course-top { display: flex; align-items: flex-start; gap: 9px; }
+    .course-top input { margin-top: 4px; cursor: pointer; transform: scale(1.1); }
+    .course-title { font-size: 14.5px; font-weight: 700; color: #f8fafc; }
+    .course-card.done .course-title { text-decoration: line-through; color: var(--ok); }
+    .course-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .course-desc { font-size: 12.5px; color: var(--muted); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.14);
+      color: var(--info);
+    }
+    .pill.google { background: rgba(52, 211, 153, 0.14); color: var(--ok); }
+    .pill.meta { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .pill.linkedin { background: rgba(251, 191, 36, 0.14); color: var(--warn); }
+    .pill.mod { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+    .course-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+    }
+    .act-btn:hover { background: rgba(56, 189, 248, 0.22); color: #f8fafc; }
+    .act-btn.google { border-color: rgba(52, 211, 153, 0.35); background: rgba(52, 211, 153, 0.1); color: var(--ok); }
+    .act-btn.gemini { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.12); color: var(--warn); }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-2); }
+    .callout {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .quiz-q { font-size: 13.5px; font-weight: 600; color: #f8fafc; margin: 6px 0 10px; }
+    .quiz-opts { display: flex; flex-direction: column; gap: 6px; }
+    .quiz-opt {
+      text-align: left;
+      font-size: 12.5px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--accent); }
+    .quiz-opt.correct { background: rgba(52, 211, 153, 0.16); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+    .quiz-opt.wrong { background: rgba(251, 113, 133, 0.16); border-color: var(--rose); color: var(--rose); }
+    .quiz-exp { margin-top: 8px; font-size: 12px; color: var(--muted); display: none; }
+    .quiz-exp.show { display: block; }
+    .toast {
+      position: fixed; top: 18px; right: 18px; z-index: 10000;
+      background: #0b1220; border: 1px solid var(--warn); color: #f8fafc;
+      padding: 12px 16px; border-radius: 10px; font-size: 13px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5); display: none; max-width: 380px;
+    }
+    .toast.show { display: block; }
+    footer {
+      text-align: center; font-size: 12px; color: var(--muted);
+      margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--border);
+    }
+  </style>
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
+</head>
+<body>
+  <div class="toast" id="toastBox"></div>
+
+  <div class="container">
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 13</span>
+        <h1>Studio &amp; Certificazioni (Google, Meta, LinkedIn)</h1>
+        <p class="subtitle">Percorso interattivo su Google Skillshop, Meta Blueprint e LinkedIn Marketing Labs con tracker progressi, tutor Gemini e quiz 12 domande.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Un percorso di studio guidato e interattivo sui 3 ecosistemi pubblicitari principali (Google Skillshop, Meta Blueprint, LinkedIn Marketing Labs), collegato ai moduli pratici che hai già costruito, con progressi salvati, quiz stile esame e tutor Gemini aggiornato all'anno corrente.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📚</div><div class="mklab-flow-title">1. Catalogo Corsi</div><div class="mklab-flow-sw">data/study_plan.json</div><div class="mklab-flow-desc">10 corsi ufficiali Google, Meta e LinkedIn.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step ai"><div class="mklab-flow-icon">✨</div><div class="mklab-flow-title">2. Studio Evergreen</div><div class="mklab-flow-sw">Google + Tutor Gemini</div><div class="mklab-flow-desc">Link aggiornati all'anno corrente a 0 €.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">🧪</div><div class="mklab-flow-title">3. Pratica nel Lab</div><div class="mklab-flow-sw">Moduli 01–19</div><div class="mklab-flow-desc">Ogni concetto rimanda al modulo pratico.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🏆</div><div class="mklab-flow-title">4. Verifica Quiz</div><div class="mklab-flow-sw">12 Domande Esame</div><div class="mklab-flow-desc">Correzione immediata e miglior punteggio.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
+
+    <!-- PROGRESSO -->
+    <section>
+      <h2>Stato Avanzamento Studio (salvato nel browser)</h2>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-label">Progresso Totale</div>
+          <div class="kpi-val" id="kpiTotal">0 / 10</div>
+          <div class="kpi-sub" id="kpiPct">0% completato</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Google Skillshop</div>
+          <div class="kpi-val" id="kpiGoogle">0 / 3</div>
+          <div class="kpi-sub">GA4 · Measurement · Search</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Meta Blueprint</div>
+          <div class="kpi-val" id="kpiMeta">0 / 4</div>
+          <div class="kpi-sub">Buying · Creative · Science · DSA</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">LinkedIn Marketing Labs</div>
+          <div class="kpi-val" id="kpiLinkedin">0 / 3</div>
+          <div class="kpi-sub">Fundamentals · B2B · CAPI</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Miglior Punteggio Quiz</div>
+          <div class="kpi-val" id="kpiQuiz" style="color:var(--ok);">—</div>
+          <div class="kpi-sub">12 domande stile esame</div>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+    </section>
+
+    <!-- CORSI INTERATTIVI -->
+    <section>
+      <h2>1. Percorso di Studio &amp; Collegamento ai Moduli Pratici</h2>
+      <p class="lead">Spunta i corsi man mano che li completi. Ogni scheda mostra in quali moduli del Marketing Lab hai già messo in pratica quell'argomento e ti permette di aprire il corso ufficiale, cercare guide aggiornate al <span id="dynYear">—</span> su Google o farti interrogare da Gemini.</p>
+      <div class="filter-row">
+        <button type="button" class="btn active" data-track="ALL">Tutti i percorsi (10)</button>
+        <button type="button" class="btn" data-track="Google Skillshop">Google Skillshop (3)</button>
+        <button type="button" class="btn" data-track="Meta Blueprint">Meta Blueprint (4)</button>
+        <button type="button" class="btn" data-track="LinkedIn Marketing Labs">LinkedIn Marketing Labs (3)</button>
+      </div>
+      <div class="courses-grid" id="coursesGrid"></div>
+    </section>
+
+    <!-- CONFRONTO STRATEGICO A 3 -->
+    <section>
+      <h2>2. Confronto Strategico: Google vs Meta vs LinkedIn</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimensione</th>
+              <th>Google Ads / GA4 (Intent)</th>
+              <th>Meta Ads (Discovery)</th>
+              <th>LinkedIn Ads (B2B)</th>
+            </tr>
+          </thead>
+          <tbody id="compBody"></tbody>
+        </table>
+      </div>
+      <div class="callout">
+        <strong>Perché i numeri delle 3 piattaforme non coincidono mai con GA4?</strong><br>
+        Meta (7-day click + 1-day view) e LinkedIn includono anche le conversioni <em>view-through</em> (utenti che hanno visto l'annuncio senza cliccarlo e poi sono entrati da Google o Direct), mentre GA4 usa un modello <em>data-driven</em> basato sui clic e sulle sessioni. Per questo nel <strong>Modulo 09</strong> e nel <strong>Modulo 15</strong> teniamo sempre un log neutrale sul nostro database!
+      </div>
+    </section>
+
+    <!-- QUIZ STILE ESAME -->
+    <section>
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+        <h2 style="margin:0;">3. Quiz di Autovalutazione (12 Domande Stile Esame)</h2>
+        <button type="button" class="btn" id="btnResetQuiz">↺ Ricomincia Quiz</button>
+      </div>
+      <p class="lead">Metti alla prova subito i concetti chiave di Google Skillshop, Meta Blueprint e LinkedIn Marketing Labs (4 domande per piattaforma) con spiegazione immediata.</p>
+      <div id="quizContainer"></div>
+    </section>
+
+    <div class="mklab-ext-links" data-module="Mod. 13"></div>
+    <script src="../shared/platform-links.js"></script>
+
+    <footer>
+      Marketing Lab · Modulo 13 — Studio &amp; Certificazioni · 0 tracker, 0 CDN esterne · Progresso salvato solo nel browser locale
+    </footer>
+  </div>
+
+  <script src="../shared/consent.js"></script>
+  <script>
+    const STUDY_KEY = 'mklab_mod13_courses_v1';
+    const QUIZ_BEST_KEY = 'mklab_mod13_quiz_best_v1';
+    const YEAR = new Date().getFullYear();
+    document.getElementById('dynYear').textContent = YEAR;
+
+    let db = null;
+    let activeTrack = 'ALL';
+    let doneMap = {};
+    let quizAnswered = {};
+    let toastTimer = null;
+
+    try { doneMap = JSON.parse(localStorage.getItem(STUDY_KEY) || '{}') || {}; } catch (_e) { doneMap = {}; }
+
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+    }
+
+    function trackClass(track) {
+      if (track.includes('Google')) return 'google';
+      if (track.includes('Meta')) return 'meta';
+      return 'linkedin';
+    }
+
+    window.studyWithGemini = async function (courseId) {
+      if (!db) return;
+      const c = db.courses.find(x => x.id === courseId);
+      if (!c) return;
+      const prompt = (c.gemini_prompt || `Spiegami ${c.title} aggiornato al {YEAR}`).replace(/\{YEAR\}/g, String(YEAR));
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast('✓ Prompt tutor copiato! Incollalo su Gemini (Ctrl+V) per studiare o farti interrogare.');
+      } catch (_e) {
+        showToast('Apro Gemini: incolla il titolo del corso per iniziare la sessione di studio.');
+      }
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    };
+
+    function updateKPIs() {
+      if (!db) return;
+      const all = db.courses;
+      const doneAll = all.filter(c => doneMap[c.id]).length;
+      const pct = all.length ? Math.round((doneAll / all.length) * 100) : 0;
+
+      const countTrack = (t) => {
+        const sub = all.filter(c => c.track === t);
+        return `${sub.filter(c => doneMap[c.id]).length} / ${sub.length}`;
+      };
+
+      document.getElementById('kpiTotal').textContent = `${doneAll} / ${all.length}`;
+      document.getElementById('kpiPct').textContent = `${pct}% completato`;
+      document.getElementById('kpiGoogle').textContent = countTrack('Google Skillshop');
+      document.getElementById('kpiMeta').textContent = countTrack('Meta Blueprint');
+      document.getElementById('kpiLinkedin').textContent = countTrack('LinkedIn Marketing Labs');
+      document.getElementById('progFill').style.width = `${pct}%`;
+
+      const best = localStorage.getItem(QUIZ_BEST_KEY);
+      document.getElementById('kpiQuiz').textContent = best ? `${best} / ${db.quiz.length}` : '—';
+    }
+
+    function renderCourses() {
+      const list = db.courses.filter(c => activeTrack === 'ALL' || c.track === activeTrack);
+      const grid = document.getElementById('coursesGrid');
+      grid.innerHTML = list.map(c => {
+        const isDone = Boolean(doneMap[c.id]);
+        const gUrl = `https://www.google.com/search?q=${encodeURIComponent((c.search_query || c.title) + ' ' + YEAR)}`;
+        return `
+          <article class="course-card ${isDone ? 'done' : ''}" data-id="${esc(c.id)}">
+            <div class="course-top">
+              <input type="checkbox" ${isDone ? 'checked' : ''} aria-label="Segna completato ${esc(c.title)}">
+              <div>
+                <div class="course-title">${esc(c.title)}</div>
+                <div class="course-meta">${esc(c.duration)} · ${esc(c.exam_info)}</div>
+              </div>
+            </div>
+            <div class="pill-row">
+              <span class="pill ${trackClass(c.track)}">${esc(c.track)}</span>
+              ${(c.lab_modules || []).map(m => `<span class="pill mod">${esc(m)}</span>`).join('')}
+            </div>
+            <p class="course-desc">${esc(c.summary)}</p>
+            <div class="course-actions">
+              <a class="act-btn" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">↗ Apri corso</a>
+              <a class="act-btn google" href="${gUrl}" target="_blank" rel="noopener noreferrer">🔍 Google (${YEAR})</a>
+              <button type="button" class="act-btn gemini" onclick="studyWithGemini('${esc(c.id)}')">✨ Tutor Gemini</button>
+            </div>
+          </article>`;
+      }).join('');
+
+      grid.querySelectorAll('.course-card input[type="checkbox"]').forEach(chk => {
+        chk.addEventListener('change', (e) => {
+          const card = e.target.closest('.course-card');
+          const id = card.getAttribute('data-id');
+          doneMap[id] = e.target.checked;
+          card.classList.toggle('done', e.target.checked);
+          try { localStorage.setItem(STUDY_KEY, JSON.stringify(doneMap)); } catch (_e) {}
+          updateKPIs();
+        });
+      });
+    }
+
+    function renderComparison() {
+      document.getElementById('compBody').innerHTML = db.comparison.map(r => `
+        <tr>
+          <td><strong>${esc(r.dimension)}</strong></td>
+          <td>${esc(r.google)}</td>
+          <td>${esc(r.meta)}</td>
+          <td>${esc(r.linkedin)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderQuiz() {
+      quizAnswered = {};
+      const box = document.getElementById('quizContainer');
+      box.innerHTML = db.quiz.map((item, qIdx) => `
+        <div class="quiz-item" data-q="${qIdx}">
+          <span class="pill ${trackClass(item.track)}">${esc(item.track)} · Domanda ${qIdx + 1}/${db.quiz.length}</span>
+          <div class="quiz-q">${esc(item.q)}</div>
+          <div class="quiz-opts">
+            ${item.options.map((opt, oIdx) => `<button type="button" class="quiz-opt" data-o="${oIdx}">${esc(opt)}</button>`).join('')}
+          </div>
+          <div class="quiz-exp" id="exp-${qIdx}">💡 ${esc(item.explain)}</div>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qCard = btn.closest('.quiz-item');
+          const qIdx = Number(qCard.getAttribute('data-q'));
+          if (quizAnswered[qIdx] !== undefined) return;
+          const chosen = Number(btn.getAttribute('data-o'));
+          const correct = db.quiz[qIdx].answer;
+          quizAnswered[qIdx] = chosen === correct;
+
+          qCard.querySelectorAll('.quiz-opt').forEach(b => {
+            const idx = Number(b.getAttribute('data-o'));
+            if (idx === correct) b.classList.add('correct');
+            else if (idx === chosen) b.classList.add('wrong');
+          });
+          document.getElementById(`exp-${qIdx}`).classList.add('show');
+
+          const score = Object.values(quizAnswered).filter(Boolean).length;
+          const prevBest = Number(localStorage.getItem(QUIZ_BEST_KEY) || 0);
+          if (score > prevBest) {
+            try { localStorage.setItem(QUIZ_BEST_KEY, String(score)); } catch (_e) {}
+          }
+          updateKPIs();
+        });
+      });
+    }
+
+    async function init() {
+      const res = await fetch('./data/study_plan.json', { cache: 'no-store' });
+      db = await res.json();
+
+      document.querySelectorAll('[data-track]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTrack = btn.getAttribute('data-track');
+          document.querySelectorAll('[data-track]').forEach(b => b.classList.toggle('active', b === btn));
+          renderCourses();
+        });
+      });
+      document.getElementById('btnResetQuiz').addEventListener('click', renderQuiz);
+
+      updateKPIs();
+      renderCourses();
+      renderComparison();
+      renderQuiz();
+    }
+
+    init();
+  </script>
+</body>
+</html>

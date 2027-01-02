@@ -280,24 +280,49 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
   </style>
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
         <span class="badge">Marketing Lab · Modulo 16</span>
         <h1>Social Publishing &amp; Organic Analytics</h1>
-        <p class="subtitle">
-          Gestione e monitoraggio organico per <strong>Pagina Facebook</strong> e <strong>Instagram Creator</strong>
-          tramite Meta Graph API (<code>v27.0</code>), n8n e MCP.
-        </p>
+        <p class="subtitle">Pubblicazione reale su Pagina Facebook e Instagram Creator tramite Meta Graph API v27.0, token permanente e metriche organiche via n8n.</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="modulo_16_doc_md.md">Leggi DOC</a>
-        <a class="btn" href="../index.html">← Marketing Lab</a>
-        <a class="btn" href="../../../index.html">← Dossier</a>
-      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+            <a class="mklab-nav-btn" href="./WORKFLOW_N8N.md">⚙️ Workflow n8n JSON</a>
+          </div>
+        </div>
+      </nav>
     </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Mostra come pubblicare un video/Reel in parallelo sulla Pagina Facebook e su Instagram Creator tramite API ufficiali Meta (con token permanente senza scadenza) e rileggere automaticamente le statistiche reali dei post.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">🔑</div><div class="mklab-flow-title">1. Token Permanente</div><div class="mklab-flow-sw">Python + Meta API</div><div class="mklab-flow-desc">Scambia il token temporaneo in PAGE token.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">🎬</div><div class="mklab-flow-title">2. Pubblicazione</div><div class="mklab-flow-sw">n8n → IG Reel + FB</div><div class="mklab-flow-desc">Crea container IG (polling) e pubblica su FB.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📈</div><div class="mklab-flow-title">3. Insights Reali</div><div class="mklab-flow-sw">n8n Stats Monitor</div><div class="mklab-flow-desc">Legge like, commenti, share e views reali.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🖥️</div><div class="mklab-flow-title">4. Dashboard</div><div class="mklab-flow-sw">Webhook GET + HTML</div><div class="mklab-flow-desc">Mostra i numeri aggiornati in pagina.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
     <section>
       <div class="stats-header">
@@ -362,67 +387,12 @@
       </div>
     </section>
 
-    <section>
-      <h2>Documentazione del Modulo 16</h2>
-      <ul class="doc-list">
-        <li>
-          <a href="modulo_16_doc_md.md">
-            <strong>Panoramica &amp; Piano di attuazione</strong>
-            <span>modulo_16_doc_md.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="modulo_16_token_permessi_e_api.md">
-            <strong>Token, permessi e Pages / Instagram API</strong>
-            <span>modulo_16_token_permessi_e_api.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="modulo_16_guida_completa_instagram_api_permessi_e_publishing.md">
-            <strong>Guida completa Instagram API &amp; Publishing</strong>
-            <span>modulo_16_guida_completa_instagram_api_permessi_e_publishing.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="modulo_16_workflow_n8n_publishing_e_insights.md">
-            <strong>Workflow n8n: Publishing &amp; Insights</strong>
-            <span>modulo_16_workflow_n8n_publishing_e_insights.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="modulo_16_checklist_di_collaudo_ed_errori.md">
-            <strong>Checklist di collaudo ed errori comuni</strong>
-            <span>modulo_16_checklist_di_collaudo_ed_errori.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="modulo_16_implementazione_reale_e_metriche.md">
-            <strong>Implementazione reale, script &amp; workflow n8n attivi</strong>
-            <span>modulo_16_implementazione_reale_e_metriche.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="meta_get_permanent_page_token.py">
-            <strong>Script: ottieni Page Access Token permanente</strong>
-            <span>meta_get_permanent_page_token.py</span>
-          </a>
-        </li>
-        <li>
-          <a href="meta_debug_tokens.py">
-            <strong>Script: debugger validità, scadenza e permessi token</strong>
-            <span>meta_debug_tokens.py</span>
-          </a>
-        </li>
-        <li>
-          <a href="export_social_report.py">
-            <strong>Script: esporta metriche IG + FB in JSON</strong>
-            <span>export_social_report.py</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    
 
-    <footer>
+    
+  <div class="mklab-ext-links" data-module="Mod. 16"></div>
+  <script src="../shared/platform-links.js"></script>
+  <footer>
       <span>Nessun token o credenziale è esposto in questa pagina (tutti i segreti restano in <code>x.env</code>).</span>
       <span><a href="../index.html">← Marketing Lab</a> &middot; <a href="../../../index.html">← Indice Dossier</a></span>
     </footer>
@@ -528,5 +498,6 @@
         });
     });
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

@@ -1,5 +1,20 @@
 # Modulo 06 — Attribuzione UTM, Click ID & Tracciamento Server-Side
 
+<!-- MKLAB:DIDACTIC:START -->
+## In parole semplici: cos'è e a cosa serve
+
+Spiega come non perdere mai l'origine di un contatto: quando un utente arriva da un link UTM, la pagina memorizza automaticamente sorgente e campagna e li allega al lead, così sai esattamente quale canale ha funzionato.
+
+## Come ricrearlo passo passo (Guida Didattica)
+
+1. Leggi i parametri `utm_*` da `window.location.search` all'apertura della pagina.
+2. Salva i lead insieme ai loro UTM in `localStorage` (`marketing_lab_mod06_leads`).
+3. Aggiungi l'invio opzionale via `fetch` POST al webhook n8n (`lead-demo`).
+4. Collega i dati raccolti al Modulo 09 per calcolare il costo per lead reale (CPL).
+<!-- MKLAB:DIDACTIC:END -->
+
+---
+
 ## Obiettivo
 Simulare e implementare il flusso completo che cattura i parametri di provenienza delle campagne pubblicitarie (`utm_*`, `gclid`, `fbclid`), li mantiene persistenti durante la navigazione (`sessionStorage`), li normalizza in **n8n** e prepara i payload **server-side** per **Meta Conversions API (CAPI)** e **Google Ads (Offline Conversions)** sui lead qualificati, senza esporre token o chiavi API lato client.
 
@@ -27,3 +42,12 @@ Simulare e implementare il flusso completo che cattura i parametri di provenienz
 3. **Test Google:** clicca **Simula arrivo da Google Ads** e invia un lead. Verifica che **`If: Ha gclid?`** vada su `true` eseguendo **`Prepara Google Ads`** con `gclid` e `hashedEmail`, mentre **`If: Ha fbclid?`** resti su `false`.
 4. **Test organico:** azzera `sessionStorage` e invia un lead senza Click ID: entrambi i nodi `If` devono risultare `false` senza generare errori, lasciando funzionanti Sheets, Email, EspoCRM e Telegram.
 5. Verifica che l'hash `SHA-256` mostrato in `user_data.em` su n8n coincida con quello visualizzato nel riquadro 3 di `modulo-06-attribution-ads/index.html`.
+
+---
+
+## Sotto il cofano: Anatomia di `index.html`
+
+- **Cosa c'è dentro `index.html`:** Form lead con cattura automatica dei parametri `utm_*` dalla URL, salvataggio in `localStorage` (`marketing_lab_mod06_leads`) e predisposizione invio a n8n (`lead-demo`) + `../shared/consent.js`.
+- **Da dove arrivano i dati:** Query string della pagina (`window.location.search`) + dati del form salvati in `localStorage` e opzionalmente inviati al webhook n8n.
+- **Perché l'abbiamo costruito così:** Mostra come conservare l'attribuzione di marketing (sorgente/campagna) fino al momento della conversione e consolidarla poi nel Modulo 09.
+- **Alternative possibili:** Usare script di attribuzione dedicati come Attributer, Hyros o Triple Whale, oppure CRM con tracciamento UTM nativo (HubSpot).

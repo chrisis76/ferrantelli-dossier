@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup da Zero &amp; Link Diretti Console — Marketing Lab</title>
+  <meta name="description" content="Guida interattiva evergreen da zero a operativo: link diretti alle console esterne (Meta, Google, Telegram, GitHub, n8n), ricerca aggiornata su Google con anno dinamico e prompt pronti per Gemini.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --info: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 90px;
+    }
+    .container { max-width: 1140px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; max-width: 74ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 { font-size: 16px; color: #f8fafc; margin-bottom: 10px; }
+    .lead { font-size: 13.5px; color: var(--muted); margin-bottom: 14px; max-width: 86ch; }
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .panel.manual { border-top: 3px solid var(--warn); }
+    .panel.auto { border-top: 3px solid var(--ok); }
+    .panel h3 {
+      font-size: 14.5px;
+      color: #f8fafc;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .chk-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      padding: 11px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+    }
+    .chk-item input { margin-top: 3px; cursor: pointer; flex-shrink: 0; }
+    .chk-item.done { opacity: 0.65; }
+    .chk-item.done .chk-title { text-decoration: line-through; }
+    .chk-body { flex: 1; min-width: 0; }
+    .chk-title { color: #f8fafc; font-weight: 700; display: block; font-size: 13px; }
+    .chk-details { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .chk-keys { font-size: 11px; color: var(--muted); margin-top: 5px; }
+    .chk-keys code { color: var(--warn); }
+    .chk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .act-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+    }
+    .act-btn:hover { background: rgba(56, 189, 248, 0.22); color: #f8fafc; }
+    .act-btn.google {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--ok);
+    }
+    .act-btn.google:hover { background: rgba(52, 211, 153, 0.22); color: #f8fafc; }
+    .act-btn.gemini {
+      border-color: rgba(251, 191, 36, 0.4);
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--warn);
+    }
+    .act-btn.gemini:hover { background: rgba(251, 191, 36, 0.24); color: #f8fafc; }
+    .auto-list { list-style: none; display: flex; flex-direction: column; gap: 9px; font-size: 13px; }
+    .auto-list li {
+      padding: 9px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-2); }
+    td code { color: var(--warn); font-size: 11.5px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+    .input:focus { outline: none; border-color: var(--accent); }
+    .input.search { flex: 1 1 220px; }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .link-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .link-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .link-card h3 { font-size: 14.5px; color: #f8fafc; }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(167, 139, 250, 0.14);
+      color: var(--info);
+      white-space: nowrap;
+    }
+    .pill.mod { background: rgba(56, 189, 248, 0.14); color: var(--accent); }
+    .pill.env { background: rgba(251, 191, 36, 0.14); color: var(--warn); font-family: ui-monospace, SFMono-Regular, monospace; }
+    .link-desc { font-size: 12.5px; color: var(--muted); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+    .open-btn {
+      margin-top: auto;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+    .open-btn:hover { background: rgba(56, 189, 248, 0.22); color: #f8fafc; }
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 10000;
+      background: #0b1220;
+      border: 1px solid var(--warn);
+      color: #f8fafc;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      display: none;
+      max-width: 380px;
+    }
+    .toast.show { display: block; }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toastBox"></div>
+
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Marketing Lab · Guida Evergreen Da Zero a Operativo</span>
+        <h1>Setup da Zero, Link Console &amp; Aiuto Aggiornato (Google / Gemini)</h1>
+        <p class="subtitle">
+          Ogni operazione manuale include il <strong>link diretto alla console</strong>, una <strong>ricerca Google con anno dinamico</strong> e un <strong>prompt pronto per Gemini</strong> (copia + apri, a 0 consumo token): così anche se Meta o Google cambiano i menu, hai sempre istruzioni aggiornate.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="../GUIDA_SETUP_DA_ZERO.md">📄 Guida Setup (.md)</a>
+        <a class="btn" href="../GUIDA_DATABASE_GOOGLE_SHEETS.md">📊 Guida &amp; Template Sheets</a>
+        <a class="btn" href="./PATTERN_GUIDA_PERFETTA_EVERGREEN.md">🧩 Pattern Guida Perfetta (.md)</a>
+        <a class="btn" href="../index.html">← Marketing Lab</a>
+      </div>
+    </header>
+
+    <!-- MANUALE VS AUTOMATICO -->
+    <section>
+      <h2>1. Preparazione da Zero: Cosa fai tu vs Cosa fa in automatico il Lab</h2>
+      <p class="lead">
+        Completa i passaggi manuali a sinistra per ottenere le chiavi da salvare in <code>x.env</code>. Se una schermata è cambiata, clicca <strong>🔍 Guida Google</strong> oppure <strong>✨ Chiedi a Gemini</strong> (copia il prompt aggiornato al <span id="dynYear">—</span> e apre Gemini in una nuova scheda).
+      </p>
+      <div class="split-grid">
+        <div class="panel manual">
+          <h3>
+            <span>⚙️ Setup manuale obbligatorio (sui siti esterni)</span>
+            <span class="pill" id="progressPill">0 / 0</span>
+          </h3>
+          <ul class="chk-list" id="manualChecklist"></ul>
+        </div>
+        <div class="panel auto">
+          <h3>🤖 Automatizzato dal Marketing Lab (dopo le chiavi)</h3>
+          <ul class="auto-list" id="autoList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPPA X.ENV -> MODULI -->
+    <section>
+      <h2>2. Mappa Chiavi <code>x.env</code> → Moduli Marketing Lab (01–19)</h2>
+      <p class="lead">Non serve configurare tutto subito: usa questa tabella per sapere quali chiavi servono se vuoi attivare solo alcuni moduli.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Moduli</th>
+              <th>Funzioni coperte</th>
+              <th>Chiavi <code>x.env</code> richieste</th>
+              <th>Uso offline / locale</th>
+            </tr>
+          </thead>
+          <tbody id="envMapBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RUBRICA LINK DIRETTI -->
+    <section>
+      <h2>3. Rubrica Link Diretti alle Console &amp; Impostazioni (24 URL ufficiali)</h2>
+      <p class="lead">Filtra per piattaforma, per singolo modulo del Marketing Lab oppure cerca una chiave <code>x.env</code>. Zero token o ID privati esposti.</p>
+      <div class="filter-bar">
+        <input class="input search" id="searchLinks" type="search" placeholder="Cerca console, token, piattaforma o funzione…">
+        <select class="input" id="platFilter" aria-label="Filtra per piattaforma">
+          <option value="ALL">Tutte le piattaforme</option>
+        </select>
+        <select class="input" id="modFilter" aria-label="Filtra per modulo">
+          <option value="ALL">Tutti i moduli</option>
+        </select>
+      </div>
+      <div class="links-grid" id="linksGrid"></div>
+    </section>
+
+    <footer>
+      Marketing Lab — Guida Evergreen &amp; Rubrica Console · Aggiornata al <span id="updDate">—</span> · 0 tracker, 0 segreti esposti
+    </footer>
+  </div>
+
+  <script>
+    const CHECK_STORAGE_KEY = 'mklab_setup_checklist_v1';
+    const CURRENT_YEAR = new Date().getFullYear();
+    let db = null;
+    let checkedMap = {};
+    let toastTimer = null;
+
+    document.getElementById('dynYear').textContent = CURRENT_YEAR;
+    try { checkedMap = JSON.parse(localStorage.getItem(CHECK_STORAGE_KEY) || '{}') || {}; } catch (_e) { checkedMap = {}; }
+
+    const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 4500);
+    }
+
+    window.askGemini = async function (stepId) {
+      if (!db) return;
+      const item = db.checklist_manual.find(c => c.id === stepId);
+      if (!item) return;
+      const prompt = (item.gemini_prompt || `Guidami passo passo nel {YEAR} per: ${item.title}`).replace(/\{YEAR\}/g, String(CURRENT_YEAR));
+      try {
+        await navigator.clipboard.writeText(prompt);
+        showToast('✓ Prompt aggiornato copiato negli appunti! Incollalo su Gemini (Ctrl+V).');
+      } catch (_e) {
+        showToast('Apro Gemini: se il browser blocca la copia automatica, copia il titolo dello step.');
+      }
+      window.open('https://gemini.google.com/app', '_blank', 'noopener,noreferrer');
+    };
+
+    function saveChecks() {
+      try { localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(checkedMap)); } catch (_e) {}
+      updateProgress();
+    }
+
+    function updateProgress() {
+      if (!db) return;
+      const total = db.checklist_manual.length;
+      const done = db.checklist_manual.filter(c => checkedMap[c.id]).length;
+      document.getElementById('progressPill').textContent = `${done} / ${total} completati`;
+    }
+
+    function renderChecklist() {
+      const ul = document.getElementById('manualChecklist');
+      ul.innerHTML = db.checklist_manual.map(c => {
+        const isDone = Boolean(checkedMap[c.id]);
+        const googleQuery = encodeURIComponent(`${c.search_query || c.title} ${CURRENT_YEAR}`);
+        const googleUrl = `https://www.google.com/search?q=${googleQuery}`;
+        return `
+          <li class="chk-item ${isDone ? 'done' : ''}" data-cid="${esc(c.id)}">
+            <input type="checkbox" ${isDone ? 'checked' : ''} aria-label="${esc(c.title)}">
+            <div class="chk-body">
+              <span class="chk-title">[${esc(c.platform)}] ${esc(c.title)}</span>
+              ${c.details ? `<div class="chk-details">${esc(c.details)}</div>` : ''}
+              <div class="chk-keys">Chiavi <code>x.env</code>: <code>${esc(c.keys)}</code></div>
+              <div class="chk-actions">
+                <a class="act-btn" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">↗ Apri console</a>
+                <a class="act-btn google" href="${googleUrl}" target="_blank" rel="noopener noreferrer">🔍 Guida Google (${CURRENT_YEAR})</a>
+                <button type="button" class="act-btn gemini" onclick="askGemini('${esc(c.id)}')">✨ Chiedi a Gemini (Copia + Apri)</button>
+              </div>
+            </div>
+          </li>`;
+      }).join('');
+
+      ul.querySelectorAll('.chk-item input').forEach(inp => {
+        inp.addEventListener('change', (e) => {
+          const li = e.target.closest('.chk-item');
+          const id = li.getAttribute('data-cid');
+          checkedMap[id] = e.target.checked;
+          li.classList.toggle('done', e.target.checked);
+          saveChecks();
+        });
+      });
+      updateProgress();
+
+      document.getElementById('autoList').innerHTML = db.automated_by_lab
+        .map(txt => `<li>✅ ${esc(txt)}</li>`)
+        .join('');
+
+      document.getElementById('envMapBody').innerHTML = (db.env_module_map || [])
+        .map(r => `
+          <tr>
+            <td><strong>${esc(r.modules)}</strong></td>
+            <td>${esc(r.scope)}</td>
+            <td><code>${esc(r.keys)}</code></td>
+            <td>${esc(r.offline)}</td>
+          </tr>`)
+        .join('');
+    }
+
+    function renderLinks() {
+      const q = document.getElementById('searchLinks').value.trim().toLowerCase();
+      const plat = document.getElementById('platFilter').value;
+      const mod = document.getElementById('modFilter').value;
+
+      const list = db.links.filter(l => {
+        if (plat !== 'ALL' && l.platform !== plat) return false;
+        if (mod !== 'ALL' && !(l.modules || []).includes(mod)) return false;
+        if (q) {
+          const hay = [l.title, l.platform, l.purpose, l.url, ...(l.env_keys || []), ...(l.modules || [])].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const grid = document.getElementById('linksGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div style="color:var(--muted);font-size:13px;">Nessuna console trovata con i filtri correnti.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(l => `
+        <article class="link-card">
+          <div class="link-head">
+            <h3>${esc(l.title)}</h3>
+            <span class="pill">${esc(l.platform)}</span>
+          </div>
+          <p class="link-desc">${esc(l.purpose)}</p>
+          ${(l.env_keys || []).length ? `<div class="pill-row">${l.env_keys.map(k => `<span class="pill env">${esc(k)}</span>`).join('')}</div>` : ''}
+          <div class="pill-row">${(l.modules || []).map(m => `<span class="pill mod">${esc(m)}</span>`).join('')}</div>
+          <a class="open-btn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">Apri ${esc(l.title)} ↗</a>
+        </article>
+      `).join('');
+    }
+
+    async function init() {
+      const res = await fetch('./data/platform_links.json', { cache: 'no-store' });
+      db = await res.json();
+      document.getElementById('updDate').textContent = db.updated_at || '—';
+
+      const plats = [...new Set(db.links.map(l => l.platform))];
+      const platSel = document.getElementById('platFilter');
+      plats.forEach(p => {
+        const o = document.createElement('option');
+        o.value = p; o.textContent = p; platSel.appendChild(o);
+      });
+
+      const mods = [...new Set(db.links.flatMap(l => l.modules || []))].sort();
+      const modSel = document.getElementById('modFilter');
+      mods.forEach(m => {
+        const o = document.createElement('option');
+        o.value = m; o.textContent = m; modSel.appendChild(o);
+      });
+
+      document.getElementById('searchLinks').addEventListener('input', renderLinks);
+      platSel.addEventListener('change', renderLinks);
+      modSel.addEventListener('change', renderLinks);
+
+      renderChecklist();
+      renderLinks();
+    }
+
+    init();
+  </script>
+  <script src="../shared/consent.js"></script>
+</body>
+</html>

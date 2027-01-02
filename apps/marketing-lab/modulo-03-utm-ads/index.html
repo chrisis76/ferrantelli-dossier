@@ -19,16 +19,47 @@
   <title>Marketing Lab — Modulo 03: UTM Builder &amp; Calcolatore Ads</title>
   <meta name="description" content="Generatore di link UTM per Google Analytics 4 e calcolatore interattivo di CPC, CPA, ROAS e punto di pareggio." />
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-    <h1>Marketing Lab — Modulo 03: UTM &amp; Paid Media</h1>
-    <p>
-      Strumenti operativi per tracciare le sorgenti di traffico e stimare la sostenibilità delle campagne.
-      Riferimento tecnico: <code>modulo-03-utm-ads/DOC.md</code>.
-    </p>
-  </header>
+      <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 03</span>
+        <h1>Paid Media, UTM &amp; Calcolatori</h1>
+        <p class="subtitle">Generatore link UTM tracciati e calcolatore interattivo di budget, CPC, CPA e ROAS di pareggio.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Due strumenti pratici in una pagina: un generatore di link tracciati (parametri UTM) per sapere da quale post o campagna arriva ogni clic, e un calcolatore per simulare budget, costo per clic (CPC), costo per contatto (CPA) e ritorno economico (ROAS).</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🔗</div><div class="mklab-flow-title">1. Link + UTM</div><div class="mklab-flow-sw">URLSearchParams JS</div><div class="mklab-flow-desc">Aggiunge sorgente, mezzo e campagna all'URL.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">📣</div><div class="mklab-flow-title">2. Condivisione</div><div class="mklab-flow-sw">Social / Email / Ads</div><div class="mklab-flow-desc">Pubblichi il link tracciato nei tuoi canali.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step ai"><div class="mklab-flow-icon">🧮</div><div class="mklab-flow-title">3. Simulatore</div><div class="mklab-flow-sw">Calcolo CPC/CPA/ROAS</div><div class="mklab-flow-desc">Stima il punto di pareggio prima di spendere.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📈</div><div class="mklab-flow-title">4. Lettura Dati</div><div class="mklab-flow-sw">GA4 Acquisizione</div><div class="mklab-flow-desc">Scopri quale campagna porta davvero risultati.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <!-- STRUMENTO 1: UTM BUILDER -->
@@ -236,5 +267,6 @@
     updateUtmUrl();
     updateCalculator();
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

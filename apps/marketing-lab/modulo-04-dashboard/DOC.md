@@ -1,5 +1,20 @@
 # Modulo 04 — Dashboard Read-Only & Pipeline Dati (Python + Chart.js)
 
+<!-- MKLAB:DIDACTIC:START -->
+## In parole semplici: cos'è e a cosa serve
+
+Dimostra come pubblicare una dashboard di statistiche velocissima e in sola lettura senza database complessi: i numeri arrivano da un file JSON aggiornato periodicamente e la pagina li trasforma in KPI e grafici.
+
+## Come ricrearlo passo passo (Guida Didattica)
+
+1. Prepara un file `metrics_demo.json` con KPI e serie storiche pulite (zero dati sensibili).
+2. Carica il JSON nella pagina via `fetch()` e popola le card KPI e i grafici client-side.
+3. Aggiungi filtri o viste di confronto per periodo/canale.
+4. In produzione, genera il JSON automaticamente da Python o n8n (come facciamo nei Moduli 14, 17 e 18).
+<!-- MKLAB:DIDACTIC:END -->
+
+---
+
 ## Obiettivo
 Mostrare i risultati di marketing e monetizzazione come un **backend consultabile ma non modificabile** su GitHub Pages, separando la preparazione dei dati (Python) dalla visualizzazione (HTML/JS + `Chart.js`).
 
@@ -17,3 +32,21 @@ Mostrare i risultati di marketing e monetizzazione come un **backend consultabil
 Il file `metrics_demo.json` è già pronto nella cartella. Se vuoi rigenerarlo o personalizzarlo da terminale in VS Code (dopo aver verificato che `generate_metrics.py` non contenga intestazioni Markdown nelle prime righe):
 ```bash
 python modulo-04-dashboard/generate_metrics.py
+
+---
+
+## Link diretti alle console e impostazioni esterne
+
+> Guida completa di preparazione da zero: [`GUIDA_SETUP_DA_ZERO.md`](../GUIDA_SETUP_DA_ZERO.md) · Rubrica interattiva: [`setup-e-link/index.html`](../setup-e-link/index.html)
+
+- **[Google Analytics 4 (GA4)](https://analytics.google.com/)** — Proprietà GA4, Stream Web (Measurement ID & MP API Secrets), DebugView, Report in tempo reale e Property ID. *(chiavi `x.env`: `GA4_MEASUREMENT_ID`, `GA4_PROPERTY_ID`, `GA4_MP_API_SECRET`)*
+- **[Google Looker Studio](https://lookerstudio.google.com/)** — Creazione dashboard BI visuali collegate a GA4 e Google Sheets.
+
+---
+
+## Sotto il cofano: Anatomia di `index.html`
+
+- **Cosa c'è dentro `index.html`:** Dashboard HTML read-only che legge dati JSON strutturati e renderizza KPI e grafici client-side + `../shared/consent.js` e `../shared/platform-links.js`.
+- **Da dove arrivano i dati:** File statico locale `metrics_demo.json` (simulando un export da Python/API).
+- **Perché l'abbiamo costruito così:** Dimostra il pattern disaccoppiato 'pipeline dati → JSON statico → dashboard leggera' a costo 0 su GitHub Pages/Netlify.
+- **Alternative possibili:** Costruire la dashboard in Google Looker Studio, Power BI o Metabase collegati direttamente a GA4/BigQuery/Google Sheets.

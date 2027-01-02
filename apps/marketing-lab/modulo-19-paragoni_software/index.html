@@ -252,22 +252,49 @@
       border-top: 1px solid var(--border);
     }
   </style>
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <span class="badge">Marketing Lab · Modulo 19 · Osservatorio Build vs Buy</span>
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 19</span>
         <h1>Paragoni Software: Marketing Lab vs Mercato SaaS</h1>
-        <p class="subtitle">
-          Sistema aggiornabile che confronta tutti i <strong>18 moduli del Marketing Lab</strong> (0 €/mese, proprietari) con i principali software di mercato (<strong>Adspirer</strong>, <strong>Adalysis</strong>, <strong>Metricool</strong>, <strong>Sprout Social</strong>, <strong>Zapier</strong>, <strong>Supermetrics</strong>, <strong>Stape</strong>, <strong>Semrush</strong> e altri).
-        </p>
+        <p class="subtitle">Confronto aggiornabile tra tutti i 18 moduli del Marketing Lab (0 €/mese) e 14 software SaaS (Adspirer, Adalysis, Metricool, Sprout, Zapier, ecc.).</p>
       </div>
-      <div class="actions">
-        <a class="btn" href="../index.html">← Marketing Lab</a>
-        <a class="btn" href="../../../index.html">← Dossier</a>
-      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+            <a class="mklab-nav-btn" href="./data/software_comparisons.json" download>⬇ Scarica JSON</a>
+          </div>
+        </div>
+      </nav>
     </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Un osservatorio aggiornabile che confronta tutti i 18 moduli del tuo Marketing Lab (0 €/mese) con 14 software SaaS famosi (Adspirer, Adalysis, Metricool, Sprout Social, Zapier, Supermetrics, Stape, Semrush, ecc.) per sapere sempre quando conviene costruire e quando comprare.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📂</div><div class="mklab-flow-title">1. Database Unico</div><div class="mklab-flow-sw">software_comparisons.json</div><div class="mklab-flow-desc">14 software SaaS + mappa dei 18 moduli.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step ai"><div class="mklab-flow-icon">⚖️</div><div class="mklab-flow-title">2. Testa a Testa</div><div class="mklab-flow-sw">Comparatore Interattivo</div><div class="mklab-flow-desc">Affianca pro SaaS vs vantaggi del Lab.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🔎</div><div class="mklab-flow-title">3. Filtri & Matrice</div><div class="mklab-flow-sw">Categoria · Modulo · Search</div><div class="mklab-flow-desc">Trova subito l'equivalente di ogni modulo.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">💡</div><div class="mklab-flow-title">4. Decisione</div><div class="mklab-flow-sw">Build vs Buy</div><div class="mklab-flow-desc">Stima il risparmio annuo reale.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
     <!-- KPI RIEPILOGO -->
     <section>
@@ -346,30 +373,11 @@
       </div>
     </section>
 
-    <!-- DOCUMENTAZIONE -->
-    <section>
-      <h2>Report Markdown &amp; Documentazione Collegata</h2>
-      <div class="docs-grid">
-        <a class="doc-card" href="./paragoni_software_report.md">
-          <strong>paragoni_software_report.md</strong>
-          <span>Report completo con focus Adspirer &amp; Adalysis, tabella 14 software e matrice Moduli 01–18.</span>
-        </a>
-        <a class="doc-card" href="./DOC.md">
-          <strong>DOC.md — Specifiche Modulo 19</strong>
-          <span>Struttura del database JSON aggiornabile e guida alla manutenzione dell'osservatorio.</span>
-        </a>
-        <a class="doc-card" href="./data/software_comparisons.json">
-          <strong>data/software_comparisons.json</strong>
-          <span>File dati strutturato: aggiungi qui un nuovo software per aggiornare la pagina in automatico.</span>
-        </a>
-        <a class="doc-card" href="../modulo-17-meta-competitor-intelligence/modulo_17_mappa_build_vs_buy.md">
-          <strong>Mappa Build vs Buy (Modulo 17)</strong>
-          <span>Analisi originale social media tool (Metricool, Buffer, Manychat, Meta Business Suite).</span>
-        </a>
-      </div>
-    </section>
 
-    <footer>
+    
+  <div class="mklab-ext-links" data-module="Mod. 19"></div>
+  <script src="../shared/platform-links.js"></script>
+  <footer>
       Marketing Lab · Modulo 19 — Aggiornato al <span id="updatedAt">—</span> · Privacy-by-Design (0 tracker, 0 CDN esterne)
     </footer>
   </div>
@@ -551,5 +559,6 @@
 
     init();
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

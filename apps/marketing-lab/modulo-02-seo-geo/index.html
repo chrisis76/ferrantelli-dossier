@@ -55,16 +55,47 @@
   }
   </script>
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-    <h1>Marketing Lab — Modulo 02: SEO &amp; GEO</h1>
-    <p>
-      Versione ottimizzata per motori di ricerca tradizionali e generativi.
-      Riferimento tecnico: <code>modulo-02-seo-geo/DOC.md</code>.
-    </p>
-  </header>
+      <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 02</span>
+        <h1>SEO, GEO &amp; Dati Strutturati</h1>
+        <p class="subtitle">Meta tag semantici, Open Graph, robots.txt, sitemap.xml, JSON-LD Schema.org e FAQ per motori AI.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Spiega come rendere una pagina web facile da capire sia per Google (SEO classica) sia per i motori di risposta AI come ChatGPT e Gemini (GEO), usando meta tag puliti, FAQ e dati strutturati JSON-LD.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🧱</div><div class="mklab-flow-title">1. HTML Semantico</div><div class="mklab-flow-sw">HTML5 + Meta Tag</div><div class="mklab-flow-desc">Struttura chiara con titoli, descrizione e FAQ.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step ai"><div class="mklab-flow-icon">🏷️</div><div class="mklab-flow-title">2. Dati Strutturati</div><div class="mklab-flow-sw">JSON-LD Schema.org</div><div class="mklab-flow-desc">Spiega ai motori entità, autore e risposte.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">🗺️</div><div class="mklab-flow-title">3. File Crawler</div><div class="mklab-flow-sw">robots.txt · sitemap</div><div class="mklab-flow-desc">Guida Googlebot e i crawler AI sulle pagine chiave.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">🔍</div><div class="mklab-flow-title">4. Indicizzazione</div><div class="mklab-flow-sw">Search Console / AI</div><div class="mklab-flow-desc">Verifica copertura e risultati avanzati.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <section class="card">
@@ -95,5 +126,9 @@
       </p>
     </section>
   </main>
+
+  <div class="mklab-ext-links" data-module="Mod. 02"></div>
+  <script src="../shared/platform-links.js"></script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

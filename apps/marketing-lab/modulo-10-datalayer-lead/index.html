@@ -26,17 +26,48 @@
   <title>Marketing Lab — Modulo 10: DataLayer &amp; Tracking Lead (GTM → GA4)</title>
   <meta name="description" content="Demo didattica di tracciamento lead via dataLayer.push (generate_lead) verso Google Tag Manager e GA4, con attribuzione UTM/gclid/fbclid e anteprima Meta CAPI." />
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-    <h1>Marketing Lab — Modulo 10: DataLayer &amp; Tracking Lead (GTM → GA4)</h1>
-    <p>
-      Validazione form &rarr; invio evento personalizzato <code>generate_lead</code> via <code>dataLayer.push(...)</code> &rarr;
-      intercettazione in <strong>GTM</strong> e invio a <strong>GA4</strong>, mantenendo attiva la cattura UTM in <code>sessionStorage</code>.
-      Riferimento tecnico: <code>modulo-10-datalayer-lead/metriche-datalayer-lead.md</code>.
-    </p>
-  </header>
+      <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 10</span>
+        <h1>DataLayer Lead &amp; GTM/GA4</h1>
+        <p class="subtitle">Evento standard generate_lead, parametri tecnici, ispettore JSON e flusso GTM → GA4 / CRM.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+            <a class="mklab-nav-btn" href="./WORKFLOW_N8N.md">⚙️ Workflow n8n JSON</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Mostra come collegare un vero form contatti a Google Tag Manager e Google Analytics 4 usando l'evento standard <code>generate_lead</code>, così ogni richiesta ricevuta diventa una conversione misurabile.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">📝</div><div class="mklab-flow-title">1. Form Contatti</div><div class="mklab-flow-sw">HTML + JS</div><div class="mklab-flow-desc">L'utente invia una richiesta dal sito.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">📦</div><div class="mklab-flow-title">2. Evento Standard</div><div class="mklab-flow-sw">dataLayer generate_lead</div><div class="mklab-flow-desc">Espone parametri puliti per GTM.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">🏷️</div><div class="mklab-flow-title">3. Tag Manager</div><div class="mklab-flow-sw">GTM + Tag Assistant</div><div class="mklab-flow-desc">Intercetta l'evento e attiva il tag GA4.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📊</div><div class="mklab-flow-title">4. Conversione</div><div class="mklab-flow-sw">GA4 Key Event</div><div class="mklab-flow-desc">Registra il lead nei report di acquisizione.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <!-- SEZIONE 0: Ispezione in tempo reale dei dati salvati in sessionStorage -->
@@ -517,5 +548,9 @@
     captureAttributionFromUrl();
     renderCrmTable();
   </script>
+
+  <div class="mklab-ext-links" data-module="Mod. 10"></div>
+  <script src="../shared/platform-links.js"></script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

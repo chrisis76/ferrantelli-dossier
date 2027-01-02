@@ -23,26 +23,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Modulo 07 — Monetizzazione &amp; AdSense</title>
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <p class="back-link"><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-      <div class="header-row">
-        <div>
-          <div class="eyebrow">Modulo 07 · Simulazione Locale</div>
-          <h1>Monetizzazione &amp; AdSense</h1>
-          <p class="subtitle">Calcolatore interattivo di CTR, CPC, eCPM e RPM pagina con scorporo IVA automatico su snapshot anonimizzati.</p>
-        </div>
-        <div class="nav-links">
-          <a class="btn-link active" href="index.html">Mod. 07 Ricavi</a>
-          <a class="btn-link" href="../modulo-08-costi-campagne/index.html">Mod. 08 Costi</a>
-          <a class="btn-link" href="../modulo-09-report-costi-ricavi/index.html">Mod. 09 Report</a>
-          <a class="btn-link" href="DOC.md">DOC.md</a>
-          <a class="btn-link" href="metriche-adsense.md">Appunti metriche</a>
-        </div>
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 07</span>
+        <h1>Monetizzazione &amp; AdSense (IVA)</h1>
+        <p class="subtitle">Calcolo CTR, CPC, eCPM e RPM pagina sull'imponibile netto con scorporo IVA automatico.</p>
       </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-tools">
+          <span class="mklab-nav-label">Strumenti collegati</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn tool" href="../modulo-08-costi-campagne/index.html">🧾 Costi Campagne (Mod. 08)</a>
+            <a class="mklab-nav-btn tool" href="../modulo-09-report-costi-ricavi/index.html">📊 Report Costi/Ricavi (Mod. 09)</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
     </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Un registro pratico per calcolare i ricavi pubblicitari (AdSense o sponsorizzazioni) scorporando automaticamente l'IVA (22%) così da ottenere CTR, CPC, eCPM e RPM reali sull'imponibile netto.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">💶</div><div class="mklab-flow-title">1. Inserimento Ricavi</div><div class="mklab-flow-sw">Form HTML</div><div class="mklab-flow-desc">Inserisci impression, clic, ricavi e IVA.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step ai"><div class="mklab-flow-icon">🧮</div><div class="mklab-flow-title">2. Scorporo IVA</div><div class="mklab-flow-sw">JavaScript (22%)</div><div class="mklab-flow-desc">Separa imponibile netto e IVA a debito.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">💾</div><div class="mklab-flow-title">3. Archivio Locale</div><div class="mklab-flow-sw">localStorage</div><div class="mklab-flow-desc">Salva gli snapshot mensili nel browser.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">📊</div><div class="mklab-flow-title">4. Consolidamento</div><div class="mklab-flow-sw">Modulo 09</div><div class="mklab-flow-desc">Alimenta il calcolo di Margine e Saldo IVA.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
     <!-- Sezione 1: Calcolatore interattivo -->
     <section class="card" aria-labelledby="calc-title">
@@ -363,5 +392,6 @@
     updateCalculator();
     renderSnapshots();
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

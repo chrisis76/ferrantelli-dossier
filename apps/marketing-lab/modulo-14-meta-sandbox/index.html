@@ -192,24 +192,57 @@
     }
     footer a { color: var(--accent); text-decoration: none; }
   </style>
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
+    <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
         <span class="badge">Marketing Lab · Modulo 14</span>
         <h1>Report Meta Ads Sandbox</h1>
         <p class="subtitle" id="metaSubtitle">Caricamento dati da <code>data/meta_report.json</code>…</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="explore.html">Esplora Sandbox →</a>
-        <a class="btn" href="simulator.html">Simulatore What-If</a>
-        <a class="btn" href="data/meta_report.json" download>Scarica JSON</a>
-        <a class="btn" href="data/meta_campaigns.csv" download>Scarica CSV</a>
-        <a class="btn" href="DOC.md">Leggi DOC.md</a>
-        <a class="btn" href="../index.html">← Marketing Lab</a>
-      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione Modulo 14">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-tools">
+          <span class="mklab-nav-label">Strumenti di questo modulo</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn tool" href="explore.html">🔎 Esplora Sandbox &rarr;</a>
+            <a class="mklab-nav-btn tool" href="simulator.html">🎛️ Simulatore What-If</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="DOC.md">📄 Leggi DOC.md</a>
+            <a class="mklab-nav-btn" href="data/meta_report.json" download>⬇ Scarica JSON</a>
+            <a class="mklab-nav-btn" href="data/meta_campaigns.csv" download>⬇ Scarica CSV</a>
+          </div>
+        </div>
+      </nav>
     </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Permette di fare pratica vera con le API pubblicitarie di Meta (creare campagne, Ad Set, esplorare il targeting e simulare budget) dentro la Sandbox ufficiale a 0 €, senza carta di credito e senza erogare annunci reali.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">🧪</div><div class="mklab-flow-title">1. Meta Sandbox</div><div class="mklab-flow-sw">Marketing API (0 €)</div><div class="mklab-flow-desc">Account pubblicitario di test senza spesa.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">🐍</div><div class="mklab-flow-title">2. Python & MCP</div><div class="mklab-flow-sw">12 Tool + Script Export</div><div class="mklab-flow-desc">Crea campagne in pausa ed esporta JSON/CSV.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🖥️</div><div class="mklab-flow-title">3. Report & What-If</div><div class="mklab-flow-sw">index · explore · simulator</div><div class="mklab-flow-desc">Visualizza KPI e simula allocazioni budget.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📨</div><div class="mklab-flow-title">4. Alert KPI</div><div class="mklab-flow-sw">n8n → Telegram</div><div class="mklab-flow-desc">Confronta variazioni CPC/CTR con lo storico.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
     <div id="fallbackBox" class="notice hidden">
       <strong>Apertura locale rilevata (<code>file://</code>):</strong> il browser blocca la lettura automatica di
@@ -284,7 +317,10 @@
       </section>
     </div>
 
-    <footer>
+    
+  <div class="mklab-ext-links" data-module="Mod. 14"></div>
+  <script src="../shared/platform-links.js"></script>
+  <footer>
       <span>Dati generati in sola lettura da <code>export_meta_report.py</code> — nessun token o segreto salvato in JSON/CSV.</span>
       <span>Aggiorna i dati eseguendo lo script Python in <code>modulo-14-meta-sandbox/</code>.</span>
     </footer>
@@ -582,5 +618,6 @@
       })
       .catch(() => {});
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

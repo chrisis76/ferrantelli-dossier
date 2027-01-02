@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentazione — Marketing Lab</title>
+  <meta name="description" content="Lettore Markdown integrato del Marketing Lab: navigazione, indice automatico, tabelle, blocchi di codice copiabili e 0 dipendenze esterne.">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 20px 18px 80px;
+    }
+    .topbar {
+      max-width: 1120px;
+      margin: 0 auto 20px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    .file-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 8px;
+    }
+    .layout {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .toc { position: static !important; }
+    }
+    .toc {
+      position: sticky;
+      top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px;
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
+    }
+    .toc h3 {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .toc ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .toc a {
+      display: block;
+      font-size: 12.5px;
+      color: var(--text);
+      text-decoration: none;
+      line-height: 1.35;
+      padding: 3px 6px;
+      border-radius: 6px;
+    }
+    .toc a:hover { background: rgba(56, 189, 248, 0.12); color: var(--accent); }
+    .toc a.lvl3 { padding-left: 16px; font-size: 12px; color: var(--muted); }
+
+    article.md-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 30px;
+      font-size: 15.5px;
+    }
+    @media (max-width: 640px) {
+      article.md-body { padding: 20px 16px; font-size: 15px; }
+    }
+    .md-body h1 { font-size: 26px; color: #f8fafc; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); line-height: 1.25; }
+    .md-body h2 { font-size: 20px; color: #f8fafc; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--border); line-height: 1.3; }
+    .md-body h3 { font-size: 16.5px; color: var(--accent); margin: 22px 0 8px; }
+    .md-body h4 { font-size: 15px; color: #f1f5f9; margin: 16px 0 6px; }
+    .md-body p { margin-bottom: 14px; color: var(--text); }
+    .md-body a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    .md-body a:hover { text-decoration: underline; }
+    .md-body strong { color: #f8fafc; }
+    .md-body hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+    .md-body ul, .md-body ol { margin: 0 0 14px 22px; }
+    .md-body li { margin-bottom: 6px; }
+    .md-body blockquote {
+      border-left: 3px solid var(--accent);
+      background: var(--surface-2);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 0 0 16px;
+      color: #cbd5e1;
+      font-size: 14.5px;
+    }
+    .md-body blockquote p:last-child { margin-bottom: 0; }
+    .md-body code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: var(--surface-2);
+      color: var(--warn);
+      padding: 2px 6px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+    }
+    .code-wrap {
+      position: relative;
+      margin: 0 0 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .code-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 12px;
+      background: rgba(15, 23, 42, 0.7);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .copy-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .code-wrap pre {
+      padding: 14px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .code-wrap pre code {
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+      font-size: inherit;
+    }
+    .table-wrap { overflow-x: auto; margin: 0 0 18px; }
+    .md-body table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .md-body th, .md-body td { text-align: left; padding: 9px 11px; border: 1px solid var(--border); vertical-align: top; }
+    .md-body th { background: var(--surface-2); color: #f8fafc; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .chk-box { display: inline-block; margin-right: 6px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-left">
+      <a class="btn btn-primary" id="btnBackModule" href="./index.html" style="display:none;">← Torna al Modulo</a>
+      <a class="btn" href="./index.html">← Hub Marketing Lab</a>
+      <a class="btn" href="./setup-e-link/index.html">🧭 Setup &amp; Link Console</a>
+      <a class="btn" id="btnRawFile" href="#" target="_blank" rel="noopener noreferrer">📄 Apri .md grezzo</a>
+    </div>
+    <span class="file-pill" id="fileLabel">Caricamento…</span>
+  </nav>
+
+  <div class="layout">
+    <aside class="toc" id="tocBox">
+      <h3>Indice pagina</h3>
+      <ul id="tocList"><li style="font-size:12px;color:var(--muted);">Caricamento…</li></ul>
+    </aside>
+    <article class="md-body" id="mdContent">
+      <p style="color:var(--muted);">Caricamento documento Markdown…</p>
+    </article>
+  </div>
+
+  <script>
+    const esc = (s) => String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+
+    function slugify(text) {
+      return text.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9àèéìòù]+/g, '-').replace(/^-|-$/g, '') || 'sec';
+    }
+
+    function resolveRelativeMd(baseFile, href) {
+      const baseDir = baseFile.includes('/') ? baseFile.slice(0, baseFile.lastIndexOf('/') + 1) : '';
+      const cleanHref = href.split('#')[0];
+      const combined = (baseDir + cleanHref).split('/');
+      const stack = [];
+      for (const part of combined) {
+        if (!part || part === '.') continue;
+        if (part === '..') stack.pop();
+        else stack.push(part);
+      }
+      return stack.join('/');
+    }
+
+    function renderInline(text, currentFile) {
+      let out = esc(text);
+      // Inline code first (protect content)
+      const codes = [];
+      out = out.replace(/`([^`]+)`/g, (_, c) => {
+        codes.push(`<code>${c}</code>`);
+        return `@@CODE${codes.length - 1}@@`;
+      });
+      // Links [label](url)
+      out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+        const u = url.trim();
+        if (/^https?:\/\//i.test(u)) {
+          return `<a href="${u}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
+        }
+        if (/\.md(#.*)?$/i.test(u)) {
+          const target = resolveRelativeMd(currentFile, u);
+          return `<a href="./doc-viewer.html?file=${encodeURIComponent(target)}">${label}</a>`;
+        }
+        const resolved = resolveRelativeMd(currentFile, u);
+        return `<a href="./${resolved}">${label}</a>`;
+      });
+      // Bold & italic
+      out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      out = out.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      // Restore inline code
+      out = out.replace(/@@CODE(\d+)@@/g, (_, idx) => codes[Number(idx)]);
+      return out;
+    }
+
+    function parseMarkdown(md, currentFile) {
+      const lines = md.replace(/\r\n/g, '\n').split('\n');
+      const html = [];
+      const headings = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+
+        // Fenced code block
+        const fence = line.match(/^```(\w*)/);
+        if (fence) {
+          const lang = fence[1] || 'text';
+          const buf = [];
+          i++;
+          while (i < lines.length && !lines[i].startsWith('```')) {
+            buf.push(lines[i]);
+            i++;
+          }
+          i++;
+          const codeId = `cb-${html.length}`;
+          html.push(
+            `<div class="code-wrap"><div class="code-head"><span>${esc(lang)}</span><button type="button" class="copy-btn" data-copy="${codeId}">📋 Copia</button></div><pre><code id="${codeId}">${esc(buf.join('\n'))}</code></pre></div>`
+          );
+          continue;
+        }
+
+        // Empty line
+        if (!line.trim()) { i++; continue; }
+
+        // Horizontal rule
+        if (/^---+$|^\*\*\*+$/.test(line.trim())) {
+          html.push('<hr>');
+          i++;
+          continue;
+        }
+
+        // Headings
+        const hMatch = line.match(/^(#{1,4})\s+(.+)$/);
+        if (hMatch) {
+          const lvl = hMatch[1].length;
+          const rawTitle = hMatch[2].trim();
+          const id = slugify(rawTitle) + '-' + headings.length;
+          if (lvl === 2 || lvl === 3) headings.push({ lvl, id, text: rawTitle.replace(/[*`]/g, '') });
+          html.push(`<h${lvl} id="${id}">${renderInline(rawTitle, currentFile)}</h${lvl}>`);
+          i++;
+          continue;
+        }
+
+        // Blockquote
+        if (line.startsWith('>')) {
+          const qLines = [];
+          while (i < lines.length && lines[i].startsWith('>')) {
+            qLines.push(lines[i].replace(/^>\s?/, ''));
+            i++;
+          }
+          html.push(`<blockquote><p>${qLines.map(l => renderInline(l, currentFile)).join('<br>')}</p></blockquote>`);
+          continue;
+        }
+
+        // Table
+        if (line.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+          const splitRow = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+          const headers = splitRow(line);
+          i += 2;
+          const rows = [];
+          while (i < lines.length && lines[i].includes('|') && lines[i].trim()) {
+            rows.push(splitRow(lines[i]));
+            i++;
+          }
+          html.push(
+            `<div class="table-wrap"><table><thead><tr>${headers.map(h => `<th>${renderInline(h, currentFile)}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${renderInline(c, currentFile)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+          );
+          continue;
+        }
+
+        // Unordered list
+        if (/^\s*[-*]\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*[-*]\s+/.test(lines[i])) {
+            let item = lines[i].replace(/^\s*[-*]\s+/, '');
+            if (item.startsWith('[x] ') || item.startsWith('[X] ')) {
+              item = `<span class="chk-box" style="color:var(--ok);">✅</span>` + renderInline(item.slice(4), currentFile);
+            } else if (item.startsWith('[ ] ')) {
+              item = `<span class="chk-box" style="color:var(--muted);">⬜</span>` + renderInline(item.slice(4), currentFile);
+            } else {
+              item = renderInline(item, currentFile);
+            }
+            items.push(`<li>${item}</li>`);
+            i++;
+          }
+          html.push(`<ul>${items.join('')}</ul>`);
+          continue;
+        }
+
+        // Ordered list
+        if (/^\s*\d+\.\s+/.test(line)) {
+          const items = [];
+          while (i < lines.length && /^\s*\d+\.\s+/.test(lines[i])) {
+            const item = lines[i].replace(/^\s*\d+\.\s+/, '');
+            items.push(`<li>${renderInline(item, currentFile)}</li>`);
+            i++;
+          }
+          html.push(`<ol>${items.join('')}</ol>`);
+          continue;
+        }
+
+        // Paragraph
+        const pLines = [];
+        while (
+          i < lines.length &&
+          lines[i].trim() &&
+          !/^(#{1,4}\s|```|>|---+$|\*\*\*+$|\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])
+        ) {
+          pLines.push(lines[i]);
+          i++;
+        }
+        html.push(`<p>${pLines.map(l => renderInline(l, currentFile)).join(' ')}</p>`);
+      }
+
+      return { html: html.join('\n'), headings };
+    }
+
+    async function loadDoc() {
+      const params = new URLSearchParams(window.location.search);
+      const rawFile = (params.get('file') || 'GUIDA_SETUP_DA_ZERO.md').trim().replace(/^\/+/, '');
+
+      // Security check: only local .md files inside apps/marketing-lab/
+      if (!/^[a-zA-Z0-9._\/-]+\.md$/i.test(rawFile) || rawFile.includes('..') || /^https?:/i.test(rawFile)) {
+        document.getElementById('mdContent').innerHTML = '<p style="color:#fb7185;">Percorso file non valido.</p>';
+        return;
+      }
+
+      document.getElementById('fileLabel').textContent = rawFile;
+      document.getElementById('btnRawFile').href = `./${rawFile}`;
+
+      // Show "Torna al Modulo" button if inside a subfolder
+      if (rawFile.includes('/')) {
+        const folder = rawFile.split('/')[0];
+        const backBtn = document.getElementById('btnBackModule');
+        backBtn.href = `./${folder}/index.html`;
+        backBtn.style.display = 'inline-flex';
+      }
+
+      try {
+        const res = await fetch(`./${rawFile}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const { html, headings } = parseMarkdown(text, rawFile);
+        document.getElementById('mdContent').innerHTML = html;
+
+        const firstH1 = document.querySelector('#mdContent h1');
+        if (firstH1) document.title = `${firstH1.textContent} — Marketing Lab`;
+
+        const tocList = document.getElementById('tocList');
+        if (headings.length) {
+          tocList.innerHTML = headings
+            .map(h => `<li><a class="lvl${h.lvl}" href="#${h.id}">${esc(h.text)}</a></li>`)
+            .join('');
+        } else {
+          tocList.innerHTML = '<li style="font-size:12px;color:var(--muted);">Nessun sottotitolo</li>';
+        }
+
+        // Bind copy buttons
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const target = document.getElementById(btn.getAttribute('data-copy'));
+            if (!target) return;
+            try {
+              await navigator.clipboard.writeText(target.textContent);
+              btn.textContent = '✓ Copiato';
+              setTimeout(() => (btn.textContent = '📋 Copia'), 2000);
+            } catch (_e) {}
+          });
+        });
+      } catch (err) {
+        document.getElementById('mdContent').innerHTML = `<p style="color:#fb7185;">Impossibile caricare <code>${esc(rawFile)}</code> (${esc(err.message)}). Apri tramite Live Server o sito pubblicato.</p>`;
+      }
+    }
+
+    loadDoc();
+  </script>
+  <script>window.MKLAB_PRIVACY_URL = '../../privacy.html';</script>
+  <script src="./shared/consent.js"></script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+{
+  "updated_at": "2027-01-02",
+  "links": [
+    {
+      "id": "meta-apps",
+      "platform": "Meta",
+      "title": "Meta for Developers — Le mie App",
+      "url": "https://developers.facebook.com/apps/",
+      "purpose": "Creazione app, App ID, App Secret, aggiunta prodotti Marketing API e Instagram/Facebook Login, passaggio Development/Live.",
+      "env_keys": ["META_APP_ID", "META_APP_SECRET"],
+      "modules": ["Mod. 14", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "meta-graph-explorer",
+      "platform": "Meta",
+      "title": "Graph API Explorer",
+      "url": "https://developers.facebook.com/tools/explorer/",
+      "purpose": "Generazione User Access Token iniziale con scelta permessi (pages_*, instagram_*) e test query Graph API v27.0.",
+      "env_keys": ["META_USER_ACCESS_TOKEN", "META_PAGE_ID", "META_IG_USER_ID"],
+      "modules": ["Mod. 14", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "meta-token-debugger",
+      "platform": "Meta",
+      "title": "Access Token Debugger",
+      "url": "https://developers.facebook.com/tools/debug/accesstoken/",
+      "purpose": "Verifica scadenza token (Never/Data Access), tipo token (USER vs PAGE) e permessi effettivamente attivi.",
+      "env_keys": ["META_PAGE_ACCESS_TOKEN", "META_CAPI_ACCESS_TOKEN"],
+      "modules": ["Mod. 14", "Mod. 15", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "meta-events-manager",
+      "platform": "Meta",
+      "title": "Meta Events Manager (Gestione Eventi)",
+      "url": "https://eventsmanager.facebook.com/events_manager2/",
+      "purpose": "Creazione Dataset Web nel Portfolio Business, recupero ID Dataset, generazione Token CAPI e scheda Testa gli eventi (deduplicazione).",
+      "env_keys": ["META_DATASET_ID", "META_CAPI_ACCESS_TOKEN", "META_TEST_EVENT_CODE"],
+      "modules": ["Mod. 15"]
+    },
+    {
+      "id": "meta-business-suite",
+      "platform": "Meta",
+      "title": "Meta Business Suite / Business Settings",
+      "url": "https://business.facebook.com/",
+      "purpose": "Collegamento Pagina Facebook ↔ Instagram Creator/Business, gestione Portfolio Business e ruoli amministratore.",
+      "env_keys": ["META_PAGE_ID", "META_IG_USER_ID"],
+      "modules": ["Mod. 15", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "meta-ad-library",
+      "platform": "Meta",
+      "title": "Meta Ad Library (Libreria Inserzioni)",
+      "url": "https://www.facebook.com/ads/library/",
+      "purpose": "Ispezione pubblica e gratuita delle inserzioni attive dei competitor su Facebook e Instagram.",
+      "env_keys": [],
+      "modules": ["Mod. 17", "Mod. 19"]
+    },
+    {
+      "id": "meta-blueprint",
+      "platform": "Meta",
+      "title": "Meta Blueprint (Corsi ufficiali)",
+      "url": "https://www.facebookblueprint.com/student/catalog/list?locale=it",
+      "purpose": "Percorso di studio gratuito ufficiale su Meta Ads, aste, Learning Phase, Creative Strategy e attribuzione.",
+      "env_keys": [],
+      "modules": ["Mod. 13", "Mod. 14", "Mod. 17"]
+    },
+    {
+      "id": "google-ga4",
+      "platform": "Google",
+      "title": "Google Analytics 4 (GA4)",
+      "url": "https://analytics.google.com/",
+      "purpose": "Proprietà GA4, Stream Web (Measurement ID & MP API Secrets), DebugView, Report in tempo reale e Property ID.",
+      "env_keys": ["GA4_MEASUREMENT_ID", "GA4_PROPERTY_ID", "GA4_MP_API_SECRET"],
+      "modules": ["Mod. 01", "Mod. 04", "Mod. 10", "Mod. 11", "Mod. 12", "Mod. 15"]
+    },
+    {
+      "id": "google-gtm",
+      "platform": "Google",
+      "title": "Google Tag Manager (GTM)",
+      "url": "https://tagmanager.google.com/",
+      "purpose": "Gestione container GTM, attivatori window.dataLayer, tag GA4/Pixel e configurazione Consent Mode v2.",
+      "env_keys": [],
+      "modules": ["Mod. 01", "Mod. 10", "Mod. 11"]
+    },
+    {
+      "id": "google-tag-assistant",
+      "platform": "Google",
+      "title": "Google Tag Assistant (Preview)",
+      "url": "https://tagassistant.google.com/",
+      "purpose": "Debug in tempo reale di dataLayer, eventi generate_lead e segnali Consent Mode v2.",
+      "env_keys": [],
+      "modules": ["Mod. 01", "Mod. 10", "Mod. 11"]
+    },
+    {
+      "id": "google-cloud-creds",
+      "platform": "Google",
+      "title": "Google Cloud Console — Credenziali & API",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "purpose": "Creazione OAuth2 Client ID/Secret per n8n e abilitazione GA4 Data API, Admin API, Google Sheets API e Drive API.",
+      "env_keys": ["GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"],
+      "modules": ["Mod. 09", "Mod. 12", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "google-ai-studio",
+      "platform": "Google",
+      "title": "Google AI Studio — Chiavi Gemini API",
+      "url": "https://aistudio.google.com/apikey",
+      "purpose": "Creazione chiave API Gemini (usata per bozze editoriali Mod. 18, report settimanale AI e analisi temi/tag competitor Mod. 17).",
+      "env_keys": ["GEMINI_API_KEY"],
+      "modules": ["Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "google-sheets",
+      "platform": "Google",
+      "title": "Google Sheets (Database Marketing Lab)",
+      "url": "https://docs.google.com/spreadsheets/",
+      "purpose": "Gestione dei fogli MarketingLab_Meta_DB (0_Config … 6_CAPI_Log) e Marketing Lab - Storico Mod 09.",
+      "env_keys": [],
+      "modules": ["Mod. 09", "Mod. 12", "Mod. 15", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "google-search-console",
+      "platform": "Google",
+      "title": "Google Search Console",
+      "url": "https://search.google.com/search-console",
+      "purpose": "Invio sitemap.xml, verifica indicizzazione, query organiche e copertura SEO.",
+      "env_keys": [],
+      "modules": ["Mod. 02"]
+    },
+    {
+      "id": "google-rich-results",
+      "platform": "Google",
+      "title": "Google Rich Results Test (JSON-LD)",
+      "url": "https://search.google.com/test/rich-results",
+      "purpose": "Validazione dati strutturati Schema.org / JSON-LD e FAQ per SEO e motori AI (GEO).",
+      "env_keys": [],
+      "modules": ["Mod. 02"]
+    },
+    {
+      "id": "google-looker",
+      "platform": "Google",
+      "title": "Google Looker Studio",
+      "url": "https://lookerstudio.google.com/",
+      "purpose": "Creazione dashboard BI visuali collegate a GA4 e Google Sheets.",
+      "env_keys": [],
+      "modules": ["Mod. 04", "Mod. 10", "Mod. 19"]
+    },
+    {
+      "id": "google-skillshop",
+      "platform": "Google",
+      "title": "Google Skillshop (Corsi ufficiali)",
+      "url": "https://skillshop.withgoogle.com/",
+      "purpose": "Certificazioni gratuite ufficiali su Google Ads Search, Measurement e Google Analytics 4.",
+      "env_keys": [],
+      "modules": ["Mod. 13", "Mod. 17"]
+    },
+    {
+      "id": "linkedin-labs",
+      "platform": "LinkedIn",
+      "title": "LinkedIn Marketing Labs",
+      "url": "https://training.marketing.linkedin.com/",
+      "purpose": "Corsi e certificazioni gratuite ufficiali su LinkedIn Ads B2B, ABM, Insight Tag e Conversions API.",
+      "env_keys": [],
+      "modules": ["Mod. 13"]
+    },
+    {
+      "id": "telegram-botfather",
+      "platform": "Telegram",
+      "title": "Telegram @BotFather",
+      "url": "https://t.me/BotFather",
+      "purpose": "Creazione bot Telegram (/newbot) e recupero del Bot Token per report, alert e intake editoriale.",
+      "env_keys": ["TELEGRAM_BOT_TOKEN"],
+      "modules": ["Mod. 09", "Mod. 12", "Mod. 14", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "telegram-userinfobot",
+      "platform": "Telegram",
+      "title": "Telegram @userinfobot (Chat ID)",
+      "url": "https://t.me/userinfobot",
+      "purpose": "Recupero rapido del proprio chat_id numerico da autorizzare nei filtri di sicurezza dei workflow n8n.",
+      "env_keys": ["TELEGRAM_CHAT_ID"],
+      "modules": ["Mod. 09", "Mod. 12", "Mod. 14", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "github-tokens",
+      "platform": "GitHub",
+      "title": "GitHub Fine-grained Tokens (PAT)",
+      "url": "https://github.com/settings/tokens?type=beta",
+      "purpose": "Creazione token con permessi Contents Read/Write per caricare foto e video dal bot Telegram sul repo media.",
+      "env_keys": ["GITHUB_TOKEN"],
+      "modules": ["Mod. 18"]
+    },
+    {
+      "id": "github-new-repo",
+      "platform": "GitHub",
+      "title": "GitHub — Crea Repository",
+      "url": "https://github.com/new",
+      "purpose": "Creazione del repository pubblico per ospitare i file media (URL raw.githubusercontent.com per Meta API).",
+      "env_keys": [],
+      "modules": ["Mod. 16", "Mod. 18"]
+    },
+    {
+      "id": "n8n-local",
+      "platform": "n8n & Cloud",
+      "title": "n8n Locale (Dashboard & Credenziali)",
+      "url": "http://localhost:5678",
+      "purpose": "Gestione workflow, esecuzioni, credenziali criptate e generazione API Key (Settings → n8n API).",
+      "env_keys": ["N8N_API_KEY"],
+      "modules": ["Mod. 09", "Mod. 12", "Mod. 14", "Mod. 15", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "ngrok-dashboard",
+      "platform": "n8n & Cloud",
+      "title": "ngrok Dashboard (Tunnel pubblico)",
+      "url": "https://dashboard.ngrok.com/",
+      "purpose": "Recupero authtoken e dominio statico gratuito per esporre in HTTPS i webhook n8n locali verso siti online.",
+      "env_keys": ["NGROK_AUTHTOKEN", "NGROK_DOMAIN"],
+      "modules": ["Mod. 15", "Mod. 16", "Mod. 17", "Mod. 18"]
+    },
+    {
+      "id": "netlify-app",
+      "platform": "n8n & Cloud",
+      "title": "Netlify Dashboard (Deploy sito)",
+      "url": "https://app.netlify.com/",
+      "purpose": "Pubblicazione automatica da GitHub del sito statico e delle pagine Marketing Lab.",
+      "env_keys": [],
+      "modules": ["Mod. 02", "Mod. 19"]
+    }
+  ],
+  "checklist_manual": [
+    {
+      "id": "m1",
+      "platform": "Meta",
+      "title": "Crea App su Meta for Developers + prendi App ID e App Secret",
+      "details": "Aggiungi i prodotti Marketing API (Mod. 14) e Facebook/Instagram Login for Business (Mod. 16–18), poi copia App ID e App Secret da Impostazioni → Base.",
+      "keys": "META_APP_ID, META_APP_SECRET",
+      "url": "https://developers.facebook.com/apps/",
+      "search_query": "come creare app Meta for Developers trovare App ID e App Secret",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} su Meta for Developers per creare una nuova App, aggiungere Instagram/Facebook Login e Marketing API, e recuperare App ID e App Secret."
+    },
+    {
+      "id": "m2",
+      "platform": "Meta",
+      "title": "Collega Pagina Facebook ↔ Account Instagram Creator/Business",
+      "details": "L'account Instagram deve essere Creator o Business e collegato alla Pagina Facebook dentro Meta Business Suite.",
+      "keys": "META_PAGE_ID, META_IG_USER_ID",
+      "url": "https://business.facebook.com/",
+      "search_query": "come collegare account Instagram Creator Business a Pagina Facebook Meta Business Suite",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} di Meta Business Suite per passare Instagram a Creator/Business e collegarlo correttamente a una Pagina Facebook per usare le API."
+    },
+    {
+      "id": "m3",
+      "platform": "Meta",
+      "title": "Genera User Token iniziale su Graph API Explorer con permessi pages_* e instagram_*",
+      "details": "Seleziona la tua App, aggiungi i permessi di lettura/pubblicazione (pages_show_list, pages_read_engagement, pages_manage_posts, instagram_basic, instagram_content_publish, instagram_manage_insights) e genera il token.",
+      "keys": "META_USER_ACCESS_TOKEN",
+      "url": "https://developers.facebook.com/tools/explorer/",
+      "search_query": "come generare User Access Token Meta Graph API Explorer permessi instagram_content_publish",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} del Meta Graph API Explorer per selezionare i permessi Facebook Page e Instagram publishing/insights e generare uno User Access Token."
+    },
+    {
+      "id": "m4",
+      "platform": "Meta",
+      "title": "Crea Dataset Web nel Portfolio Business (Events Manager) + Token CAPI + Test Event Code",
+      "details": "Seleziona il Portfolio Business (non l'account personale), crea un Dataset Web, genera il token d'accesso in Impostazioni → API Conversions e copia il codice TESTxxxxx da Testa gli eventi.",
+      "keys": "META_DATASET_ID, META_CAPI_ACCESS_TOKEN, META_TEST_EVENT_CODE",
+      "url": "https://eventsmanager.facebook.com/events_manager2/",
+      "search_query": "come creare Dataset Web Meta Events Manager generare token API Conversions e Test Event Code",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} di Meta Events Manager per creare un Dataset Web dentro un Portfolio Business, generare il token API Conversions (CAPI) e trovare il codice in Testa gli eventi."
+    },
+    {
+      "id": "g1",
+      "platform": "Google",
+      "title": "Crea proprietà GA4 + Stream Web + Segreto API Measurement Protocol",
+      "details": "Recupera Measurement ID (G-XXXX) e Property ID numerico, poi in Stream di dati → Segreti API di Measurement Protocol crea la chiave per gli invii server-side.",
+      "keys": "GA4_MEASUREMENT_ID, GA4_PROPERTY_ID, GA4_MP_API_SECRET",
+      "url": "https://analytics.google.com/",
+      "search_query": "come creare segreto API Measurement Protocol Google Analytics 4 e trovare Property ID",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} di Google Analytics 4 per trovare Measurement ID e Property ID, creare un Segreto API di Measurement Protocol e verificare gli eventi in DebugView."
+    },
+    {
+      "id": "g2",
+      "platform": "Google",
+      "title": "Crea progetto Google Cloud, abilita GA4/Sheets/Drive API e crea OAuth2 Client",
+      "details": "Abilita GA4 Data API, GA4 Admin API, Google Sheets API e Drive API; crea un OAuth2 Client Web con redirect URI di n8n.",
+      "keys": "GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET",
+      "url": "https://console.cloud.google.com/apis/credentials",
+      "search_query": "come creare credenziali OAuth2 Google Cloud Console per n8n Google Sheets e GA4 API",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} di Google Cloud Console per abilitare GA4 Data API, Sheets API e Drive API e creare credenziali OAuth 2.0 Web compatibili con n8n locale."
+    },
+    {
+      "id": "g3",
+      "platform": "Google",
+      "title": "Genera chiave Gemini gratuita su Google AI Studio",
+      "details": "Serve per generare 3 bozze editoriali/hashtag (Mod. 18), report settimanali AI e temi/tag competitor (Mod. 17).",
+      "keys": "GEMINI_API_KEY",
+      "url": "https://aistudio.google.com/apikey",
+      "search_query": "come ottenere API key gratuita Gemini Google AI Studio",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} di Google AI Studio per generare una Gemini API Key gratuita e verificarne limiti e modelli Flash attivi."
+    },
+    {
+      "id": "g4",
+      "platform": "Google",
+      "title": "Crea foglio Google Sheets vuoto chiamato MarketingLab_Meta_DB",
+      "details": "Copia l'ID del foglio dall'URL (/d/<SPREADSHEET_ID>/edit). Tutte le schede interne (0_Config … 6_CAPI_Log) verranno poi create in automatico.",
+      "keys": "SPREADSHEET_ID",
+      "url": "https://docs.google.com/spreadsheets/",
+      "search_query": "come trovare Spreadsheet ID Google Sheets URL",
+      "gemini_prompt": "Spiegami in modo rapido con l'interfaccia aggiornata al {YEAR} come creare un foglio Google Sheets, ricavare lo Spreadsheet ID dall'URL e collegarlo a n8n via OAuth2."
+    },
+    {
+      "id": "t1",
+      "platform": "Telegram",
+      "title": "Crea bot con @BotFather e recupera il tuo chat_id numerico",
+      "details": "Invia /newbot a @BotFather per il token, poi scrivi al tuo bot e recupera il chat_id numerico con @userinfobot.",
+      "keys": "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID",
+      "url": "https://t.me/BotFather",
+      "search_query": "come creare bot Telegram BotFather token e trovare chat_id numerico",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} per creare un bot Telegram tramite @BotFather, ottenere il Bot Token e ricavare il mio chat_id numerico per usarlo in n8n."
+    },
+    {
+      "id": "gh1",
+      "platform": "GitHub",
+      "title": "Crea repo pubblico media + Fine-grained Token (Contents Read/Write)",
+      "details": "Il repo pubblico ospita le foto e i video caricati dal bot Telegram generando URL raw.githubusercontent.com leggibili dalle API Meta.",
+      "keys": "GITHUB_TOKEN",
+      "url": "https://github.com/settings/tokens?type=beta",
+      "search_query": "come creare GitHub fine-grained personal access token permessi Contents Read and Write",
+      "gemini_prompt": "Guidami passo passo con l'interfaccia aggiornata al {YEAR} di GitHub per creare un repository pubblico e generare un Fine-grained Personal Access Token con permesso Contents: Read and Write solo su quel repository."
+    },
+    {
+      "id": "n1",
+      "platform": "n8n & Cloud",
+      "title": "Avvia n8n locale (Docker) e crea N8N_API_KEY (Settings → n8n API)",
+      "details": "Con n8n attivo su localhost:5678 e la chiave API, il Marketing Lab può creare e aggiornare credenziali e workflow automaticamente.",
+      "keys": "N8N_API_KEY",
+      "url": "http://localhost:5678",
+      "search_query": "come avviare n8n Docker locale e generare n8n API key",
+      "gemini_prompt": "Guidami passo passo con la versione aggiornata al {YEAR} per avviare n8n in locale con Docker (con volume persistente e timezone Europe/Rome) e generare una n8n API Key da Settings."
+    }
+  ],
+  "automated_by_lab": [
+    "Conversione del Meta User Token temporaneo in Page Access Token permanente (senza scadenza) e verifica permessi.",
+    "Creazione e popolamento automatico delle 7 schede di MarketingLab_Meta_DB (0_Config … 6_CAPI_Log).",
+    "Creazione e aggiornamento di credenziali criptate e workflow n8n (Mod. 09, 12, 14, 15, 16, 17, 18) via REST API.",
+    "Upload media da Telegram a GitHub, generazione di 3 bozze + hashtag con Gemini AI, modifica in chat e Smart Schedule FB/IG.",
+    "Monitoraggio competitor Instagram (25 post, ritmo post/giorno, argomenti e tag Gemini) + test al volo protetto da PIN e tetto 10/giorno.",
+    "Invio server-side reale con hash SHA-256 simultaneo a Meta CAPI v27.0 + Google GA4 Measurement Protocol + log audit.",
+    "Generazione snapshot JSON statici, cruscotti HTML senza tracker e report schedulati su Telegram."
+  ],
+  "env_module_map": [
+    { "modules": "Mod. 01–08, 10, 11, 19", "scope": "Tracking base, SEO/GEO, UTM, Calcolatori IVA/ROI, GDPR, Paragoni Software", "keys": "Nessuna (GTM/GA4 opzionali)", "offline": "Sì, 100%" },
+    { "modules": "Mod. 09", "scope": "Report Costi/Ricavi consolidato + invio Telegram/Sheets", "keys": "TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, GOOGLE_CLIENT_ID/SECRET", "offline": "Sì (calcolatore) · n8n per invio" },
+    { "modules": "Mod. 12", "scope": "Automazione n8n schedulata + lettura GA4 Data API reale", "keys": "GA4_PROPERTY_ID, GOOGLE_CLIENT_ID/SECRET, TELEGRAM_*, N8N_API_KEY", "offline": "Richiede n8n + GA4" },
+    { "modules": "Mod. 14", "scope": "Meta Ads Sandbox, Server MCP (12 tool) & Simulatore What-If", "keys": "META_SANDBOX_AD_ACCOUNT_ID, META_SANDBOX_ACCESS_TOKEN, TELEGRAM_*", "offline": "Sì (dashboard & simulatore)" },
+    { "modules": "Mod. 15", "scope": "Meta Pixel Opt-in + Meta CAPI v27.0 + GA4 Measurement Protocol", "keys": "META_DATASET_ID, META_CAPI_ACCESS_TOKEN, META_TEST_EVENT_CODE, GA4_MEASUREMENT_ID, GA4_MP_API_SECRET", "offline": "Richiede n8n per invio live" },
+    { "modules": "Mod. 16", "scope": "Social Publishing FB/IG & Organic Analytics (API v27.0)", "keys": "META_APP_ID/SECRET, META_PAGE_ID, META_IG_USER_ID, META_PAGE_ACCESS_TOKEN, TELEGRAM_*", "offline": "Sì (snapshot) · n8n per live" },
+    { "modules": "Mod. 17", "scope": "Competitor Intelligence IG + Gemini AI + Test con PIN (10/g)", "keys": "META_PAGE_ACCESS_TOKEN, META_IG_USER_ID, GEMINI_API_KEY, MOD17_PREVIEW_PIN, TELEGRAM_*", "offline": "Sì (snapshot) · n8n per live/PIN" },
+    { "modules": "Mod. 18", "scope": "Pipeline Editoriale AI (Telegram + Gemini + GitHub + Smart Schedule)", "keys": "Tutte le chiavi Meta + GEMINI_API_KEY + GITHUB_TOKEN + TELEGRAM_* + Google Sheets + N8N_API_KEY", "offline": "Sì (snapshot) · n8n per pipeline" }
+  ]
+}

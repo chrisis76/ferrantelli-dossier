@@ -20,16 +20,47 @@
   <meta name="description" content="Dashboard dimostrativa in sola lettura con KPI multicanale, trend temporale e tabella campagne." />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-    <h1>Marketing Lab — Modulo 04: Dashboard Read-Only</h1>
-    <p>
-      Visualizzazione consultabile in sola lettura basata su <code>metrics_demo.json</code>.
-      Riferimento tecnico: <code>modulo-04-dashboard/DOC.md</code>.
-    </p>
-  </header>
+      <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 04</span>
+        <h1>Dashboard Read-Only</h1>
+        <p class="subtitle">Visualizzazione analitica in sola lettura da JSON strutturato e integrazione Looker Studio.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Dimostra come pubblicare una dashboard di statistiche velocissima e in sola lettura senza database complessi: i numeri arrivano da un file JSON aggiornato periodicamente e la pagina li trasforma in KPI e grafici.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">🐍</div><div class="mklab-flow-title">1. Estrazione</div><div class="mklab-flow-sw">Python / n8n</div><div class="mklab-flow-desc">Raccoglie metriche da API o fogli esterni.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📄</div><div class="mklab-flow-title">2. Snapshot</div><div class="mklab-flow-sw">metrics_demo.json</div><div class="mklab-flow-desc">Salva un file JSON leggero e senza segreti.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🖥️</div><div class="mklab-flow-title">3. Dashboard</div><div class="mklab-flow-sw">HTML + JS Read-Only</div><div class="mklab-flow-desc">Legge il JSON e disegna KPI e grafici.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">👁️</div><div class="mklab-flow-title">4. Condivisione</div><div class="mklab-flow-sw">GitHub Pages / Netlify</div><div class="mklab-flow-desc">Consultabile ovunque a costo 0 €.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <section class="topbar">
@@ -220,5 +251,9 @@
 
     init();
   </script>
+
+  <div class="mklab-ext-links" data-module="Mod. 04"></div>
+  <script src="../shared/platform-links.js"></script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

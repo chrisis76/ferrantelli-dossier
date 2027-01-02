@@ -1,5 +1,20 @@
 # Modulo 07 — Monetizzazione & AdSense
 
+<!-- MKLAB:DIDACTIC:START -->
+## In parole semplici: cos'è e a cosa serve
+
+Un registro pratico per calcolare i ricavi pubblicitari (AdSense o sponsorizzazioni) scorporando automaticamente l'IVA (22%) così da ottenere CTR, CPC, eCPM e RPM reali sull'imponibile netto.
+
+## Come ricrearlo passo passo (Guida Didattica)
+
+1. Crea un form per inserire visualizzazioni, clic, ricavo lordo e aliquota IVA (default 22%).
+2. Applica la formula `Imponibile = Totale / (1 + IVA/100)` prima di calcolare eCPM e RPM.
+3. Salva gli snapshot mensili in `localStorage` (`m07_adsense_snapshots`).
+4. Condividi i totali automaticamente con il cruscotto economico del Modulo 09.
+<!-- MKLAB:DIDACTIC:END -->
+
+---
+
 ## Obiettivo
 Simulare e confrontare le principali metriche di monetizzazione display (**CTR**, **CPC**, **eCPM** e **RPM pagina**) con **scorporo automatico dell'IVA**, calcolando tutte le rese sull'**imponibile netto** e preparando gli snapshot per il report di bilancio del **Modulo 09**.
 
@@ -22,3 +37,12 @@ Simulare e confrontare le principali metriche di monetizzazione display (**CTR**
 2. Seleziona **Scenario: Articolo SEO (2 banner)** con modalità `Totale lordo (scorpora IVA)` e `22%`: controlla che l'anteprima mostri **Imponibile `5,00 €` + IVA (22%) `1,10 €` = Totale `6,10 €`** e che i KPI restituiscano **CTR `1,00%`**, **CPC `0,25 €`**, **eCPM `2,50 €`** e **RPM pagina `5,00 €`**.
 3. Prova a cambiare **Modalità importo** su `Imponibile (aggiungi IVA)` per verificare il calcolo inverso.
 4. Aggiungi uno snapshot personalizzato e controlla che compaia in cima alla tabella con le colonne **Imponibile**, **IVA**, **Totale** e il badge **`Top RPM`** sulla riga più redditizia.
+
+---
+
+## Sotto il cofano: Anatomia di `index.html`
+
+- **Cosa c'è dentro `index.html`:** Calcolatore e registro snapshot ricavi (CTR, CPC, eCPM, RPM pagina) con scorporo IVA automatico (`22%`) e persistenza in `localStorage` (`m07_adsense_snapshots`) + `../shared/consent.js`.
+- **Da dove arrivano i dati:** Dati inseriti dall'utente e persistiti nel browser (`localStorage`), condivisi automaticamente con il Modulo 09.
+- **Perché l'abbiamo costruito così:** Separa correttamente imponibile netto e IVA (spesso ignorati dai tool anglosassoni) per calcolare metriche reali.
+- **Alternative possibili:** Esportare i report AdSense/Ezoic in Google Sheets o usare Supermetrics verso Looker Studio con campi calcolati.

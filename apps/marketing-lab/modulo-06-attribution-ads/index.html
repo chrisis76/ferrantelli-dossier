@@ -25,17 +25,53 @@
   <title>Marketing Lab — Modulo 06: Attribuzione UTM &amp; Tracking Server-Side</title>
   <meta name="description" content="Demo didattica di cattura UTM/gclid/fbclid con sessionStorage, payload JSON per n8n e anteprima evento server-side Meta CAPI con SHA-256." />
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-    <h1>Marketing Lab — Modulo 06: Attribuzione UTM &amp; Tracking Server-Side</h1>
-    <p>
-      Cattura parametri campagne (<code>utm_*</code>, <code>gclid</code>, <code>fbclid</code>) in <code>sessionStorage</code> &rarr;
-      invio al Webhook <strong>n8n</strong> &rarr; predisposizione conversioni server-side (<strong>Meta CAPI / Google Ads</strong>).
-      Riferimento tecnico: <code>modulo-06-attribution-ads/doc.md</code>.
-    </p>
-  </header>
+      <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 06</span>
+        <h1>Lead, Attribution &amp; Funnel</h1>
+        <p class="subtitle">Cattura automatica parametri utm_*, attribuzione contatti in localStorage e invio a n8n.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-tools">
+          <span class="mklab-nav-label">Strumenti collegati</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn tool" href="../modulo-09-report-costi-ricavi/index.html">📊 Report Consolidato (Mod. 09)</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Spiega come non perdere mai l'origine di un contatto: quando un utente arriva da un link UTM, la pagina memorizza automaticamente sorgente e campagna e li allega al lead, così sai esattamente quale canale ha funzionato.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🔗</div><div class="mklab-flow-title">1. Arrivo con UTM</div><div class="mklab-flow-sw">URL Query String</div><div class="mklab-flow-desc">Cattura source, medium e campaign.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">📝</div><div class="mklab-flow-title">2. Invio Lead</div><div class="mklab-flow-sw">Form + JS</div><div class="mklab-flow-desc">Abbina i dati del cliente ai suoi UTM.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">💾</div><div class="mklab-flow-title">3. Memoria Locale</div><div class="mklab-flow-sw">localStorage</div><div class="mklab-flow-desc">Condivide i lead con il Modulo 09.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">🎯</div><div class="mklab-flow-title">4. Attribuzione</div><div class="mklab-flow-sw">n8n / Report Mod. 09</div><div class="mklab-flow-desc">Calcola quanti lead arrivano da ogni canale.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <!-- SEZIONE 0: Ispezione in tempo reale dei dati salvati in sessionStorage -->
@@ -545,5 +581,6 @@
     captureAttributionFromUrl();
     renderCrmTable();
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

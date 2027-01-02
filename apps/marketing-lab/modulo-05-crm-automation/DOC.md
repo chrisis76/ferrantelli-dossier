@@ -1,5 +1,20 @@
 # Modulo 05 — CRM, Email & Automation
 
+<!-- MKLAB:DIDACTIC:START -->
+## In parole semplici: cos'è e a cosa serve
+
+Simula il percorso completo di un potenziale cliente (lead): compila un form su una landing page, il sistema prepara un pacchetto JSON pronto per il CRM e mostra come parte una sequenza di email automatiche.
+
+## Come ricrearlo passo passo (Guida Didattica)
+
+1. Costruisci una landing page con form contatti validato (nome, email, interesse, consenso).
+2. Trasforma i campi del form in un payload JSON pulito pronto per un webhook CRM/n8n.
+3. Salva i lead di prova in `localStorage` per simulare la pipeline commerciale.
+4. Collega opzionalmente il form a un webhook n8n per inviare notifiche Telegram o creare il contatto nel CRM.
+<!-- MKLAB:DIDACTIC:END -->
+
+---
+
 ## Obiettivo
 Simulare il percorso che trasforma un visitatore del sito in un **contatto profilato (lead)** pronto per entrare in un **CRM/ERP** (es. Odoo, Dolibarr, Brevo) e attivare una **sequenza di email automatiche**, senza esporre chiavi API o dati reali lato client.
 
@@ -20,3 +35,12 @@ Simulare il percorso che trasforma un visitatore del sito in un **contatto profi
 1. Apri `modulo-05-crm-automation/index.html` con Live Server.
 2. Prova a inviare il form senza spuntare la casella privacy per verificare il blocco.
 3. Compila un lead di test: osserva la creazione del payload JSON, il popolamento della tabella CRM e l'attivazione della sequenza email.
+
+---
+
+## Sotto il cofano: Anatomia di `index.html`
+
+- **Cosa c'è dentro `index.html`:** Landing page di acquisizione lead con form validato, generatore payload JSON per webhook/CRM, sequenza email simulata e mini-pipeline locale + `../shared/consent.js`.
+- **Da dove arrivano i dati:** Input del form salvati in `localStorage` del browser (e pronti per essere spediti via `fetch` POST a un webhook n8n).
+- **Perché l'abbiamo costruito così:** Permette di testare il flusso lead → JSON → CRM senza configurare subito server SMTP o CRM a pagamento.
+- **Alternative possibili:** Collegare un form Typeform/Tally a HubSpot, ActiveCampaign o Brevo tramite Zapier/Make.

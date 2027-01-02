@@ -5,6 +5,8 @@ Documento di riferimento completo che raccoglie:
 2. **Strategia per fare pratica su piattaforme reali** (sandbox ufficiali e ambienti sicuri).
 3. **Roadmap progressiva di studio e pratica** per passare dalle simulazioni ai dati reali.
 
+> **Setup da zero & rubrica console esterne:** vedi [`GUIDA_SETUP_DA_ZERO.md`](./GUIDA_SETUP_DA_ZERO.md) (cosa configurare manualmente su Meta, Google, Telegram, GitHub, n8n vs cosa fa in automatico il Lab) e la pagina interattiva [`setup-e-link/index.html`](./setup-e-link/index.html).
+
 ---
 
 ## Parte 1 — Cosa abbiamo già costruito (Moduli 01–19)
@@ -25,6 +27,7 @@ Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basa
 | **10 - DataLayer Lead & Tracking GTM/GA4** | Evento `generate_lead`, parametri tecnici, integrazione n8n/EspoCRM e report Looker Studio | Attivo | `modulo-10-datalayer-lead/index.html`, `DOC.md`, `metriche-datalayer-lead.md` |
 | **11 - GDPR, CMP & Consent Mode v2** | Banner cookie simulato, 4 segnali Consent Mode v2, Basic vs Advanced Mode e tag `consent_updated` | Attivo | `modulo-11-gdpr-consent-mode/index.html`, `DOC.md`, `metriche-consent-mode.md` |
 | **12 - Automazione Avanzata n8n & GA4** | Storico automatico su Google Sheets, report mensile schedulato (`Schedule Trigger`) e lettura dati reali tramite **GA4 Data API (`getReport`)** | Attivo | `12-automazione-avanzata-n8n-ga4/DOC.md`, `index.html` (copertina) |
+| **13 - Studio & Certificazioni (Google, Meta, LinkedIn)** | Hub interattivo su **Google Skillshop** (GA4, Measurement, Search), **Meta Blueprint** (Buying, Creative, Science, DSA) e **LinkedIn Marketing Labs** (B2B, ABM, CAPI) con tracker progressi, confronto 3 piattaforme, tutor Gemini evergreen e quiz 12 domande | Attivo | `modulo-13-studio_da_eseguire/` (`index.html`, `DOC.md`, `data/study_plan.json`) |
 | **14 - Meta Ads Sandbox & MCP Server** | Integrazione **Meta Marketing API** in sandbox (`Campaign` + `Ad Set` in `PAUSED`), server **MCP** (`12 tool`), esploratore endpoint/targeting, dashboard HTML report/explorer, simulatore *What-If* con esportazione `adset_config.json`, storico CSV + alert **Telegram** e workflow demo n8n | Attivo | `modulo-14-meta-sandbox/` (`index.html`, `explore.html`, `simulator.html`, `meta_mcp_server.py`, `DOC.md`), `GUIDA_CAPI_N8N_PRODUZIONE.md` |
 | **15 - Pixel Opt-in, CAPI v27.0 & GA4 MP** | Tracking parallelo reale a 0 €: consenso condiviso (`shared/consent.js`), Meta Pixel opt-in (`1760443222373617`), **Meta CAPI v27.0** (`Test Events`), **Google GA4 Measurement Protocol** (`mp/collect`), workflow n8n `Modulo15_Meta_GA4_CAPI_Bridge` (hash `SHA-256`, `website` + `physical_store` POS/Stripe), log su `6_CAPI_Log` e verifica deduplicazione `event_id` | Attivo | `modulo-15-meta-pixel/` (`index.html`, `DOC.md`, `01-*.md`, `02-*.md`, `03-*.md`), `shared/consent.js` |
 | **16 - Social Publishing & Organic Analytics** | Pubblicazione reale FB (`Labradoors`) + IG Creator (`@ferrantellichristian`) via Graph API `v27.0`, token permanente (`PAGE`, 13 permessi), script Python, 3 workflow n8n (`Meta_publish_trigger`, `Post Stats Monitor`, `Stats API Webhook GET`) e dashboard HTML live/statica | Attivo | `modulo-16-social-publishing-analytics/` (`index.html`, `modulo_16_implementazione_reale_e_metriche.md`, script `.py`) |

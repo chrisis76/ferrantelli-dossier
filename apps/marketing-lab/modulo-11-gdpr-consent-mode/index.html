@@ -255,18 +255,47 @@
     .pref-item:last-child { border-bottom: none; }
     .note { font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
   </style>
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <div>
-      <h1>Modulo 11 — GDPR &amp; Google Consent Mode v2</h1>
-      <div class="sub">Laboratorio interattivo per testare Basic vs Advanced Consent Mode in GTM Tag Assistant</div>
-    </div>
-    <nav>
-      <a href="../modulo-09-report-costi-ricavi/index.html">Mod. 09</a>
-      <a href="../modulo-10-datalayer-lead/index.html">Mod. 10</a>
-    </nav>
-  </header>
+    <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 11</span>
+        <h1>GDPR, CMP &amp; Consent Mode v2</h1>
+        <p class="subtitle">Banner cookie simulato, 4 segnali Consent Mode v2, Basic vs Advanced Mode ed evento consent_updated.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Spiega in modo pratico come funziona il GDPR sui cookie: mostra i 4 segnali di Google Consent Mode v2 (<code>analytics_storage</code>, <code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>) e la differenza tra bloccare tutto prima del consenso (Basic Mode) e inviare ping anonimi (Advanced Mode).</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">🔒</div><div class="mklab-flow-title">1. Default Bloccato</div><div class="mklab-flow-sw">Tutti i 4 segnali denied</div><div class="mklab-flow-desc">Zero cookie di profilazione all'accesso.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">🍪</div><div class="mklab-flow-title">2. Scelta Utente</div><div class="mklab-flow-sw">Banner shared/consent.js</div><div class="mklab-flow-desc">L'utente accetta, rifiuta o personalizza.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">📡</div><div class="mklab-flow-title">3. Aggiornamento</div><div class="mklab-flow-sw">Consent Mode v2</div><div class="mklab-flow-desc">Emette consent_updated nel dataLayer.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">✅</div><div class="mklab-flow-title">4. Tag Condizionati</div><div class="mklab-flow-sw">GA4 / Meta Pixel</div><div class="mklab-flow-desc">Si attivano solo se autorizzati.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <!-- Controllo modalità tecnica -->
@@ -529,5 +558,9 @@
 
     renderUI();
   </script>
+
+  <div class="mklab-ext-links" data-module="Mod. 11"></div>
+  <script src="../shared/platform-links.js"></script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

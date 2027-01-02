@@ -1,5 +1,20 @@
 # Modulo 12 — Automazione Avanzata n8n, Google Sheets & GA4 Data API
 
+<!-- MKLAB:DIDACTIC:START -->
+## In parole semplici: cos'è e a cosa serve
+
+Unisce automaticamente i dati economici salvati su Google Sheets (Modulo 09) con il traffico reale letto da Google Analytics 4 via API, inviandoti ogni 1° del mese alle 09:00 un report completo su Telegram senza dover aprire nessuna dashboard.
+
+## Come ricrearlo passo passo (Guida Didattica)
+
+1. Abilita GA4 Data API e Google Sheets API in Google Cloud Console e crea le credenziali OAuth2 per n8n.
+2. Crea un workflow n8n con `Schedule Trigger` (1° del mese, ore 09:00 `Europe/Rome`).
+3. Aggiungi i nodi Google Sheets (leggi `Riepilogo`) + Google Analytics (`getReport` con `Execute Once`).
+4. Formatta il testo in un nodo `Code` e invialo al tuo bot Telegram.
+<!-- MKLAB:DIDACTIC:END -->
+
+---
+
 **Progetto:** Marketing Lab — Fase 5  
 **Stato:** Completato (Dicembre 2026)  
 **Prerequisiti:** Modulo 09 (`Report Costi-Ricavi` con Webhook e Telegram), proprietà GA4 attiva, progetto Google Cloud Console configurato.
@@ -157,3 +172,25 @@ return [{ json: { messaggio } }];
 - [ ] Rimuovere eventuali righe di test nella scheda `Storico` su Google Sheets.
 - [ ] Salvare il nuovo Client Secret OAuth2 in un gestore di password.
 - [ ] Controllare periodicamente la scheda `Executions` in n8n dopo il 1° del mese alle 09:00.
+
+---
+
+## Link diretti alle console e impostazioni esterne
+
+> Guida completa di preparazione da zero: [`GUIDA_SETUP_DA_ZERO.md`](../GUIDA_SETUP_DA_ZERO.md) · Rubrica interattiva: [`setup-e-link/index.html`](../setup-e-link/index.html)
+
+- **[Google Analytics 4 (GA4)](https://analytics.google.com/)** — Proprietà GA4, Stream Web (Measurement ID & MP API Secrets), DebugView, Report in tempo reale e Property ID. *(chiavi `x.env`: `GA4_MEASUREMENT_ID`, `GA4_PROPERTY_ID`, `GA4_MP_API_SECRET`)*
+- **[Google Cloud Console — Credenziali & API](https://console.cloud.google.com/apis/credentials)** — Creazione OAuth2 Client ID/Secret per n8n e abilitazione GA4 Data API, Admin API, Google Sheets API e Drive API. *(chiavi `x.env`: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`)*
+- **[Google Sheets (Database Marketing Lab)](https://docs.google.com/spreadsheets/)** — Gestione dei fogli MarketingLab_Meta_DB (0_Config … 6_CAPI_Log) e Marketing Lab - Storico Mod 09.
+- **[Telegram @BotFather](https://t.me/BotFather)** — Creazione bot Telegram (/newbot) e recupero del Bot Token per report, alert e intake editoriale. *(chiavi `x.env`: `TELEGRAM_BOT_TOKEN`)*
+- **[Telegram @userinfobot (Chat ID)](https://t.me/userinfobot)** — Recupero rapido del proprio chat_id numerico da autorizzare nei filtri di sicurezza dei workflow n8n. *(chiavi `x.env`: `TELEGRAM_CHAT_ID`)*
+- **[n8n Locale (Dashboard & Credenziali)](http://localhost:5678)** — Gestione workflow, esecuzioni, credenziali criptate e generazione API Key (Settings → n8n API). *(chiavi `x.env`: `N8N_API_KEY`)*
+
+---
+
+## Sotto il cofano: Anatomia di `index.html`
+
+- **Cosa c'è dentro `index.html`:** Pagina copertina e guida operativa del flusso schedulato mensile n8n + GA4 Data API (`getReport`) + Google Sheets + Telegram + `../shared/consent.js` e `../shared/platform-links.js`.
+- **Da dove arrivano i dati:** I dati reali vivono nel workflow n8n `Riepilogo Mensile Mod. 09` (schedulato il 1° del mese alle 09:00 `Europe/Rome`) che interroga GA4 Data API via OAuth2 e Google Sheets.
+- **Perché l'abbiamo costruito così:** Azzerare il lavoro manuale di reportistica mensile ricevendo su Telegram traffico GA4 + margini economici in un unico messaggio.
+- **Alternative possibili:** Usare report PDF schedulati di Looker Studio, Supermetrics o Zapier/Make (a pagamento oltre le soglie free).

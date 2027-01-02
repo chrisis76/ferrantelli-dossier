@@ -1,5 +1,20 @@
 # Modulo 10 — Tracking Lead via `dataLayer.push`, GTM e GA4
 
+<!-- MKLAB:DIDACTIC:START -->
+## In parole semplici: cos'è e a cosa serve
+
+Mostra come collegare un vero form contatti a Google Tag Manager e Google Analytics 4 usando l'evento standard `generate_lead`, così ogni richiesta ricevuta diventa una conversione misurabile.
+
+## Come ricrearlo passo passo (Guida Didattica)
+
+1. Crea un form lead che al submit esegue `dataLayer.push({ event: 'generate_lead', ... })`.
+2. In Google Tag Manager crea un attivatore Evento personalizzato su `generate_lead`.
+3. Collega l'attivatore a un tag Evento GA4 e verifica in Google Tag Assistant (Preview).
+4. Opzionalmente collega il form al workflow n8n in `WORKFLOW_N8N.md` per inviare i dati al CRM.
+<!-- MKLAB:DIDACTIC:END -->
+
+---
+
 ## Stato del modulo
 - **Stato:** Completato e pubblicato (testato in locale e verificato in Tag Assistant + GA4 DebugView)
 - **Data ultimo aggiornamento:** Dicembre 2026
@@ -35,3 +50,29 @@
 
 ## Note operative per il debug
 - Su **Live Server** avviato dalla root di `ferrantelli-dossier/`, collegare Tag Assistant usando l'URL completo `/apps/marketing-lab/modulo-10-datalayer-lead/index.html` (e non `/index.html`, che apre la home priva dello snippet GTM).
+
+---
+
+## Link diretti alle console e impostazioni esterne
+
+> Guida completa di preparazione da zero: [`GUIDA_SETUP_DA_ZERO.md`](../GUIDA_SETUP_DA_ZERO.md) · Rubrica interattiva: [`setup-e-link/index.html`](../setup-e-link/index.html)
+
+- **[Google Analytics 4 (GA4)](https://analytics.google.com/)** — Proprietà GA4, Stream Web (Measurement ID & MP API Secrets), DebugView, Report in tempo reale e Property ID. *(chiavi `x.env`: `GA4_MEASUREMENT_ID`, `GA4_PROPERTY_ID`, `GA4_MP_API_SECRET`)*
+- **[Google Tag Manager (GTM)](https://tagmanager.google.com/)** — Gestione container GTM, attivatori window.dataLayer, tag GA4/Pixel e configurazione Consent Mode v2.
+- **[Google Tag Assistant (Preview)](https://tagassistant.google.com/)** — Debug in tempo reale di dataLayer, eventi generate_lead e segnali Consent Mode v2.
+- **[Google Looker Studio](https://lookerstudio.google.com/)** — Creazione dashboard BI visuali collegate a GA4 e Google Sheets.
+
+---
+
+## Sotto il cofano: Anatomia di `index.html`
+
+- **Cosa c'è dentro `index.html`:** Simulatore form lead con push strutturato dell'evento `generate_lead` in `window.dataLayer`, ispettore JSON live e guida pratica GTM→GA4 + `../shared/consent.js` e `../shared/platform-links.js`.
+- **Da dove arrivano i dati:** Eventi generati dal form e spinti in `window.dataLayer` (pronti per essere intercettati da Google Tag Manager / Tag Assistant).
+- **Perché l'abbiamo costruito così:** Standardizza il nome evento (`generate_lead`) e i parametri secondo la tassonomia ufficiale GA4.
+- **Alternative possibili:** Configurare direttamente i tag di conversione dentro GTM su un CMS reale o tramite plugin dedicati (es. GTM4WP).
+
+---
+
+## Workflow n8n Importabile (JSON Sanitizzato)
+
+- **[Apri `WORKFLOW_N8N.md`](./WORKFLOW_N8N.md)** — Descrizione dei nodi, link di ricerca guida n8n su Google e **JSON completo pronto da copiare e incollare (`Ctrl + V`) su n8n** (0 segreti esposti).

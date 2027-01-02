@@ -23,15 +23,47 @@
     TODO (quando crei il contenitore GTM reale):
     Incolla qui lo snippet <script> di Google Tag Manager sostituendo GTM-XXXXXXX.
   -->
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <h1>Marketing Lab — Modulo 01: Tracking</h1>
-    <p>
-      Ambiente di test locale e GitHub Pages per verificare consenso, <code>dataLayer</code> ed eventi personalizzati.
-      Riferimento tecnico: <code>docs/01_modulo_tracking.md</code>.
-    </p>
-  </header>
+    <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 01</span>
+        <h1>Fondamenta &amp; Tracking (dataLayer)</h1>
+        <p class="subtitle">Simulazione eventi, window.dataLayer, consenso opt-in GDPR e verifica locale per GA4/GTM.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Questo modulo mostra come un sito web registra le azioni dei visitatori (clic, iscrizioni, pagine viste) dentro un contenitore chiamato <code>window.dataLayer</code>, rispettando il consenso privacy prima di inviare qualsiasi dato a Google Analytics.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">👆</div><div class="mklab-flow-title">1. Azione Utente</div><div class="mklab-flow-sw">Browser HTML</div><div class="mklab-flow-desc">Clic su pulsante o invio form nella pagina.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">🔒</div><div class="mklab-flow-title">2. Controllo GDPR</div><div class="mklab-flow-sw">shared/consent.js</div><div class="mklab-flow-desc">Verifica se analytics_storage è concesso.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">📦</div><div class="mklab-flow-title">3. DataLayer</div><div class="mklab-flow-sw">window.dataLayer</div><div class="mklab-flow-desc">Salva l'evento strutturato in formato JSON.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">📊</div><div class="mklab-flow-title">4. Analytics</div><div class="mklab-flow-sw">GTM / GA4</div><div class="mklab-flow-desc">Invia l'evento a Google Analytics 4 (solo con consenso).</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <section class="card">
@@ -70,5 +102,9 @@
   </div>
 
   <script src="tracking.js"></script>
+
+  <div class="mklab-ext-links" data-module="Mod. 01"></div>
+  <script src="../shared/platform-links.js"></script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

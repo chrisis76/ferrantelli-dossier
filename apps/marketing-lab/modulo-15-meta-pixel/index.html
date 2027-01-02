@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modulo 15 — Meta Pixel Opt-in, Conversions API v27.0 &amp; GA4 Measurement Protocol</title>
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
   <meta name="description" content="Laboratorio reale server-side a costo 0: consenso GDPR condiviso, Meta Pixel opt-in, Meta Conversions API v27.0 Test Events, Google GA4 Measurement Protocol, deduplicazione event_id e scenario POS Stripe Terminal.">
   <style>
     :root {
@@ -176,18 +177,28 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
-        <span class="badge">Marketing Lab · Modulo 15 · Attivo (Live 0 €)</span>
-        <h1>Meta Pixel Opt-in, Conversions API v27.0 &amp; GA4 Measurement Protocol</h1>
-        <p class="subtitle">
-          Architettura parallela reale <strong>Browser + Server (n8n)</strong> a costo zero: consenso GDPR condiviso per tutto il Marketing Lab, hash <code>SHA-256</code> server-side, deduplicazione tramite <code>event_id</code> su <strong>Meta Events Manager (Test Events)</strong> e invio live a <strong>Google GA4</strong>.
-        </p>
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 15</span>
+        <h1>Meta Pixel Opt-in, CAPI v27.0 &amp; GA4 MP</h1>
+        <p class="subtitle">Tracking parallelo reale a 0 €: consenso GDPR condiviso, hash SHA-256 lato server, deduplicazione event_id e scenario POS Stripe.</p>
       </div>
-      <div class="actions">
-        <a class="btn" href="../index.html">← Marketing Lab</a>
-        <a class="btn" href="../../../index.html">← Dossier</a>
-      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+            <a class="mklab-nav-btn" href="./WORKFLOW_N8N.md">⚙️ Workflow n8n JSON</a>
+          </div>
+        </div>
+      </nav>
     </header>
 
     <!-- SCHEMA ARCHITETTURA -->
@@ -196,56 +207,43 @@
       <p class="lead">
         Ogni azione dell'utente (un lead dal sito web oppure un acquisto POS con Stripe Terminal) genera un <strong><code>event_id</code> univoco</strong>. Se il consenso marketing è attivo, lo stesso <code>event_id</code> viaggia su due strade parallele così Meta può deduplicare l'evento e Google GA4 lo riceve lato server anche se il browser blocca i cookie.
       </p>
-      <div class="arch-diagram">
-        <svg viewBox="0 0 1000 225" role="img" aria-label="Architettura parallela Modulo 15: Consenso GDPR, Pixel Browser, n8n SHA-256, Meta CAPI v27.0, Google GA4 MP e Google Sheets">
-          <defs>
-            <marker id="arr15" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
-            </marker>
-          </defs>
-          <!-- Box 1: Browser + Consent -->
-          <rect x="12" y="55" width="185" height="115" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-          <text x="104" y="84" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">1. Form Web / POS</text>
-          <text x="104" y="104" text-anchor="middle" fill="#38bdf8" font-size="11">event_id univoco</text>
-          <text x="104" y="124" text-anchor="middle" fill="#94a3b8" font-size="10.5">Consenso condiviso</text>
-          <text x="104" y="142" text-anchor="middle" fill="#34d399" font-size="10">shared/consent.js</text>
-
-          <!-- Strada 1 (Browser Pixel) -->
-          <path d="M 197 88 C 250 88, 250 48, 310 48" stroke="#a78bfa" stroke-width="2" fill="none" marker-end="url(#arr15)"/>
-          <rect x="315" y="16" width="235" height="66" rx="10" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
-          <text x="432" y="41" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Strada 1 · Meta Pixel (Opt-in)</text>
-          <text x="432" y="61" text-anchor="middle" fill="#c4b5fd" font-size="10.5">fbq('track', event, { eventID }) + _fbp</text>
-
-          <!-- Strada 2 (Server n8n) -->
-          <path d="M 197 135 C 250 135, 250 156, 310 156" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr15)"/>
-          <rect x="315" y="114" width="235" height="84" rx="10" fill="#0f172a" stroke="#fb7185" stroke-width="1.6"/>
-          <text x="432" y="139" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Strada 2 · n8n Server Bridge</text>
-          <text x="432" y="158" text-anchor="middle" fill="#fb7185" font-size="10.5">IF consent === true → Hash SHA-256</text>
-          <text x="432" y="177" text-anchor="middle" fill="#94a3b8" font-size="10">POST /webhook/lead-meta-capi</text>
-
-          <!-- Connectors to Meta, GA4, Sheets -->
-          <line x1="550" y1="48" x2="645" y2="48" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr15)"/>
-          <path d="M 550 140 C 595 140, 595 62, 645 62" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#arr15)"/>
-          <line x1="550" y1="156" x2="645" y2="122" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr15)"/>
-          <line x1="550" y1="176" x2="645" y2="184" stroke="#34d399" stroke-width="2" marker-end="url(#arr15)"/>
-
-          <!-- Dest 1: Meta CAPI -->
-          <rect x="650" y="16" width="330" height="62" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-          <text x="815" y="40" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Meta Events Manager · CAPI v27.0</text>
-          <text x="815" y="59" text-anchor="middle" fill="#34d399" font-size="10.5">Deduplicazione reale tramite event_id (Test Events)</text>
-
-          <!-- Dest 2: GA4 MP -->
-          <rect x="650" y="92" width="330" height="58" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
-          <text x="815" y="116" text-anchor="middle" fill="#f8fafc" font-size="12.5" font-weight="700">Google GA4 · Measurement Protocol</text>
-          <text x="815" y="135" text-anchor="middle" fill="#fbbf24" font-size="10.5">POST mp/collect → Report in tempo reale / DebugView</text>
-
-          <!-- Dest 3: Google Sheets Log -->
-          <rect x="650" y="162" width="330" height="50" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.4"/>
-          <text x="815" y="185" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="700">Google Sheets · 6_CAPI_Log</text>
-          <text x="815" y="201" text-anchor="middle" fill="#94a3b8" font-size="10">Audit eventi hashati &amp; esiti Meta/GA4</text>
-        </svg>
-        <p class="arch-caption">Zero token nel browser: tutte le credenziali Meta CAPI e GA4 Measurement Protocol sono criptate su n8n.</p>
+      <div class="mklab-flow" role="region" aria-label="Flusso parallelo Modulo 15: Browser + Server n8n verso Meta CAPI, GA4 e Google Sheets">
+        <div class="mklab-flow-step">
+          <div class="mklab-flow-icon">📝</div>
+          <div class="mklab-flow-title">1. Form Web / POS</div>
+          <div class="mklab-flow-sw">HTML · shared/consent.js</div>
+          <div class="mklab-flow-desc">Genera un <code>event_id</code> univoco e verifica il consenso GDPR condiviso.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step api">
+          <div class="mklab-flow-icon">🌐</div>
+          <div class="mklab-flow-title">2a. Strada Browser</div>
+          <div class="mklab-flow-sw">Meta Pixel (Opt-in)</div>
+          <div class="mklab-flow-desc">Solo dopo consenso: invia <code>fbq('track', event, {eventID})</code> e cookie <code>_fbp</code>.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step n8n">
+          <div class="mklab-flow-icon">⚙️</div>
+          <div class="mklab-flow-title">2b. Strada Server</div>
+          <div class="mklab-flow-sw">n8n · Hash SHA-256</div>
+          <div class="mklab-flow-desc">Se consenso = true, normalizza email/telefono, calcola SHA-256 e prepara i payload.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step api">
+          <div class="mklab-flow-icon">📡</div>
+          <div class="mklab-flow-title">3. Meta CAPI + GA4</div>
+          <div class="mklab-flow-sw">Meta v27.0 · Google MP</div>
+          <div class="mklab-flow-desc">Meta deduplica via <code>event_id</code> (Test Events); Google registra su DebugView / Realtime.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step db">
+          <div class="mklab-flow-icon">📊</div>
+          <div class="mklab-flow-title">4. Log Audit</div>
+          <div class="mklab-flow-sw">Google Sheets · 6_CAPI_Log</div>
+          <div class="mklab-flow-desc">Archivia gli hash SHA-256 e gli esiti reali Meta/GA4 in un registro neutrale.</div>
+        </div>
       </div>
+      <p class="arch-caption">Schema responsive (orizzontale su PC, verticale su smartphone) · Zero token nel browser.</p>
     </section>
 
     <!-- STATO CONSENSO CONDIVISO -->
@@ -337,30 +335,11 @@
       </div>
     </section>
 
-    <!-- DOCUMENTAZIONE -->
-    <section>
-      <h2>Documentazione Tecnica del Modulo 15</h2>
-      <div class="docs-grid">
-        <a class="doc-card" href="./DOC.md">
-          <strong>DOC.md — Architettura Live</strong>
-          <span>Workflow n8n duale Meta CAPI + GA4 MP, consenso condiviso e log su 6_CAPI_Log.</span>
-        </a>
-        <a class="doc-card" href="./02-pixel-dataset-capi-architettura.md">
-          <strong>02 — Pixel, Dataset &amp; CAPI</strong>
-          <span>Funzionamento tecnico di _fbp, _fbc, Advanced Matching e deduplicazione event_id.</span>
-        </a>
-        <a class="doc-card" href="./01-offline-pos-stripe-vs-shopify.md">
-          <strong>01 — Offline POS: Stripe vs Shopify</strong>
-          <span>Unificazione Offline Conversions API dentro CAPI con action_source: physical_store.</span>
-        </a>
-        <a class="doc-card" href="./03-lab-form-n8n-simulazione.md">
-          <strong>03 — Specifica Lab Form → n8n</strong>
-          <span>Checklist di validazione payload, codice di riferimento e test deduplicazione.</span>
-        </a>
-      </div>
-    </section>
 
-    <footer>
+    
+  <div class="mklab-ext-links" data-module="Mod. 15"></div>
+  <script src="../shared/platform-links.js"></script>
+  <footer>
       Marketing Lab · Modulo 15 — Consenso Opt-in condiviso · Meta Dataset ID 1760443222373617 · GA4 G-TKYCP0K4QG · Zero token nel browser
     </footer>
   </div>

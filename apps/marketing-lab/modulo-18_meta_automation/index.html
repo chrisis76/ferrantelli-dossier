@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Modulo 18 — Meta Editorial Automation Pipeline (n8n + AI + Sheets)</title>
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
   <style>
     :root {
       --bg: #0f172a;
@@ -338,20 +339,29 @@
 </head>
 <body>
   <div class="container">
-    <header>
-      <div>
+        <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
         <span class="badge">Marketing Lab · Modulo 18</span>
         <h1>Assistente Automatico per Facebook &amp; Instagram</h1>
-        <p class="subtitle">
-          Un sistema che trasforma un'idea, una foto o un video inviati su <strong>Telegram</strong> in post pronti per
-          <strong>Facebook</strong> e <strong>Instagram</strong>, sempre con la tua approvazione finale e con la raccolta automatica dei risultati.
-        </p>
+        <p class="subtitle">Pipeline editoriale AI da Telegram: 3 bozze Gemini, modifica manuale testo/tag in chat, Smart Schedule FB/IG e analytics automatiche su Google Sheets.</p>
       </div>
-      <div class="actions">
-        <a class="btn btn-primary" href="DOC.md">Leggi DOC.md</a>
-        <a class="btn" href="../index.html">← Marketing Lab</a>
-        <a class="btn" href="../../../index.html">← Dossier</a>
-      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+            <a class="mklab-nav-btn" href="./WORKFLOW_N8N.md">⚙️ Workflow n8n JSON</a>
+            <a class="mklab-nav-btn" href="./data/mod18_dashboard.json" download>⬇ Scarica JSON</a>
+          </div>
+        </div>
+      </nav>
     </header>
 
     <section>
@@ -378,133 +388,36 @@
         </div>
       </div>
 
-      <div class="arch-diagram" style="margin-bottom:0;">
-        <svg viewBox="0 0 960 250" role="img" aria-label="Flusso semplice in 4 passaggi con icone dei software usati: Telegram, n8n, Gemini AI, GitHub, Google Sheets, Facebook e Instagram">
-          <defs>
-            <marker id="arr-simple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
-            </marker>
-            <!-- Icone vettoriali leggere (0 CDN) -->
-            <g id="ico-tg">
-              <circle cx="8" cy="8" r="7.5" fill="#26A5E4"/>
-              <path d="M11.7 5.1L4.2 8.0c-.5.2-.5.5-.1.6l1.9.6 4.4-2.8c.2-.1.4 0 .2.1l-3.6 3.2-.1 2c.2 0 .3-.1.4-.2l1-1 2 1.5c.4.2.6.1.7-.3l1.3-6.1c.1-.5-.2-.7-.6-.5z" fill="#fff"/>
-            </g>
-            <g id="ico-n8n">
-              <rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="#EA4B71"/>
-              <circle cx="4.5" cy="8" r="1.8" fill="#fff"/>
-              <circle cx="11.5" cy="5.2" r="1.8" fill="#fff"/>
-              <circle cx="11.5" cy="10.8" r="1.8" fill="#fff"/>
-              <path d="M6.2 7.5L9.8 5.8M6.2 8.5L9.8 10.2" stroke="#fff" stroke-width="1.3"/>
-            </g>
-            <g id="ico-gemini">
-              <circle cx="8" cy="8" r="7.5" fill="#7C3AED"/>
-              <path d="M8 2.8C8.6 5.6 10.4 7.4 13.2 8 10.4 8.6 8.6 10.4 8 13.2 7.4 10.4 5.6 8.6 2.8 8 5.6 7.4 7.4 5.6 8 2.8z" fill="#fff"/>
-            </g>
-            <g id="ico-gh">
-              <circle cx="8" cy="8" r="7.5" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
-              <circle cx="5.5" cy="5.2" r="1.5" fill="#f8fafc"/>
-              <circle cx="5.5" cy="11.2" r="1.5" fill="#f8fafc"/>
-              <circle cx="10.8" cy="7.5" r="1.5" fill="#f8fafc"/>
-              <path d="M5.5 6.7V9.7M7 5.8C8.6 6 9.6 6.6 9.6 7.5" stroke="#f8fafc" stroke-width="1.2" fill="none"/>
-            </g>
-            <g id="ico-sheets">
-              <rect x="1.5" y="1" width="13" height="14" rx="2.5" fill="#16A34A"/>
-              <path d="M4 5.5h8M4 8.5h8M4 11.5h8M7.5 5.5v6" stroke="#fff" stroke-width="1.1"/>
-            </g>
-            <g id="ico-fb">
-              <circle cx="8" cy="8" r="7.5" fill="#1877F2"/>
-              <path d="M9.3 13V8.6h1.5l.2-1.7H9.3V5.8c0-.5.2-.8.9-.8h.9V3.5c-.2 0-.7-.1-1.3-.1-1.3 0-2.2.8-2.2 2.2v1.3H6.2v1.7h1.4V13h1.7z" fill="#fff"/>
-            </g>
-            <g id="ico-ig">
-              <rect x="1" y="1" width="14" height="14" rx="4" fill="#E1306C"/>
-              <rect x="4" y="4" width="8" height="8" rx="2.2" fill="none" stroke="#fff" stroke-width="1.3"/>
-              <circle cx="8" cy="8" r="1.9" fill="none" stroke="#fff" stroke-width="1.2"/>
-              <circle cx="10.5" cy="5.5" r="0.7" fill="#fff"/>
-            </g>
-          </defs>
-
-          <!-- Passo 1 -->
-          <rect x="16" y="18" width="206" height="176" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
-          <text x="30" y="42" fill="#38bdf8" font-size="10.5" font-weight="700">PASSO 1 · TU</text>
-          <text x="30" y="66" fill="#f8fafc" font-size="15" font-weight="700">Mandi un'idea</text>
-          <text x="30" y="88" fill="#cbd5e1" font-size="12">Scrivi una frase, un link</text>
-          <text x="30" y="106" fill="#cbd5e1" font-size="12">oppure invii una foto o un</text>
-          <text x="30" y="124" fill="#cbd5e1" font-size="12">video dal telefono.</text>
-          <!-- Badge software -->
-          <rect x="30" y="142" width="90" height="24" rx="12" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-tg" x="35" y="146"/>
-          <text x="56" y="158" fill="#e2e8f0" font-size="11" font-weight="600">Telegram</text>
-
-          <line x1="222" y1="104" x2="254" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-simple)"/>
-
-          <!-- Passo 2 -->
-          <rect x="258" y="18" width="206" height="176" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.6"/>
-          <text x="272" y="42" fill="#34d399" font-size="10.5" font-weight="700">PASSO 2 · AUTOMAZIONE AI</text>
-          <text x="272" y="66" fill="#f8fafc" font-size="15" font-weight="700">3 proposte pronte</text>
-          <text x="272" y="88" fill="#cbd5e1" font-size="12">Salva i media e genera 3 testi</text>
-          <text x="272" y="106" fill="#cbd5e1" font-size="12">diversi (diretto, ironico, con</text>
-          <text x="272" y="124" fill="#cbd5e1" font-size="12">domanda) + hashtag giusti.</text>
-          <!-- Badge software -->
-          <rect x="272" y="138" width="54" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-n8n" x="276" y="141"/>
-          <text x="296" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">n8n</text>
-
-          <rect x="331" y="138" width="76" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-gemini" x="335" y="141"/>
-          <text x="355" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Gemini</text>
-
-          <rect x="272" y="164" width="74" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-gh" x="276" y="167"/>
-          <text x="296" y="179" fill="#e2e8f0" font-size="10.5" font-weight="600">GitHub</text>
-
-          <line x1="464" y1="104" x2="496" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-simple)"/>
-
-          <!-- Passo 3 -->
-          <rect x="500" y="18" width="206" height="176" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
-          <text x="514" y="42" fill="#fbbf24" font-size="10.5" font-weight="700">PASSO 3 · IL TUO OK</text>
-          <text x="514" y="66" fill="#f8fafc" font-size="15" font-weight="700">Scegli con un clic</text>
-          <text x="514" y="88" fill="#cbd5e1" font-size="12">Tocchi 1️⃣, 2️⃣ o 3️⃣ per</text>
-          <text x="514" y="106" fill="#cbd5e1" font-size="12">approvare la versione migliore</text>
-          <text x="514" y="124" fill="#cbd5e1" font-size="12">oppure ❌ per scartarla.</text>
-          <!-- Badge software -->
-          <rect x="514" y="138" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-tg" x="518" y="141"/>
-          <text x="538" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Telegram</text>
-
-          <rect x="514" y="164" width="110" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-sheets" x="518" y="167"/>
-          <text x="538" y="179" fill="#e2e8f0" font-size="10.5" font-weight="600">Google Sheets</text>
-
-          <line x1="706" y1="104" x2="738" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-simple)"/>
-
-          <!-- Passo 4 -->
-          <rect x="742" y="18" width="202" height="176" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
-          <text x="756" y="42" fill="#a78bfa" font-size="10.5" font-weight="700">PASSO 4 · SOCIAL &amp; DATI</text>
-          <text x="756" y="66" fill="#f8fafc" font-size="15" font-weight="700">Online &amp; Risultati</text>
-          <text x="756" y="88" fill="#cbd5e1" font-size="12">Pubblica sui social e salva</text>
-          <text x="756" y="106" fill="#cbd5e1" font-size="12">automaticamente views, like,</text>
-          <text x="756" y="124" fill="#cbd5e1" font-size="12">follower e orari migliori.</text>
-          <!-- Badge software -->
-          <rect x="756" y="138" width="84" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-fb" x="760" y="141"/>
-          <text x="780" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Facebook</text>
-
-          <rect x="845" y="138" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-ig" x="849" y="141"/>
-          <text x="869" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Instagram</text>
-
-          <rect x="756" y="164" width="110" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-sheets" x="760" y="167"/>
-          <text x="780" y="179" fill="#e2e8f0" font-size="10.5" font-weight="600">Google Sheets</text>
-
-          <!-- Freccia di ritorno semplice -->
-          <path d="M 843 194 C 843 234, 119 234, 119 198" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-simple)"/>
-          <text x="480" y="226" text-anchor="middle" fill="#c4b5fd" font-size="11.5">I risultati raccolti ti aiutano a creare post sempre più efficaci</text>
-        </svg>
-        <p class="arch-caption">
-          Un ciclo semplice in 4 passaggi: in ogni blocco vedi subito quali app e strumenti lavorano per te.
-        </p>
+            <div class="mklab-flow" role="region" aria-label="Flusso semplice in 4 passaggi Modulo 18">
+        <div class="mklab-flow-step">
+          <div class="mklab-flow-icon">💬</div>
+          <div class="mklab-flow-title">1. Invia l'idea</div>
+          <div class="mklab-flow-sw">Telegram → n8n + GitHub</div>
+          <div class="mklab-flow-desc">Mandi testo, foto, video (≤20 MB) o link in chat. I file media vengono salvati su GitHub.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step ai">
+          <div class="mklab-flow-icon">✨</div>
+          <div class="mklab-flow-title">2. Scegli o Modifica</div>
+          <div class="mklab-flow-sw">Gemini AI + Telegram</div>
+          <div class="mklab-flow-desc">Ricevi 3 bozze con hashtag: scegli 1️⃣ 2️⃣ 3️⃣, premi <strong>✏️ Modifica testo/tag</strong> per scrivere i tuoi valori in chat, oppure ❌ Scarta.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step n8n">
+          <div class="mklab-flow-icon">🗓️</div>
+          <div class="mklab-flow-title">3. Smart Schedule</div>
+          <div class="mklab-flow-sw">Google Sheets → Meta API</div>
+          <div class="mklab-flow-desc">Scegli ⚡ Subito, 🤖 Momenti migliori (orari separati FB/IG) o ⭐ Orario consigliato; n8n pubblica al momento giusto.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step db">
+          <div class="mklab-flow-icon">📊</div>
+          <div class="mklab-flow-title">4. Analisi &amp; Coach</div>
+          <div class="mklab-flow-sw">Meta Insights · Gemini · Sheets</div>
+          <div class="mklab-flow-desc">Raccoglie views, reach, delta follower e invia ogni lunedì il report AI su Telegram per migliorare i post successivi.</div>
+        </div>
       </div>
+      <p class="arch-caption">Ciclo completo in 4 passaggi leggibile su PC e smartphone: nulla viene pubblicato senza la tua approvazione o modifica manuale.</p>
     </section>
 
     <div class="section-divider">Statistiche live &amp; stato della coda editoriale</div>
@@ -545,142 +458,36 @@
 
     <section>
       <h2>Architettura End-to-End — Schema di ragionamento del sistema</h2>
-      <div class="arch-diagram">
-        <svg viewBox="0 0 960 448" role="img" aria-label="Schema tecnico del ciclo editoriale in 3 parti con icone dei sistemi: n8n, Telegram, GitHub, Gemini, Google Sheets, Facebook e Instagram">
-          <defs>
-            <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
-            </marker>
-            <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
-            </marker>
-            <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
-            </marker>
-            <marker id="arr-info" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
-            </marker>
-          </defs>
-
-          <!-- PARTE 1: WF #0 INTAKE & AI -->
-          <rect x="20" y="20" width="276" height="206" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.6"/>
-          <rect x="34" y="34" width="110" height="20" rx="10" fill="rgba(52,211,153,0.16)"/>
-          <text x="89" y="48" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">1 · WF #0 ATTIVO</text>
-          <text x="34" y="74" fill="#f8fafc" font-size="15" font-weight="700">Intake AI &amp; Approvazione</text>
-          <text x="34" y="95" fill="#cbd5e1" font-size="12">• Input (foto, video, link, testo)</text>
-          <text x="34" y="114" fill="#cbd5e1" font-size="12">• Upload media → URL raw pubblico</text>
-          <text x="34" y="133" fill="#cbd5e1" font-size="12">• 3 caption + tag + pillar/hook/CTA</text>
-          <text x="34" y="152" fill="#34d399" font-size="12" font-weight="600">• Scelta umana: 1️⃣ 2️⃣ 3️⃣ ❌ Scarta</text>
-          <!-- Software pills WF #0 -->
-          <rect x="34" y="164" width="52" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-n8n" x="38" y="167"/>
-          <text x="58" y="179" fill="#e2e8f0" font-size="10" font-weight="600">n8n</text>
-
-          <rect x="90" y="164" width="82" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-tg" x="94" y="167"/>
-          <text x="114" y="179" fill="#e2e8f0" font-size="10" font-weight="600">Telegram</text>
-
-          <rect x="176" y="164" width="72" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-gh" x="180" y="167"/>
-          <text x="200" y="179" fill="#e2e8f0" font-size="10" font-weight="600">GitHub</text>
-
-          <rect x="34" y="191" width="74" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-gemini" x="38" y="194"/>
-          <text x="58" y="206" fill="#e2e8f0" font-size="10" font-weight="600">Gemini</text>
-
-          <text x="116" y="206" fill="#94a3b8" font-size="10" font-family="ui-monospace, monospace">DRAFT → APPROVED</text>
-
-          <!-- CENTRO: HUB GOOGLE SHEETS -->
-          <rect x="346" y="42" width="268" height="162" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
-          <rect x="362" y="56" width="132" height="20" rx="10" fill="rgba(56,189,248,0.16)"/>
-          <text x="428" y="70" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">HUB DATI CENTRALE</text>
-          <text x="362" y="96" fill="#f8fafc" font-size="15" font-weight="700">MarketingLab_Meta_DB</text>
-          <text x="362" y="118" fill="#bae6fd" font-size="11.5" font-family="ui-monospace, monospace">0_Config · 1_Calendario (26 col.)</text>
-          <text x="362" y="137" fill="#bae6fd" font-size="11.5" font-family="ui-monospace, monospace">2_Metrics_Log (23) · 3_Audience (11)</text>
-          <!-- Software pill Hub -->
-          <rect x="362" y="152" width="114" height="24" rx="12" fill="#0f172a" stroke="#334155"/>
-          <use href="#ico-sheets" x="367" y="156"/>
-          <text x="388" y="168" fill="#e2e8f0" font-size="11" font-weight="600">Google Sheets</text>
-          <text x="362" y="193" fill="#94a3b8" font-size="10.5">Single Source of Truth tra i 3 flussi</text>
-
-          <!-- PARTE 2: WF #1 PUBLISHER -->
-          <rect x="664" y="20" width="276" height="206" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
-          <rect x="678" y="34" width="138" height="20" rx="10" fill="rgba(251,191,36,0.16)"/>
-          <text x="747" y="48" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">2 · WF #1 IN SICUREZZA</text>
-          <text x="678" y="74" fill="#f8fafc" font-size="15" font-weight="700">Publisher Automatico</text>
-          <text x="678" y="95" fill="#cbd5e1" font-size="12">• Legge solo righe APPROVED</text>
-          <text x="678" y="114" fill="#cbd5e1" font-size="12">• Smista su Facebook e Instagram</text>
-          <text x="678" y="133" fill="#cbd5e1" font-size="12">• Pubblica via Meta Graph API</text>
-          <text x="678" y="152" fill="#fbbf24" font-size="12" font-weight="600">• Nodi scrittura protetti (disabled)</text>
-          <!-- Software pills WF #1 -->
-          <rect x="678" y="164" width="52" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-n8n" x="682" y="167"/>
-          <text x="702" y="179" fill="#e2e8f0" font-size="10" font-weight="600">n8n</text>
-
-          <rect x="734" y="164" width="84" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-fb" x="738" y="167"/>
-          <text x="758" y="179" fill="#e2e8f0" font-size="10" font-weight="600">Facebook</text>
-
-          <rect x="822" y="164" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-ig" x="826" y="167"/>
-          <text x="846" y="179" fill="#e2e8f0" font-size="10" font-weight="600">Instagram</text>
-
-          <text x="678" y="206" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, monospace">output: PUBLISHED + ID post Meta</text>
-
-          <!-- PARTE 3: WF #2 ANALYTICS SYNC -->
-          <rect x="270" y="268" width="420" height="156" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
-          <rect x="286" y="282" width="144" height="20" rx="10" fill="rgba(167,139,250,0.16)"/>
-          <text x="358" y="296" text-anchor="middle" fill="#a78bfa" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">3 · WF #2 SOLA LETTURA</text>
-          <text x="286" y="322" fill="#f8fafc" font-size="15" font-weight="700">Analytics Sync &amp; Audience Audit</text>
-          <text x="286" y="343" fill="#cbd5e1" font-size="12">• Ramo A: insights dei post PUBLISHED → 2_Metrics_Log</text>
-          <text x="286" y="362" fill="#cbd5e1" font-size="12">• Ramo B: follower, delta e orari (Roma) → 3_Audience_Audit</text>
-          <!-- Software pills WF #2 -->
-          <rect x="286" y="376" width="52" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-n8n" x="290" y="379"/>
-          <text x="310" y="391" fill="#e2e8f0" font-size="10" font-weight="600">n8n</text>
-
-          <rect x="342" y="376" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-ig" x="346" y="379"/>
-          <text x="366" y="391" fill="#e2e8f0" font-size="10" font-weight="600">Instagram</text>
-
-          <rect x="434" y="376" width="84" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-fb" x="438" y="379"/>
-          <text x="458" y="391" fill="#e2e8f0" font-size="10" font-weight="600">Facebook</text>
-
-          <rect x="522" y="376" width="110" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
-          <use href="#ico-sheets" x="526" y="379"/>
-          <text x="546" y="391" fill="#e2e8f0" font-size="10" font-weight="600">Google Sheets</text>
-
-          <text x="286" y="414" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, monospace">GET Meta Graph API · onError continue · scale 0–1</text>
-
-          <!-- FRECCE DI FLUSSO -->
-          <!-- WF0 -> Hub -->
-          <line x1="296" y1="120" x2="342" y2="120" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-ok)"/>
-          <text x="319" y="111" text-anchor="middle" fill="#34d399" font-size="10" font-family="ui-monospace, monospace">salva</text>
-
-          <!-- Hub -> WF1 -->
-          <line x1="614" y1="104" x2="660" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
-          <text x="637" y="96" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="ui-monospace, monospace">legge</text>
-
-          <!-- WF1 -> Hub (ritorno PUBLISHED) -->
-          <line x1="664" y1="142" x2="618" y2="142" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-warn)"/>
-          <text x="641" y="157" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-family="ui-monospace, monospace">ID + stato</text>
-
-          <!-- Hub <-> WF2 -->
-          <line x1="455" y1="204" x2="455" y2="264" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
-          <text x="412" y="238" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="ui-monospace, monospace">PUBLISHED</text>
-
-          <line x1="505" y1="268" x2="505" y2="208" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-info)"/>
-          <text x="556" y="238" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="ui-monospace, monospace">metriche</text>
-
-          <!-- Feedback loop: WF2 -> WF0 -->
-          <path d="M 270 345 C 145 345, 130 296, 130 230" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-info)"/>
-          <text x="148" y="368" text-anchor="middle" fill="#c4b5fd" font-size="11" font-style="italic">Ciclo di miglioramento continuo</text>
-        </svg>
-        <p class="arch-caption">
-          Ciclo chiuso in 3 parti indipendenti con i relativi sistemi evidenziati: nessuna pubblicazione avviene senza approvazione umana.
-        </p>
+            <div class="mklab-flow" role="region" aria-label="Architettura tecnica Modulo 18">
+        <div class="mklab-flow-step">
+          <div class="mklab-flow-icon">📥</div>
+          <div class="mklab-flow-title">WF #0 · Intake AI</div>
+          <div class="mklab-flow-sw">Telegram · GitHub · Gemini</div>
+          <div class="mklab-flow-desc">Classifica input, carica media su GitHub, genera 3 bozze JSON, gestisce <code>✏️ Modifica testo/tag</code> e imposta <code>publish_at</code> (Smart Schedule).</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step db">
+          <div class="mklab-flow-icon">🗄️</div>
+          <div class="mklab-flow-title">Hub Centrale DB</div>
+          <div class="mklab-flow-sw">Google Sheets (MarketingLab_Meta_DB)</div>
+          <div class="mklab-flow-desc"><code>0_Config</code>, <code>1_Calendario</code>, <code>2_Metrics_Log</code>, <code>3_Audience_Audit</code>. <a href="../GUIDA_DATABASE_GOOGLE_SHEETS.md" style="color:#38bdf8;">Guida &amp; Template .xlsx →</a></div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step n8n">
+          <div class="mklab-flow-icon">🚀</div>
+          <div class="mklab-flow-title">WF #1 · Publisher</div>
+          <div class="mklab-flow-sw">n8n → Meta Graph API v27</div>
+          <div class="mklab-flow-desc">Legge righe <code>SCHEDULED</code> con <code>publish_at &lt;= now</code>, supporta FB/IG/BOTH, Reel con polling e link esterni.</div>
+        </div>
+        <div class="mklab-flow-arrow" aria-hidden="true"></div>
+        <div class="mklab-flow-step api">
+          <div class="mklab-flow-icon">📈</div>
+          <div class="mklab-flow-title">WF #2 &amp; #3 · Analytics</div>
+          <div class="mklab-flow-sw">Meta Insights · Gemini · Webhook</div>
+          <div class="mklab-flow-desc">Aggiorna metriche post, follower/orari migliori, invia il report settimanale AI su Telegram e alimenta questa dashboard.</div>
+        </div>
       </div>
+      <p class="arch-caption">Architettura modulare in 5 workflow indipendenti attorno a <code>MarketingLab_Meta_DB</code> (orizzontale su PC, verticale su smartphone).</p>
       <div class="pipeline">
         <div class="step">
           <div class="num">STEP 01</div>
@@ -700,7 +507,7 @@
         <div class="step">
           <div class="num">STEP 04</div>
           <div class="title">Human-in-the-Loop</div>
-          <div class="desc">4 pulsanti inline su Telegram (1️⃣ 2️⃣ 3️⃣ ❌) aggiornano <code>caption_final</code> su Sheets.</div>
+          <div class="desc">Scegli 1️⃣ 2️⃣ 3️⃣, premi <strong>✏️ Modifica testo/tag</strong> direttamente in chat Telegram oppure ❌ Scarta, e imposta lo Smart Schedule FB/IG.</div>
         </div>
         <div class="step">
           <div class="num">STEP 05</div>
@@ -869,49 +676,12 @@
       </div>
     </section>
 
-    <section>
-      <h2>Documentazione tecnica del Modulo 18</h2>
-      <ul class="doc-list">
-        <li>
-          <a href="DOC.md">
-            <strong>Panoramica generale &amp; roadmap implementazioni</strong>
-            <span>DOC.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="wf0_guida_tecnica.md">
-            <strong>WF #0 — Guida tecnica (Intake AI &amp; Telegram)</strong>
-            <span>wf0_guida_tecnica.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="wf0_note_troubleshooting_e_prompt.md">
-            <strong>WF #0 — Note troubleshooting &amp; prompt Gemini</strong>
-            <span>wf0_note_troubleshooting_e_prompt.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="wf1_guida_passo_passo.md">
-            <strong>WF #1 — Guida passo passo (Publisher Auto)</strong>
-            <span>wf1_guida_passo_passo.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="wf2_guida_passo_passo.md">
-            <strong>WF #2 — Guida passo passo (Analytics Sync)</strong>
-            <span>wf2_guida_passo_passo.md</span>
-          </a>
-        </li>
-        <li>
-          <a href="wf2_prompt_per_antigravity.md">
-            <strong>WF #2 — Specifiche architetturali &amp; prompt</strong>
-            <span>wf2_prompt_per_antigravity.md</span>
-          </a>
-        </li>
-      </ul>
-    </section>
+    
 
-    <footer>
+    
+  <div class="mklab-ext-links" data-module="Mod. 18"></div>
+  <script src="../shared/platform-links.js"></script>
+  <footer>
       <span>Zero token o credenziali esposti in questa pagina (tutti i segreti restano in <code>x.env</code> e nelle credenziali criptate di n8n).</span>
       <span><a href="../index.html">← Marketing Lab</a> &middot; <a href="../../../index.html">← Indice Dossier</a></span>
     </footer>
@@ -1191,5 +961,6 @@
         });
     });
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>

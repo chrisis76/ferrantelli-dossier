@@ -19,16 +19,47 @@
   <title>Marketing Lab — Modulo 05: CRM, Email &amp; Automation</title>
   <meta name="description" content="Demo didattica di lead capture, payload JSON per webhook CRM, invio opzionale a n8n e sequenza email automatica simulata." />
   <link rel="stylesheet" href="../css/modules.css" />
+  <link rel="stylesheet" href="../shared/flow-blocks.css">
 </head>
 <body>
-  <header>
-    <p><a href="../index.html">&larr; Torna all'indice dei moduli</a></p>
-    <h1>Marketing Lab — Modulo 05: CRM, Email &amp; Automation</h1>
-    <p>
-      Simulazione del flusso completo: form lead &rarr; payload JSON per webhook/CRM &rarr; invio opzionale a n8n &rarr; sequenza email automatica.
-      Riferimento tecnico: <code>modulo-05-crm-automation/DOC.md</code>.
-    </p>
-  </header>
+      <header class="mklab-mod-header">
+      <div class="mklab-mod-title-block">
+        <span class="badge">Marketing Lab · Modulo 05</span>
+        <h1>CRM, Email &amp; Automation</h1>
+        <p class="subtitle">Landing di acquisizione lead, payload JSON per webhook/CRM, sequenza email simulata e mini-pipeline locale.</p>
+      </div>
+      <nav class="mklab-mod-nav" aria-label="Navigazione modulo">
+        <div class="mklab-nav-group nav-home">
+          <span class="mklab-nav-label">Navigazione</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn home" href="../index.html">&larr; Marketing Lab</a>
+            <a class="mklab-nav-btn" href="../../../index.html">&larr; Dossier</a>
+          </div>
+        </div>
+        <div class="mklab-nav-group nav-resources">
+          <span class="mklab-nav-label">Documentazione &amp; Risorse</span>
+          <div class="mklab-nav-row">
+            <a class="mklab-nav-btn doc" href="./DOC.md">📄 Leggi DOC.md</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+<!-- MKLAB:INTRO:START -->
+<section class="mklab-didactic-intro">
+  <h2>In parole semplici: cos'è, a cosa serve e come ragiona</h2>
+  <p>Simula il percorso completo di un potenziale cliente (lead): compila un form su una landing page, il sistema prepara un pacchetto JSON pronto per il CRM e mostra come parte una sequenza di email automatiche.</p>
+<div class="mklab-flow" role="region" aria-label="Flusso di ragionamento del modulo">
+  <div class="mklab-flow-step"><div class="mklab-flow-icon">📝</div><div class="mklab-flow-title">1. Form Landing</div><div class="mklab-flow-sw">HTML + Validazione</div><div class="mklab-flow-desc">Il visitatore lascia contatto e richiesta.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step n8n"><div class="mklab-flow-icon">📦</div><div class="mklab-flow-title">2. Payload JSON</div><div class="mklab-flow-sw">JavaScript</div><div class="mklab-flow-desc">Impacchetta i dati in formato standard API.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step db"><div class="mklab-flow-icon">📇</div><div class="mklab-flow-title">3. CRM / Pipeline</div><div class="mklab-flow-sw">localStorage / n8n</div><div class="mklab-flow-desc">Registra il lead e assegna lo stato.</div></div>
+  <div class="mklab-flow-arrow" aria-hidden="true"></div>
+  <div class="mklab-flow-step api"><div class="mklab-flow-icon">✉️</div><div class="mklab-flow-title">4. Follow-up</div><div class="mklab-flow-sw">Sequenza Email</div><div class="mklab-flow-desc">Invia risposta automatica e promemoria.</div></div>
+</div>
+</section>
+<!-- MKLAB:INTRO:END -->
 
   <main>
     <section class="layout">
@@ -332,5 +363,6 @@ return [{ json: data }];</pre>
 
     renderCrmTable();
   </script>
+  <script src="../shared/consent.js"></script>
 </body>
 </html>
