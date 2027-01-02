@@ -392,24 +392,47 @@
       margin-left: 6px;
     }
     .btn-remove:hover { background: rgba(251, 113, 133, 0.14); }
-    .posts-details {
+    .posts-section {
       margin-top: 6px;
       border-top: 1px solid var(--border);
-      padding-top: 10px;
+      padding-top: 12px;
+    }
+    .posts-details {
+      margin-top: 10px;
     }
     .posts-details summary {
       cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 8px;
+      padding: 9px 12px;
       list-style: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .posts-details summary:hover {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent);
+      color: #f8fafc;
     }
     .posts-details summary::-webkit-details-marker { display: none; }
+    .posts-details[open] summary {
+      margin-bottom: 10px;
+      background: rgba(56, 189, 248, 0.16);
+    }
     .posts-list {
-      margin-top: 10px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+    .posts-list.scroll {
       max-height: 360px;
       overflow-y: auto;
       padding-right: 4px;
@@ -1029,32 +1052,44 @@
         const peakPill = c.peak_hour_rome && c.peak_hour_rome !== '—' ? `<span class="rhythm-pill fmt">Picco ${c.peak_hour_rome}</span>` : '';
         const sessionBadge = c.session_only ? `<span class="session-badge">Test Sessione</span>` : '';
         const recentPosts = Array.isArray(c.recent_posts) ? c.recent_posts : [];
-        const postsHtml = recentPosts.length
+        const renderPostItem = (p, idx) => {
+          const dtPost = p.timestamp ? new Date(p.timestamp).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
+          const titleTxt = escHtml(p.title || 'Post senza caption');
+          const capTxt = escHtml(p.caption_excerpt || '');
+          const showCap = capTxt && capTxt !== titleTxt ? `<div class="post-item-cap">${capTxt}</div>` : '';
+          const titleLink = p.permalink
+            ? `<a class="post-item-title" href="${p.permalink}" target="_blank" rel="noopener noreferrer">${idx + 1}. ${titleTxt} ↗</a>`
+            : `<span class="post-item-title">${idx + 1}. ${titleTxt}</span>`;
+          return `
+            <div class="post-item">
+              ${titleLink}
+              ${showCap}
+              <div class="post-item-meta">
+                <span>${escHtml(p.media_type || 'Post')}</span>
+                <span>· ${dtPost}</span>
+                <span>· ❤️ ${fmtInt(p.like_count)}</span>
+                <span>· 💬 ${fmtInt(p.comments_count)}</span>
+              </div>
+            </div>`;
+        };
+        const previewPosts = recentPosts.slice(0, 2);
+        const extraPosts = recentPosts.slice(2);
+        const extraDetailsHtml = extraPosts.length
           ? `<details class="posts-details">
-              <summary>▸ Vedi gli ultimi ${recentPosts.length} post (titolo e caption)</summary>
-              <div class="posts-list">
-                ${recentPosts.map((p, idx) => {
-                  const dtPost = p.timestamp ? new Date(p.timestamp).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }) : '—';
-                  const titleTxt = escHtml(p.title || 'Post senza caption');
-                  const capTxt = escHtml(p.caption_excerpt || '');
-                  const showCap = capTxt && capTxt !== titleTxt ? `<div class="post-item-cap">${capTxt}</div>` : '';
-                  const titleLink = p.permalink
-                    ? `<a class="post-item-title" href="${p.permalink}" target="_blank" rel="noopener noreferrer">${idx + 1}. ${titleTxt} ↗</a>`
-                    : `<span class="post-item-title">${idx + 1}. ${titleTxt}</span>`;
-                  return `
-                    <div class="post-item">
-                      ${titleLink}
-                      ${showCap}
-                      <div class="post-item-meta">
-                        <span>${escHtml(p.media_type || 'Post')}</span>
-                        <span>· ${dtPost}</span>
-                        <span>· ❤️ ${fmtInt(p.like_count)}</span>
-                        <span>· 💬 ${fmtInt(p.comments_count)}</span>
-                      </div>
-                    </div>`;
-                }).join('')}
+              <summary>▾ Mostra altri ${extraPosts.length} post (fino agli ultimi ${recentPosts.length})</summary>
+              <div class="posts-list scroll">
+                ${extraPosts.map((p, i) => renderPostItem(p, i + 2)).join('')}
               </div>
             </details>`
+          : '';
+        const postsHtml = recentPosts.length
+          ? `<div class="posts-section">
+              <div class="editorial-label">Ultimi post pubblici (titolo e caption)</div>
+              <div class="posts-list">
+                ${previewPosts.map((p, i) => renderPostItem(p, i)).join('')}
+              </div>
+              ${extraDetailsHtml}
+            </div>`
           : '';
         return `
           <article class="editorial-card">
