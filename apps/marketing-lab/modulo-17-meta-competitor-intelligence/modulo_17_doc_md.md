@@ -20,18 +20,20 @@ Costruire un sistema leggero di **monitoraggio passivo dei competitor su Faceboo
 
 ---
 
-## Piano di attuazione pratica (3 step)
-1. **Step 1 — Tracker Competitor Instagram & Facebook su Google Sheets + n8n (`Competitor Snapshot`):**
-   * Creare una scheda `Target` su Google Sheets con 3–5 username di account Instagram pubblici (Business/Creator) e/o Pagine Facebook di nicchia.
-   * Creare un workflow schedulato (giornaliero o settimanale) che interroga la **Business Discovery API** di Instagram (o usa un mock JSON finché non è collegato un account IG) e salva una riga su `Storico_Competitor`.
-2. **Step 2 — Confronto e Report Settimanale:**
-   * Aggiungere un nodo `Code` in n8n che calcola il **delta settimanale** (crescita follower e media interazioni per canale) e segnala i *top post* su **Telegram**.
-3. **Step 3 — Scheda di studio incrociata (Blueprint + Skillshop):**
-   * Completare lo studio teorico parallelo collegando le metriche Meta (FB + IG) a quelle GA4 / Google Ads per spiegare le normali discrepanze di attribuzione.
+## Piano di attuazione pratica — Completato (Gennaio 2027)
+1. **Step 1 — Tracker Competitor Instagram su `MarketingLab_Meta_DB` + n8n (`Modulo17_Competitor_Monitor`, ID `voxFcxPHsc3JVavK`):**
+   * Create le schede `4_Competitor_Target` (3 benchmark pubblici italiani: `@giallozafferano`, `@will_ita`, `@geopop`) e `5_Competitor_Storico` (18 colonne).
+   * Interrogazione reale tramite **Business Discovery API `v27.0`** sugli ultimi **25 post pubblici** per profilo (`followers_count`, `media_count`, `like_count`, `comments_count`, `media_type`, `timestamp`, `caption`, `permalink`).
+2. **Step 2 — Analisi Ritmo, Temi & Tag Gemini AI + Report Telegram:**
+   * Calcolo automatico di `followers_delta`, `engagement_rate_est`, `posts_per_day`, `posts_per_week`, `avg_hours_between_posts` e `top_format`.
+   * Nodo **Gemini AI (`gemini-3-flash-preview`)** che legge le caption per estrarre argomenti ricorrenti e hashtag strategici, con riepilogo settimanale su **Telegram**.
+3. **Step 3 — Dashboard Web Live/Statica & Test Competitor al volo con PIN:**
+   * Pagina [`index.html`](./index.html) con diagramma SVG a 6 passaggi, grafici, tabella, card editoriali AI, elenco espandibile degli ultimi 10 post (titolo e caption) e **form di test solo sessione** protetto da **PIN** + **tetto 10 analisi/giorno** + **cache giornaliera** (`Modulo17_Competitor_Preview_Webhook (POST)`, ID `eGiftAiCx8i5qwJf`).
 
 ---
 
 ## Struttura della documentazione del Modulo 17
-* [`docs/01-competitor-analysis-api-vs-tool.md`](docs/01-competitor-analysis-api-vs-tool.md) — Funzionamento tecnico della **Business Discovery API (Instagram)** e dei dati pubblici **Facebook**, permessi richiesti, dati visibili vs privati e flusso n8n/Sheets.
-* [`docs/02-mappa-tool-build-vs-buy.md`](docs/02-mappa-tool-build-vs-buy.md) — Confronto tra software pronti (Metricool, Buffer, Manychat, ecc.) e automazioni custom n8n/Python.
-* [`docs/03-piano-studio-blueprint-skillshop.md`](docs/03-piano-studio-blueprint-skillshop.md) — Scaletta mirata di studio parallelo Meta Blueprint vs Google Skillshop con link ufficiali.
+* [`DOC.md`](./DOC.md) — Documentazione operativa completa (workflow n8n, database, dashboard, sicurezza OPSEC).
+* [`modulo_17_competitor_analysis_instagram_facebook_api.md`](./modulo_17_competitor_analysis_instagram_facebook_api.md) — Funzionamento tecnico della **Business Discovery API (Instagram)** e dei dati pubblici **Facebook**, permessi richiesti, dati visibili vs privati e flusso n8n/Sheets.
+* [`modulo_17_mappa_build_vs_buy.md`](./modulo_17_mappa_build_vs_buy.md) — Confronto tra software pronti (Metricool, Buffer, Manychat, ecc.) e automazioni custom n8n/Python.
+* [`modulo_17_piano_studio_blueprint_e_skillshop.md`](./modulo_17_piano_studio_blueprint_e_skillshop.md) — Scaletta mirata di studio parallelo Meta Blueprint vs Google Skillshop con link ufficiali.
