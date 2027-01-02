@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modulo 18 — Meta Editorial Automation Pipeline (n8n + AI + Sheets)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --border: #334155;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --info: #a78bfa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 60px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 26px; color: #f8fafc; margin-bottom: 4px; }
+    .subtitle { color: var(--muted); font-size: 14px; max-width: 68ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .btn:hover { border-color: var(--accent); color: #f8fafc; }
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { background: #7dd3fc; color: #0f172a; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    section h2 { font-size: 16px; color: #f8fafc; margin-bottom: 12px; }
+    .arch-diagram {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+    .arch-diagram svg {
+      display: block;
+      width: 100%;
+      max-width: 980px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .arch-caption {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .plain-lead {
+      font-size: 15px;
+      color: #f1f5f9;
+      margin-bottom: 14px;
+      max-width: 78ch;
+    }
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .benefit-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .benefit-card strong {
+      display: block;
+      color: var(--ok);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .benefit-card p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .section-divider {
+      margin: 26px 0 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .stats-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .stats-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+    }
+    .kpi .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .v { font-size: 23px; font-weight: 700; color: #f8fafc; margin-top: 2px; }
+    .kpi .h { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .bar-chart {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 44px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-track {
+      height: 10px;
+      background: #1e293b;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+    .aud-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .aud-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 12px;
+    }
+    .aud-card h3 { font-size: 14px; color: #f8fafc; margin-bottom: 6px; }
+    .aud-card p { color: var(--muted); margin-bottom: 4px; }
+    .aud-card strong { color: #e2e8f0; }
+    .pill-bad { color: #f87171; background: rgba(248, 113, 113, 0.12); border-color: rgba(248, 113, 113, 0.35); }
+    .pill-sky { color: var(--accent); background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); }
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .step {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      position: relative;
+    }
+    .step .num {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .step .title { font-size: 14px; font-weight: 700; color: #f8fafc; margin: 3px 0; }
+    .step .desc { font-size: 12px; color: var(--muted); }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .card-wf {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wf-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .wf-code {
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .pill-ok { color: var(--ok); background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.35); }
+    .pill-warn { color: var(--warn); background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); }
+    .pill-info { color: var(--info); background: rgba(167, 139, 250, 0.12); border-color: rgba(167, 139, 250, 0.35); }
+    .card-wf h3 { font-size: 15px; color: #f8fafc; margin-top: 4px; }
+    .card-wf p { font-size: 13px; color: var(--muted); }
+    .card-wf ul { padding-left: 1.15rem; font-size: 12px; color: #cbd5e1; display: grid; gap: 4px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+    td.mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: #bae6fd; }
+    tr:last-child td { border-bottom: none; }
+    .doc-list { list-style: none; display: grid; gap: 8px; }
+    .doc-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+    }
+    .doc-list a:hover { border-color: var(--accent); color: #f8fafc; }
+    .doc-list span { color: var(--muted); font-size: 12px; font-family: ui-monospace, SFMono-Regular, monospace; }
+    footer {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    @media (max-width: 640px) {
+      body { padding: 16px 12px 44px; }
+      section { padding: 14px; }
+      h1 { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">Marketing Lab · Modulo 18</span>
+        <h1>Assistente Automatico per Facebook &amp; Instagram</h1>
+        <p class="subtitle">
+          Un sistema che trasforma un'idea, una foto o un video inviati su <strong>Telegram</strong> in post pronti per
+          <strong>Facebook</strong> e <strong>Instagram</strong>, sempre con la tua approvazione finale e con la raccolta automatica dei risultati.
+        </p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="DOC.md">Leggi DOC.md</a>
+        <a class="btn" href="../index.html">← Marketing Lab</a>
+        <a class="btn" href="../../../index.html">← Dossier</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>In parole semplici: cos'è e a cosa serve</h2>
+      <p class="plain-lead">
+        Immagina di avere un <strong>assistente per i tuoi social dentro la chat di Telegram</strong>: mentre lavori mandi una foto,
+        un video breve, un link o una semplice frase. In pochi secondi il sistema ti propone <strong>3 testi diversi</strong> già completi di hashtag.
+        Scegli quello che ti piace con un solo clic — <strong>nulla viene pubblicato senza il tuo OK</strong> — e dopo la pubblicazione i risultati
+        (visualizzazioni, like, orari migliori) vengono salvati in automatico per capire cosa funziona di più.
+      </p>
+
+      <div class="benefit-grid">
+        <div class="benefit-card">
+          <strong>1. Risparmi tempo ogni giorno</strong>
+          <p>Non devi aprire più app, scrivere testi da zero o copiare file da un dispositivo all'altro: fai tutto da una singola chat.</p>
+        </div>
+        <div class="benefit-card">
+          <strong>2. Controllo totale (nessuna sorpresa)</strong>
+          <p>Ogni proposta resta in bozza finché non premi uno dei pulsanti di approvazione. Se nessuna ti convince, la scarti con un tap.</p>
+        </div>
+        <div class="benefit-card">
+          <strong>3. Decisioni basate sui numeri</strong>
+          <p>Il sistema tiene traccia di quali post piacciono di più e in quali ore il tuo pubblico è attivo, aiutandoti a migliorare nel tempo.</p>
+        </div>
+      </div>
+
+      <div class="arch-diagram" style="margin-bottom:0;">
+        <svg viewBox="0 0 960 250" role="img" aria-label="Flusso semplice in 4 passaggi con icone dei software usati: Telegram, n8n, Gemini AI, GitHub, Google Sheets, Facebook e Instagram">
+          <defs>
+            <marker id="arr-simple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <!-- Icone vettoriali leggere (0 CDN) -->
+            <g id="ico-tg">
+              <circle cx="8" cy="8" r="7.5" fill="#26A5E4"/>
+              <path d="M11.7 5.1L4.2 8.0c-.5.2-.5.5-.1.6l1.9.6 4.4-2.8c.2-.1.4 0 .2.1l-3.6 3.2-.1 2c.2 0 .3-.1.4-.2l1-1 2 1.5c.4.2.6.1.7-.3l1.3-6.1c.1-.5-.2-.7-.6-.5z" fill="#fff"/>
+            </g>
+            <g id="ico-n8n">
+              <rect x="0.5" y="0.5" width="15" height="15" rx="4" fill="#EA4B71"/>
+              <circle cx="4.5" cy="8" r="1.8" fill="#fff"/>
+              <circle cx="11.5" cy="5.2" r="1.8" fill="#fff"/>
+              <circle cx="11.5" cy="10.8" r="1.8" fill="#fff"/>
+              <path d="M6.2 7.5L9.8 5.8M6.2 8.5L9.8 10.2" stroke="#fff" stroke-width="1.3"/>
+            </g>
+            <g id="ico-gemini">
+              <circle cx="8" cy="8" r="7.5" fill="#7C3AED"/>
+              <path d="M8 2.8C8.6 5.6 10.4 7.4 13.2 8 10.4 8.6 8.6 10.4 8 13.2 7.4 10.4 5.6 8.6 2.8 8 5.6 7.4 7.4 5.6 8 2.8z" fill="#fff"/>
+            </g>
+            <g id="ico-gh">
+              <circle cx="8" cy="8" r="7.5" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
+              <circle cx="5.5" cy="5.2" r="1.5" fill="#f8fafc"/>
+              <circle cx="5.5" cy="11.2" r="1.5" fill="#f8fafc"/>
+              <circle cx="10.8" cy="7.5" r="1.5" fill="#f8fafc"/>
+              <path d="M5.5 6.7V9.7M7 5.8C8.6 6 9.6 6.6 9.6 7.5" stroke="#f8fafc" stroke-width="1.2" fill="none"/>
+            </g>
+            <g id="ico-sheets">
+              <rect x="1.5" y="1" width="13" height="14" rx="2.5" fill="#16A34A"/>
+              <path d="M4 5.5h8M4 8.5h8M4 11.5h8M7.5 5.5v6" stroke="#fff" stroke-width="1.1"/>
+            </g>
+            <g id="ico-fb">
+              <circle cx="8" cy="8" r="7.5" fill="#1877F2"/>
+              <path d="M9.3 13V8.6h1.5l.2-1.7H9.3V5.8c0-.5.2-.8.9-.8h.9V3.5c-.2 0-.7-.1-1.3-.1-1.3 0-2.2.8-2.2 2.2v1.3H6.2v1.7h1.4V13h1.7z" fill="#fff"/>
+            </g>
+            <g id="ico-ig">
+              <rect x="1" y="1" width="14" height="14" rx="4" fill="#E1306C"/>
+              <rect x="4" y="4" width="8" height="8" rx="2.2" fill="none" stroke="#fff" stroke-width="1.3"/>
+              <circle cx="8" cy="8" r="1.9" fill="none" stroke="#fff" stroke-width="1.2"/>
+              <circle cx="10.5" cy="5.5" r="0.7" fill="#fff"/>
+            </g>
+          </defs>
+
+          <!-- Passo 1 -->
+          <rect x="16" y="18" width="206" height="176" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.6"/>
+          <text x="30" y="42" fill="#38bdf8" font-size="10.5" font-weight="700">PASSO 1 · TU</text>
+          <text x="30" y="66" fill="#f8fafc" font-size="15" font-weight="700">Mandi un'idea</text>
+          <text x="30" y="88" fill="#cbd5e1" font-size="12">Scrivi una frase, un link</text>
+          <text x="30" y="106" fill="#cbd5e1" font-size="12">oppure invii una foto o un</text>
+          <text x="30" y="124" fill="#cbd5e1" font-size="12">video dal telefono.</text>
+          <!-- Badge software -->
+          <rect x="30" y="142" width="90" height="24" rx="12" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-tg" x="35" y="146"/>
+          <text x="56" y="158" fill="#e2e8f0" font-size="11" font-weight="600">Telegram</text>
+
+          <line x1="222" y1="104" x2="254" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-simple)"/>
+
+          <!-- Passo 2 -->
+          <rect x="258" y="18" width="206" height="176" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.6"/>
+          <text x="272" y="42" fill="#34d399" font-size="10.5" font-weight="700">PASSO 2 · AUTOMAZIONE AI</text>
+          <text x="272" y="66" fill="#f8fafc" font-size="15" font-weight="700">3 proposte pronte</text>
+          <text x="272" y="88" fill="#cbd5e1" font-size="12">Salva i media e genera 3 testi</text>
+          <text x="272" y="106" fill="#cbd5e1" font-size="12">diversi (diretto, ironico, con</text>
+          <text x="272" y="124" fill="#cbd5e1" font-size="12">domanda) + hashtag giusti.</text>
+          <!-- Badge software -->
+          <rect x="272" y="138" width="54" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-n8n" x="276" y="141"/>
+          <text x="296" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">n8n</text>
+
+          <rect x="331" y="138" width="76" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-gemini" x="335" y="141"/>
+          <text x="355" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Gemini</text>
+
+          <rect x="272" y="164" width="74" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-gh" x="276" y="167"/>
+          <text x="296" y="179" fill="#e2e8f0" font-size="10.5" font-weight="600">GitHub</text>
+
+          <line x1="464" y1="104" x2="496" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-simple)"/>
+
+          <!-- Passo 3 -->
+          <rect x="500" y="18" width="206" height="176" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
+          <text x="514" y="42" fill="#fbbf24" font-size="10.5" font-weight="700">PASSO 3 · IL TUO OK</text>
+          <text x="514" y="66" fill="#f8fafc" font-size="15" font-weight="700">Scegli con un clic</text>
+          <text x="514" y="88" fill="#cbd5e1" font-size="12">Tocchi 1️⃣, 2️⃣ o 3️⃣ per</text>
+          <text x="514" y="106" fill="#cbd5e1" font-size="12">approvare la versione migliore</text>
+          <text x="514" y="124" fill="#cbd5e1" font-size="12">oppure ❌ per scartarla.</text>
+          <!-- Badge software -->
+          <rect x="514" y="138" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-tg" x="518" y="141"/>
+          <text x="538" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Telegram</text>
+
+          <rect x="514" y="164" width="110" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-sheets" x="518" y="167"/>
+          <text x="538" y="179" fill="#e2e8f0" font-size="10.5" font-weight="600">Google Sheets</text>
+
+          <line x1="706" y1="104" x2="738" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-simple)"/>
+
+          <!-- Passo 4 -->
+          <rect x="742" y="18" width="202" height="176" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
+          <text x="756" y="42" fill="#a78bfa" font-size="10.5" font-weight="700">PASSO 4 · SOCIAL &amp; DATI</text>
+          <text x="756" y="66" fill="#f8fafc" font-size="15" font-weight="700">Online &amp; Risultati</text>
+          <text x="756" y="88" fill="#cbd5e1" font-size="12">Pubblica sui social e salva</text>
+          <text x="756" y="106" fill="#cbd5e1" font-size="12">automaticamente views, like,</text>
+          <text x="756" y="124" fill="#cbd5e1" font-size="12">follower e orari migliori.</text>
+          <!-- Badge software -->
+          <rect x="756" y="138" width="84" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-fb" x="760" y="141"/>
+          <text x="780" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Facebook</text>
+
+          <rect x="845" y="138" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-ig" x="849" y="141"/>
+          <text x="869" y="153" fill="#e2e8f0" font-size="10.5" font-weight="600">Instagram</text>
+
+          <rect x="756" y="164" width="110" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-sheets" x="760" y="167"/>
+          <text x="780" y="179" fill="#e2e8f0" font-size="10.5" font-weight="600">Google Sheets</text>
+
+          <!-- Freccia di ritorno semplice -->
+          <path d="M 843 194 C 843 234, 119 234, 119 198" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr-simple)"/>
+          <text x="480" y="226" text-anchor="middle" fill="#c4b5fd" font-size="11.5">I risultati raccolti ti aiutano a creare post sempre più efficaci</text>
+        </svg>
+        <p class="arch-caption">
+          Un ciclo semplice in 4 passaggi: in ogni blocco vedi subito quali app e strumenti lavorano per te.
+        </p>
+      </div>
+    </section>
+
+    <div class="section-divider">Statistiche live &amp; stato della coda editoriale</div>
+
+    <section>
+      <div class="stats-top">
+        <h2 style="margin-bottom:0;">Cruscotto Editoriale &amp; Performance (da Google Sheets)</h2>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="btnRefreshMod18">↻ Aggiorna da n8n (locale)</button>
+          <a class="btn" href="data/mod18_dashboard.json" download>Scarica JSON</a>
+        </div>
+      </div>
+      <p class="stats-meta" id="mod18StatsMeta">Caricamento da <code>data/mod18_dashboard.json</code>…</p>
+
+      <div class="kpi-grid" id="mod18KpiGrid"></div>
+      <div class="bar-chart" id="mod18StatusBars"></div>
+      <div class="aud-grid" id="mod18AudienceGrid"></div>
+
+      <h3 style="font-size:14px; color:#f8fafc; margin: 4px 0 10px;">Dettaglio per singolo post (<code>1_Calendario</code> + <code>2_Metrics_Log</code>)</h3>
+      <div class="table-wrap" id="mod18PostsTable"></div>
+    </section>
+
+    <div class="section-divider">Dietro le quinte — Architettura tecnica del sistema</div>
+
+    <section>
+      <h2>Architettura End-to-End — Schema di ragionamento del sistema</h2>
+      <div class="arch-diagram">
+        <svg viewBox="0 0 960 448" role="img" aria-label="Schema tecnico del ciclo editoriale in 3 parti con icone dei sistemi: n8n, Telegram, GitHub, Gemini, Google Sheets, Facebook e Instagram">
+          <defs>
+            <marker id="arr-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+            </marker>
+            <marker id="arr-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+            </marker>
+            <marker id="arr-warn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+            </marker>
+            <marker id="arr-info" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa"/>
+            </marker>
+          </defs>
+
+          <!-- PARTE 1: WF #0 INTAKE & AI -->
+          <rect x="20" y="20" width="276" height="206" rx="12" fill="#0f172a" stroke="#34d399" stroke-width="1.6"/>
+          <rect x="34" y="34" width="110" height="20" rx="10" fill="rgba(52,211,153,0.16)"/>
+          <text x="89" y="48" text-anchor="middle" fill="#34d399" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">1 · WF #0 ATTIVO</text>
+          <text x="34" y="74" fill="#f8fafc" font-size="15" font-weight="700">Intake AI &amp; Approvazione</text>
+          <text x="34" y="95" fill="#cbd5e1" font-size="12">• Input (foto, video, link, testo)</text>
+          <text x="34" y="114" fill="#cbd5e1" font-size="12">• Upload media → URL raw pubblico</text>
+          <text x="34" y="133" fill="#cbd5e1" font-size="12">• 3 caption + tag + pillar/hook/CTA</text>
+          <text x="34" y="152" fill="#34d399" font-size="12" font-weight="600">• Scelta umana: 1️⃣ 2️⃣ 3️⃣ ❌ Scarta</text>
+          <!-- Software pills WF #0 -->
+          <rect x="34" y="164" width="52" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-n8n" x="38" y="167"/>
+          <text x="58" y="179" fill="#e2e8f0" font-size="10" font-weight="600">n8n</text>
+
+          <rect x="90" y="164" width="82" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-tg" x="94" y="167"/>
+          <text x="114" y="179" fill="#e2e8f0" font-size="10" font-weight="600">Telegram</text>
+
+          <rect x="176" y="164" width="72" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-gh" x="180" y="167"/>
+          <text x="200" y="179" fill="#e2e8f0" font-size="10" font-weight="600">GitHub</text>
+
+          <rect x="34" y="191" width="74" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-gemini" x="38" y="194"/>
+          <text x="58" y="206" fill="#e2e8f0" font-size="10" font-weight="600">Gemini</text>
+
+          <text x="116" y="206" fill="#94a3b8" font-size="10" font-family="ui-monospace, monospace">DRAFT → APPROVED</text>
+
+          <!-- CENTRO: HUB GOOGLE SHEETS -->
+          <rect x="346" y="42" width="268" height="162" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+          <rect x="362" y="56" width="132" height="20" rx="10" fill="rgba(56,189,248,0.16)"/>
+          <text x="428" y="70" text-anchor="middle" fill="#38bdf8" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">HUB DATI CENTRALE</text>
+          <text x="362" y="96" fill="#f8fafc" font-size="15" font-weight="700">MarketingLab_Meta_DB</text>
+          <text x="362" y="118" fill="#bae6fd" font-size="11.5" font-family="ui-monospace, monospace">0_Config · 1_Calendario (26 col.)</text>
+          <text x="362" y="137" fill="#bae6fd" font-size="11.5" font-family="ui-monospace, monospace">2_Metrics_Log (23) · 3_Audience (11)</text>
+          <!-- Software pill Hub -->
+          <rect x="362" y="152" width="114" height="24" rx="12" fill="#0f172a" stroke="#334155"/>
+          <use href="#ico-sheets" x="367" y="156"/>
+          <text x="388" y="168" fill="#e2e8f0" font-size="11" font-weight="600">Google Sheets</text>
+          <text x="362" y="193" fill="#94a3b8" font-size="10.5">Single Source of Truth tra i 3 flussi</text>
+
+          <!-- PARTE 2: WF #1 PUBLISHER -->
+          <rect x="664" y="20" width="276" height="206" rx="12" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
+          <rect x="678" y="34" width="138" height="20" rx="10" fill="rgba(251,191,36,0.16)"/>
+          <text x="747" y="48" text-anchor="middle" fill="#fbbf24" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">2 · WF #1 IN SICUREZZA</text>
+          <text x="678" y="74" fill="#f8fafc" font-size="15" font-weight="700">Publisher Automatico</text>
+          <text x="678" y="95" fill="#cbd5e1" font-size="12">• Legge solo righe APPROVED</text>
+          <text x="678" y="114" fill="#cbd5e1" font-size="12">• Smista su Facebook e Instagram</text>
+          <text x="678" y="133" fill="#cbd5e1" font-size="12">• Pubblica via Meta Graph API</text>
+          <text x="678" y="152" fill="#fbbf24" font-size="12" font-weight="600">• Nodi scrittura protetti (disabled)</text>
+          <!-- Software pills WF #1 -->
+          <rect x="678" y="164" width="52" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-n8n" x="682" y="167"/>
+          <text x="702" y="179" fill="#e2e8f0" font-size="10" font-weight="600">n8n</text>
+
+          <rect x="734" y="164" width="84" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-fb" x="738" y="167"/>
+          <text x="758" y="179" fill="#e2e8f0" font-size="10" font-weight="600">Facebook</text>
+
+          <rect x="822" y="164" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-ig" x="826" y="167"/>
+          <text x="846" y="179" fill="#e2e8f0" font-size="10" font-weight="600">Instagram</text>
+
+          <text x="678" y="206" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, monospace">output: PUBLISHED + ID post Meta</text>
+
+          <!-- PARTE 3: WF #2 ANALYTICS SYNC -->
+          <rect x="270" y="268" width="420" height="156" rx="12" fill="#0f172a" stroke="#a78bfa" stroke-width="1.6"/>
+          <rect x="286" y="282" width="144" height="20" rx="10" fill="rgba(167,139,250,0.16)"/>
+          <text x="358" y="296" text-anchor="middle" fill="#a78bfa" font-size="10.5" font-weight="700" font-family="ui-monospace, monospace">3 · WF #2 SOLA LETTURA</text>
+          <text x="286" y="322" fill="#f8fafc" font-size="15" font-weight="700">Analytics Sync &amp; Audience Audit</text>
+          <text x="286" y="343" fill="#cbd5e1" font-size="12">• Ramo A: insights dei post PUBLISHED → 2_Metrics_Log</text>
+          <text x="286" y="362" fill="#cbd5e1" font-size="12">• Ramo B: follower, delta e orari (Roma) → 3_Audience_Audit</text>
+          <!-- Software pills WF #2 -->
+          <rect x="286" y="376" width="52" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-n8n" x="290" y="379"/>
+          <text x="310" y="391" fill="#e2e8f0" font-size="10" font-weight="600">n8n</text>
+
+          <rect x="342" y="376" width="88" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-ig" x="346" y="379"/>
+          <text x="366" y="391" fill="#e2e8f0" font-size="10" font-weight="600">Instagram</text>
+
+          <rect x="434" y="376" width="84" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-fb" x="438" y="379"/>
+          <text x="458" y="391" fill="#e2e8f0" font-size="10" font-weight="600">Facebook</text>
+
+          <rect x="522" y="376" width="110" height="22" rx="11" fill="#1e293b" stroke="#334155"/>
+          <use href="#ico-sheets" x="526" y="379"/>
+          <text x="546" y="391" fill="#e2e8f0" font-size="10" font-weight="600">Google Sheets</text>
+
+          <text x="286" y="414" fill="#94a3b8" font-size="10.5" font-family="ui-monospace, monospace">GET Meta Graph API · onError continue · scale 0–1</text>
+
+          <!-- FRECCE DI FLUSSO -->
+          <!-- WF0 -> Hub -->
+          <line x1="296" y1="120" x2="342" y2="120" stroke="#34d399" stroke-width="2.2" marker-end="url(#arr-ok)"/>
+          <text x="319" y="111" text-anchor="middle" fill="#34d399" font-size="10" font-family="ui-monospace, monospace">salva</text>
+
+          <!-- Hub -> WF1 -->
+          <line x1="614" y1="104" x2="660" y2="104" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arr-sky)"/>
+          <text x="637" y="96" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="ui-monospace, monospace">legge</text>
+
+          <!-- WF1 -> Hub (ritorno PUBLISHED) -->
+          <line x1="664" y1="142" x2="618" y2="142" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arr-warn)"/>
+          <text x="641" y="157" text-anchor="middle" fill="#fbbf24" font-size="9.5" font-family="ui-monospace, monospace">ID + stato</text>
+
+          <!-- Hub <-> WF2 -->
+          <line x1="455" y1="204" x2="455" y2="264" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr-sky)"/>
+          <text x="412" y="238" text-anchor="middle" fill="#38bdf8" font-size="10" font-family="ui-monospace, monospace">PUBLISHED</text>
+
+          <line x1="505" y1="268" x2="505" y2="208" stroke="#a78bfa" stroke-width="2" marker-end="url(#arr-info)"/>
+          <text x="556" y="238" text-anchor="middle" fill="#a78bfa" font-size="10" font-family="ui-monospace, monospace">metriche</text>
+
+          <!-- Feedback loop: WF2 -> WF0 -->
+          <path d="M 270 345 C 145 345, 130 296, 130 230" fill="none" stroke="#a78bfa" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-info)"/>
+          <text x="148" y="368" text-anchor="middle" fill="#c4b5fd" font-size="11" font-style="italic">Ciclo di miglioramento continuo</text>
+        </svg>
+        <p class="arch-caption">
+          Ciclo chiuso in 3 parti indipendenti con i relativi sistemi evidenziati: nessuna pubblicazione avviene senza approvazione umana.
+        </p>
+      </div>
+      <div class="pipeline">
+        <div class="step">
+          <div class="num">STEP 01</div>
+          <div class="title">Intake Telegram</div>
+          <div class="desc">Testo, foto, video (&le;20 MB) o URL con filtro sicurezza su <code>chat.id</code>.</div>
+        </div>
+        <div class="step">
+          <div class="num">STEP 02</div>
+          <div class="title">GitHub Media</div>
+          <div class="desc">Upload automatico dei file binari su repo pubblico e generazione URL <code>raw</code>.</div>
+        </div>
+        <div class="step">
+          <div class="num">STEP 03</div>
+          <div class="title">Gemini AI (3x)</div>
+          <div class="desc">Genera 3 varianti di caption, tag, pillar, hook e CTA in JSON valido.</div>
+        </div>
+        <div class="step">
+          <div class="num">STEP 04</div>
+          <div class="title">Human-in-the-Loop</div>
+          <div class="desc">4 pulsanti inline su Telegram (1️⃣ 2️⃣ 3️⃣ ❌) aggiornano <code>caption_final</code> su Sheets.</div>
+        </div>
+        <div class="step">
+          <div class="num">STEP 05</div>
+          <div class="title">Publisher FB/IG</div>
+          <div class="desc">Smista le righe <code>APPROVED</code> verso Meta Graph API (nodi protetti in test).</div>
+        </div>
+        <div class="step">
+          <div class="num">STEP 06</div>
+          <div class="title">Analytics Sync</div>
+          <div class="desc">Logga 23 metriche post + 11 metriche audience (ore convertite in <code>Europe/Rome</code>).</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>I Workflow n8n del Modulo 18</h2>
+      <div class="grid-3">
+        <article class="card-wf">
+          <div>
+            <div class="wf-top">
+              <span class="wf-code">WF #0 · 39 nodi</span>
+              <span class="pill pill-ok">Attivo</span>
+            </div>
+            <h3>Modulo18_Meta_Intake_AI_Telegram</h3>
+            <p>Riceve input multi-formato da Telegram, carica i media su GitHub, genera 3 bozze con Gemini, permette la modifica manuale e propone gli orari migliori.</p>
+          </div>
+          <ul>
+            <li>Pulsante <code>✏️ Modifica testo/tag</code> direttamente in chat</li>
+            <li>Scelta orario intelligente da <code>3_Audience_Audit</code></li>
+            <li>Split automatico FB/IG su orari diversi (<code>🤖 Momenti migliori</code>)</li>
+          </ul>
+        </article>
+
+        <article class="card-wf">
+          <div>
+            <div class="wf-top">
+              <span class="wf-code">WF #1 · 25 nodi</span>
+              <span class="pill pill-warn">Bozza (Sicurezza)</span>
+            </div>
+            <h3>Modulo18_Meta_Publisher_Auto</h3>
+            <p>Legge i post <code>SCHEDULED</code> con <code>publish_at &le; adesso</code> e pubblica su Facebook e Instagram (inclusi Reel con polling e link esterni).</p>
+          </div>
+          <ul>
+            <li>Tutti gli 11 nodi HTTP e Update sono <code>disabled: true</code></li>
+            <li>Supporto parallelo <code>BOTH</code>, <code>VIDEO/REEL</code>, <code>IMAGE</code>, <code>LINK</code>, <code>TEXT</code></li>
+            <li><code>Schedule (15 min)</code> pronto in standby + <code>Manual Trigger</code></li>
+          </ul>
+        </article>
+
+        <article class="card-wf">
+          <div>
+            <div class="wf-top">
+              <span class="wf-code">WF #2 · 30 nodi</span>
+              <span class="pill pill-info">Pronto al test</span>
+            </div>
+            <h3>Modulo18_Meta_Analytics_Sync</h3>
+            <p>Sola lettura (<code>GET</code>) in 2 rami paralleli: metriche dei post pubblicati e audit periodico dell'audience IG + FB.</p>
+          </div>
+          <ul>
+            <li><code>onError: continueRegularOutput</code> su tutti i 9 nodi <code>/insights</code></li>
+            <li>Multi-post (<code>runOnceForEachItem</code>) + percentuali in scala <code>0–1</code></li>
+            <li>Conversione automatica <code>America/Los_Angeles</code> &rarr; <code>Europe/Rome</code></li>
+          </ul>
+        </article>
+
+        <article class="card-wf">
+          <div>
+            <div class="wf-top">
+              <span class="wf-code">WF #3 + #3b · 8 + 6 nodi</span>
+              <span class="pill pill-ok">Webhook Attivo</span>
+            </div>
+            <h3>Report Settimanale AI &amp; Dashboard API</h3>
+            <p>Ogni lunedì alle 09:00 legge tutte le schede, chiede a Gemini cosa ha funzionato meglio e invia il riepilogo su Telegram; il webhook <code>GET</code> alimenta questa pagina.</p>
+          </div>
+          <ul>
+            <li>Report AI settimanale (<code>Modulo18_Meta_Weekly_AI_Report</code>)</li>
+            <li>Webhook live <code>/webhook/mod18-dashboard-stats</code> (CORS <code>*</code>)</li>
+            <li>Fallback automatico su snapshot statico <code>mod18_dashboard.json</code></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Database Google Sheets (<code>MarketingLab_Meta_DB</code>)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scheda</th>
+              <th>Colonne</th>
+              <th>Ruolo nel sistema</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">0_Config</td>
+              <td class="mono">chiave / valore</td>
+              <td>Parametri centralizzati: <code>page_id</code>, <code>ig_user_id</code>, repo GitHub, <code>brand_tone</code>, <code>max_hashtags</code>, pillar, hook e CTA ammessi.</td>
+            </tr>
+            <tr>
+              <td class="mono">1_Calendario</td>
+              <td class="mono">26 (A–Z)</td>
+              <td>Stato editoriale (<code>DRAFT</code> &rarr; <code>APPROVED</code> / <code>REJECTED</code> &rarr; <code>PUBLISHED</code>), 3 opzioni AI, <code>caption_final</code>, <code>media_urls</code>, <code>external_link</code> e ID Meta.</td>
+            </tr>
+            <tr>
+              <td class="mono">2_Metrics_Log</td>
+              <td class="mono">23 (A–W)</td>
+              <td>Snapshot storici per post (<code>IG</code> e <code>FB</code>): <code>reach</code>, <code>views</code>, <code>likes</code>, <code>comments</code>, <code>shares</code>, <code>saved</code>, watch time, <code>post_clicks</code>, tassi decimali <code>0–1</code>.</td>
+            </tr>
+            <tr>
+              <td class="mono">3_Audience_Audit</td>
+              <td class="mono">11 (A–K)</td>
+              <td>Crescita follower (<code>followers_total</code>, <code>followers_delta</code>), Top 3 ore di picco in ora di Roma, Top 5 città/paesi/età-genere e JSON integrali.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Classificazione Automatica Multi-Formato (WF #0)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Input Telegram</th>
+              <th>Tipo rilevato</th>
+              <th>Formato / Canale</th>
+              <th>Comportamento automatico</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Foto (+ eventuale didascalia)</td>
+              <td class="mono">PHOTO</td>
+              <td class="mono">IMAGE · BOTH</td>
+              <td>Download da Telegram &rarr; upload su GitHub &rarr; URL <code>raw.githubusercontent.com</code> &rarr; Gemini.</td>
+            </tr>
+            <tr>
+              <td>Video &le; 20 MB</td>
+              <td class="mono">VIDEO</td>
+              <td class="mono">REEL · BOTH</td>
+              <td>Download da Telegram &rarr; upload su GitHub &rarr; salva <code>duration_sec</code> + URL <code>raw</code> &rarr; Gemini.</td>
+            </tr>
+            <tr>
+              <td>Video &gt; 20 MB</td>
+              <td class="mono">VIDEO_TOO_LARGE</td>
+              <td class="mono">REEL · BOTH</td>
+              <td>Avvisa su Telegram del limite 20 MB e invita al caricamento manuale su GitHub + link in chat.</td>
+            </tr>
+            <tr>
+              <td>URL media o link web</td>
+              <td class="mono">URL</td>
+              <td class="mono">IMAGE / REEL / LINK</td>
+              <td>Converte link GitHub <code>/blob/</code> in <code>raw</code>; salva immagini/video in <code>media_urls</code> e pagine web in <code>external_link</code> (canale <code>FB</code>).</td>
+            </tr>
+            <tr>
+              <td>Solo testo</td>
+              <td class="mono">TEXT</td>
+              <td class="mono">TEXT · FB</td>
+              <td>Passa diretto a Gemini per generare le 3 varianti di caption e classificazione editoriale.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>Documentazione tecnica del Modulo 18</h2>
+      <ul class="doc-list">
+        <li>
+          <a href="DOC.md">
+            <strong>Panoramica generale &amp; roadmap implementazioni</strong>
+            <span>DOC.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="wf0_guida_tecnica.md">
+            <strong>WF #0 — Guida tecnica (Intake AI &amp; Telegram)</strong>
+            <span>wf0_guida_tecnica.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="wf0_note_troubleshooting_e_prompt.md">
+            <strong>WF #0 — Note troubleshooting &amp; prompt Gemini</strong>
+            <span>wf0_note_troubleshooting_e_prompt.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="wf1_guida_passo_passo.md">
+            <strong>WF #1 — Guida passo passo (Publisher Auto)</strong>
+            <span>wf1_guida_passo_passo.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="wf2_guida_passo_passo.md">
+            <strong>WF #2 — Guida passo passo (Analytics Sync)</strong>
+            <span>wf2_guida_passo_passo.md</span>
+          </a>
+        </li>
+        <li>
+          <a href="wf2_prompt_per_antigravity.md">
+            <strong>WF #2 — Specifiche architetturali &amp; prompt</strong>
+            <span>wf2_prompt_per_antigravity.md</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <span>Zero token o credenziali esposti in questa pagina (tutti i segreti restano in <code>x.env</code> e nelle credenziali criptate di n8n).</span>
+      <span><a href="../index.html">← Marketing Lab</a> &middot; <a href="../../../index.html">← Indice Dossier</a></span>
+    </footer>
+  </div>
+
+  <script>
+    const N8N_MOD18_URL = "http://localhost:5678/webhook/mod18-dashboard-stats";
+    const metaEl = document.getElementById("mod18StatsMeta");
+    const kpiEl = document.getElementById("mod18KpiGrid");
+    const barsEl = document.getElementById("mod18StatusBars");
+    const audEl = document.getElementById("mod18AudienceGrid");
+    const tableEl = document.getElementById("mod18PostsTable");
+    const btnRefresh = document.getElementById("btnRefreshMod18");
+
+    function esc(v) {
+      if (v === null || v === undefined || v === "") return "—";
+      return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function fmtDate(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      return Number.isNaN(d.getTime()) ? esc(iso) : d.toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function statusBadge(st) {
+      const s = String(st || "DRAFT").toUpperCase();
+      if (s === "PUBLISHED") return `<span class="pill pill-ok">${esc(s)}</span>`;
+      if (s === "SCHEDULED") return `<span class="pill pill-sky">${esc(s)}</span>`;
+      if (s === "APPROVED") return `<span class="pill pill-info">${esc(s)}</span>`;
+      if (s === "REJECTED") return `<span class="pill pill-bad">${esc(s)}</span>`;
+      return `<span class="pill pill-warn">${esc(s)}</span>`;
+    }
+
+    function renderDashboard(data, srcLabel) {
+      const c = data.counts || {};
+      const total = data.total_posts || 0;
+      const toPub = data.to_publish_count ?? ((c.APPROVED || 0) + (c.SCHEDULED || 0));
+      const pub = data.published_count ?? (c.PUBLISHED || 0);
+      const aud = data.audience || {};
+      const ig = aud.ig || {};
+      const fb = aud.fb || {};
+
+      metaEl.innerHTML = `Fonte: <code>${esc(srcLabel || data.source || "JSON")}</code> · Aggiornato: <strong>${fmtDate(data.generated_at)}</strong>`;
+
+      kpiEl.innerHTML = [
+        { k: "Post in calendario", v: total, h: `${c.DRAFT || 0} bozze · ${c.REJECTED || 0} scartati` },
+        { k: "Da pubblicare", v: toPub, h: `${c.APPROVED || 0} approvati · ${c.SCHEDULED || 0} programmati` },
+        { k: "Pubblicati", v: pub, h: "Stato PUBLISHED" },
+        { k: "Views loggate", v: (data.total_views || 0).toLocaleString("it-IT"), h: `Reach: ${(data.total_reach || 0).toLocaleString("it-IT")} · Inter.: ${data.total_interactions || 0}` },
+        { k: "Follower FB", v: (fb.followers_total || 0).toLocaleString("it-IT"), h: `Delta: ${fb.followers_delta >= 0 ? "+" : ""}${fb.followers_delta || 0}` },
+        { k: "Follower IG", v: (ig.followers_total || 0).toLocaleString("it-IT"), h: `Delta: ${ig.followers_delta >= 0 ? "+" : ""}${ig.followers_delta || 0}` },
+      ].map((x) => `
+        <div class="kpi">
+          <div class="k">${esc(x.k)}</div>
+          <div class="v">${esc(x.v)}</div>
+          <div class="h">${esc(x.h)}</div>
+        </div>
+      `).join("");
+
+      const maxBar = Math.max(1, total);
+      const barDefs = [
+        { label: "PUBLISHED", val: c.PUBLISHED || 0, color: "#34d399" },
+        { label: "SCHEDULED", val: c.SCHEDULED || 0, color: "#38bdf8" },
+        { label: "APPROVED", val: c.APPROVED || 0, color: "#a78bfa" },
+        { label: "DRAFT", val: c.DRAFT || 0, color: "#fbbf24" },
+        { label: "REJECTED", val: c.REJECTED || 0, color: "#f87171" },
+      ];
+      barsEl.innerHTML = `<div style="font-size:12px; color:#f8fafc; font-weight:600; margin-bottom:10px;">Distribuzione stato coda editoriale</div>` +
+        barDefs.map((b) => `
+          <div class="bar-row">
+            <span style="font-family:ui-monospace,monospace; color:#cbd5e1;">${b.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((b.val / maxBar) * 100)}%; background:${b.color};"></div></div>
+            <span style="text-align:right; font-family:ui-monospace,monospace; color:#f8fafc;">${b.val}</span>
+          </div>
+        `).join("");
+
+      audEl.innerHTML = `
+        <div class="aud-card">
+          <h3>Instagram (<code>@ferrantellichristian</code>)</h3>
+          <p><strong>Follower:</strong> ${esc(ig.followers_total)} (${ig.followers_delta >= 0 ? "+" : ""}${esc(ig.followers_delta || 0)})</p>
+          <p><strong>Orari di picco (Roma):</strong> ${esc(ig.peak_hours_rome || "In attesa di >100 follower")}</p>
+          <p><strong>Top città:</strong> ${esc(ig.top_cities || "—")}</p>
+          <p><strong>Età / Genere:</strong> ${esc(ig.top_age_gender || "—")}</p>
+        </div>
+        <div class="aud-card">
+          <h3>Facebook (<code>Labradoors</code>)</h3>
+          <p><strong>Follower:</strong> ${esc(fb.followers_total)} (${fb.followers_delta >= 0 ? "+" : ""}${esc(fb.followers_delta || 0)})</p>
+          <p><strong>Top città:</strong> ${esc(fb.top_cities || "—")}</p>
+          <p><strong>Top paesi:</strong> ${esc(fb.top_countries || "—")}</p>
+        </div>
+      `;
+
+      const posts = data.posts || [];
+      if (!posts.length) {
+        tableEl.innerHTML = `<p style="color:var(--muted); font-size:13px;">Nessun post presente in <code>1_Calendario</code>.</p>`;
+      } else {
+        tableEl.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Post ID</th>
+                <th>Stato</th>
+                <th>Canale / Formato</th>
+                <th>Programmato per</th>
+                <th>Views</th>
+                <th>Reach</th>
+                <th>Interazioni</th>
+                <th>ER</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${posts.map((p) => `
+                <tr>
+                  <td class="mono">${esc(p.post_id)}</td>
+                  <td>${statusBadge(p.status)}</td>
+                  <td class="mono">${esc(p.channel)} · ${esc(p.format)}</td>
+                  <td class="mono">${fmtDate(p.publish_at)}</td>
+                  <td class="mono">${esc(p.views)}</td>
+                  <td class="mono">${esc(p.reach)}</td>
+                  <td class="mono">${esc(p.interactions)}</td>
+                  <td class="mono">${p.engagement_rate_pct != null ? esc(p.engagement_rate_pct) + "%" : "—"}</td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+    }
+
+    fetch("data/mod18_dashboard.json", { cache: "no-store" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((d) => renderDashboard(d, "data/mod18_dashboard.json (snapshot statico)"))
+      .catch(() => {
+        metaEl.innerHTML = "Snapshot non trovato: apri con server locale oppure clicca <strong>Aggiorna da n8n (locale)</strong>.";
+      });
+
+    btnRefresh.addEventListener("click", () => {
+      btnRefresh.disabled = true;
+      const old = btnRefresh.textContent;
+      btnRefresh.textContent = "Aggiornamento…";
+      fetch(N8N_MOD18_URL, { cache: "no-store" })
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          return res.json();
+        })
+        .then((d) => renderDashboard(d, "n8n live webhook (localhost:5678)"))
+        .catch(() => {
+          metaEl.innerHTML = "n8n locale non raggiungibile (<code>localhost:5678</code>). Online vengono mostrati i dati di <code>data/mod18_dashboard.json</code>.";
+        })
+        .finally(() => {
+          btnRefresh.disabled = false;
+          btnRefresh.textContent = old;
+        });
+    });
+  </script>
+</body>
+</html>

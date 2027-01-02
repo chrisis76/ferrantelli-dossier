@@ -1,20 +1,20 @@
 {
   "meta": {
     "title": "Statistiche Social Publishing & Organic Analytics (Modulo 16)",
-    "generated_at": "2026-12-30T17:49:48+01:00",
+    "generated_at": "2026-12-31T02:16:54+01:00",
     "source": "static_json (export_social_report.py)",
     "graph_api_version": "v27.0",
     "ig_username": "ferrantellichristian",
     "fb_page_name": "Labradoors"
   },
   "summary": {
-    "ig_views": 171,
-    "ig_reach": 134,
+    "ig_views": 176,
+    "ig_reach": 138,
     "ig_interactions": 2,
-    "fb_views": 14,
+    "fb_views": 236,
     "fb_likes": 1,
-    "fb_comments": null,
-    "total_views": 185
+    "fb_comments": 1,
+    "total_views": 412
   },
   "instagram": {
     "username": "ferrantellichristian",
@@ -24,14 +24,14 @@
       "timestamp": "2026-12-29T21:01:27+0000",
       "permalink": "https://www.instagram.com/reel/Dhi_oCjThY8/",
       "caption": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"? Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-      "views": 171,
-      "reach": 134,
+      "views": 176,
+      "reach": 138,
       "likes": 1,
       "comments": 0,
       "shares": 1,
       "saved": 0,
       "total_interactions": 2,
-      "engagement_rate_pct": 1.49
+      "engagement_rate_pct": 1.45
     },
     "posts": [
       {
@@ -40,14 +40,14 @@
         "timestamp": "2026-12-29T21:01:27+0000",
         "permalink": "https://www.instagram.com/reel/Dhi_oCjThY8/",
         "caption": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"? Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-        "views": 171,
-        "reach": 134,
+        "views": 176,
+        "reach": 138,
         "likes": 1,
         "comments": 0,
         "shares": 1,
         "saved": 0,
         "total_interactions": 2,
-        "engagement_rate_pct": 1.49
+        "engagement_rate_pct": 1.45
       }
     ]
   },
@@ -60,9 +60,9 @@
       "length_sec": 10.026,
       "permalink": "https://www.facebook.com/reel/1141486505556844/",
       "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-      "views": 14,
+      "views": 236,
       "likes": 1,
-      "comments": null
+      "comments": 1
     },
     "posts": [
       {
@@ -71,9 +71,9 @@
         "length_sec": 10.026,
         "permalink": "https://www.facebook.com/reel/1141486505556844/",
         "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-        "views": 14,
+        "views": 236,
         "likes": 1,
-        "comments": null
+        "comments": 1
       },
       {
         "id": "1566724891955759",
@@ -81,7 +81,7 @@
         "length_sec": 10.026,
         "permalink": "https://www.facebook.com/reel/1566724891955759/",
         "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-        "views": 12,
+        "views": 19,
         "likes": 0,
         "comments": 0
       },
@@ -91,7 +91,7 @@
         "length_sec": 10.026,
         "permalink": "https://www.facebook.com/reel/1198161396151833/",
         "description": "Onestamente: da 1 a 10 quanto durerà il vostro \"a Capodanno dieta\"?  Io intanto mi porto avanti con i danni fatti tra Natale e Santo Stefano.",
-        "views": 7,
+        "views": 11,
         "likes": 0,
         "comments": 0
       }

@@ -7,7 +7,7 @@ Documento di riferimento completo che raccoglie:
 
 ---
 
-## Parte 1 — Cosa abbiamo già costruito (Moduli 01–15)
+## Parte 1 — Cosa abbiamo già costruito (Moduli 01–18)
 
 Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basato su HTML, CSS e JavaScript puro (ospitabile su GitHub Pages e testabile in locale con VS Code + Live Server), integrato con **n8n**, **Google Sheets** e **Google Analytics 4 Data API**.
 
@@ -27,6 +27,9 @@ Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basa
 | **12 - Automazione Avanzata n8n & GA4** | Storico automatico su Google Sheets, report mensile schedulato (`Schedule Trigger`) e lettura dati reali tramite **GA4 Data API (`getReport`)** | Attivo | `12-automazione-avanzata-n8n-ga4/DOC.md`, `index.html` (copertina) |
 | **14 - Meta Ads Sandbox & MCP Server** | Integrazione **Meta Marketing API** in sandbox (`Campaign` + `Ad Set` in `PAUSED`), server **MCP** (`12 tool`), esploratore endpoint/targeting, dashboard HTML report/explorer, simulatore *What-If* con esportazione `adset_config.json`, storico CSV + alert **Telegram** e workflow demo n8n | Attivo | `modulo-14-meta-sandbox/` (`index.html`, `explore.html`, `simulator.html`, `meta_mcp_server.py`, `DOC.md`), `GUIDA_CAPI_N8N_PRODUZIONE.md` |
 | **15 - Pixel, CAPI, Dati Offline & POS** | Architettura **Pixel vs CAPI**, deduplicazione `event_id`, flusso **Stripe Terminal** (`physical_store`), confronto con **Shopify/Shopline** e specifica di integrazione simulata Form → n8n → CAPI | Documentato / Da integrare | `modulo-15-capi-offline-pos/docs/` (`01-offline-pos-stripe-vs-shopify.md`, `02-pixel-dataset-capi-architettura.md`, `03-lab-form-n8n-simulazione.md`) |
+| **16 - Social Publishing & Organic Analytics** | Pubblicazione reale FB (`Labradoors`) + IG Creator (`@ferrantellichristian`) via Graph API `v27.0`, token permanente (`PAGE`, 13 permessi), script Python, 3 workflow n8n (`Meta_publish_trigger`, `Post Stats Monitor`, `Stats API Webhook GET`) e dashboard HTML live/statica | Attivo | `modulo-16-social-publishing-analytics/` (`index.html`, `modulo_16_implementazione_reale_e_metriche.md`, script `.py`) |
+| **17 - Competitor Intelligence & Strategia Ads** | Business Discovery API, mappa Build vs Buy e piano di studio Blueprint/Skillshop | In studio | `modulo-17-meta-competitor-intelligence/` (`modulo_17_doc_md.md`) |
+| **18 - Meta Editorial Automation Pipeline** | Pipeline editoriale end-to-end su n8n (**WF #0 Intake AI multi-formato**, **WF #1 Publisher Auto** protetto in bozza, **WF #2 Analytics Sync** 2 rami), database `MarketingLab_Meta_DB` (4 schede) e upload automatico media su `chrisis76/marketinglab-media` | Attivo | `modulo-18_meta_automation/` (`index.html`, `DOC.md`, `wf0_*.md`, `wf1_*.md`, `wf2_*.md`) |
 
 ### Architettura dati e automazioni attive
 - **Persistenza locale (`localStorage`):**
@@ -56,6 +59,14 @@ Il progetto **Marketing Lab** è un ambiente didattico e operativo modulare basa
   - **EU Digital Services Act (`error_subcode 3858081`):** con targeting `IT`, Meta richiede `dsa_beneficiary` e `dsa_payor` sull'Ad Set.
   - **Development Mode (`error_subcode 1885183`):** la creazione di nuovi `AdCreative` via `object_story_spec` richiede l'app in modalità Live/Public (lasciata intenzionalmente in *Development Mode* per sicurezza).
 - **Promemoria passaggio in produzione:** vedi `GUIDA_CAPI_N8N_PRODUZIONE.md` (Meta Pixel vs CAPI, equivalenti Google `sGTM` / `Measurement Protocol` / `Enhanced Conversions`, ruoli EspoCRM vs Sheets/Supabase e template n8n).
+
+### Dettaglio Modulo 18 — Meta Editorial Automation Pipeline & Prossime Implementazioni
+- **Architettura attiva:** database Google Sheets `MarketingLab_Meta_DB` (`0_Config`, `1_Calendario` 26 colonne, `2_Metrics_Log` 23 colonne, `3_Audience_Audit` 11 colonne), repo media `chrisis76/marketinglab-media` e 3 workflow n8n (`KtLggnWIUyH8ZjQ0` WF #0 Intake AI multi-formato attivo, `ydpWFk23p9vMXDdL` WF #1 Publisher Auto in bozza con nodi scrittura `disabled: true`, `D5vfFLISWEM0MfDI` WF #2 Analytics Sync in bozza con 5 fix applicati).
+- **Prossime implementazioni da eseguire nel Modulo 18:**
+  - [ ] **Collaudo completo WF #0 e WF #2:** testare tutti i 5 input (`PHOTO`, `VIDEO <= 20 MB`, `VIDEO > 20 MB`, `URL` con conversione GitHub `raw`, `TEXT`) su WF #0 e verificare su WF #2 la scrittura di IG + FB in `2_Metrics_Log` e il calcolo di `followers_delta` dalla 2ª run in `3_Audience_Audit`.
+  - [ ] **Completamento WF #1 (`Modulo18_Meta_Publisher_Auto`) per la pubblicazione reale:** sostituire `{{PAGE_ID}}` (`540894953024301`) e `{{IG_USER_ID}}` (`17841476275229230`), allineare `/v27.0/`, aggiungere il ramo `BOTH` (pubblicazione parallela FB + IG), supporto **Reel/Video** con polling (`FINISHED`/`ERROR`/`EXPIRED`), supporto `external_link` su FB, filtro temporale su `publish_at` e passaggio finale da `Manual Trigger` a `Schedule Trigger`.
+  - [ ] **WF #3 — Report settimanale AI su Telegram:** workflow schedulato che legge `2_Metrics_Log` e `3_Audience_Audit`, chiede a Gemini cosa ha reso meglio (pillar, hook, formato, fascia oraria) e invia un riepilogo operativo su Telegram.
+  - [ ] **Snapshot JSON per la pagina online (`index.html`):** esportazione opzionale di uno snapshot aggregato e anonimizzato (`data/mod18_snapshot.json`) per mostrare statistiche editoriali nella pagina pubblica senza esporre token o dati sensibili.
 
 ### Dettaglio Modulo 15 — Pixel, CAPI, Dati Offline & POS
 - **`docs/01-offline-pos-stripe-vs-shopify.md`:** unificazione della vecchia Offline Conversions API dentro la CAPI verso un unico Dataset, confronto costi/integrazione **Stripe Terminal (POS)** vs **Shopify / Shopline**, panoramica strumenti di terze parti (Stape + sGTM, Elevar, Segment, Tealium, n8n/Zapier, Triple Whale, Hyros, Cometly, LeadJourney, Dreamdata) ed esempio di payload `action_source: "physical_store"`.
